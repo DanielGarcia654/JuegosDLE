@@ -219,7 +219,7 @@ export const CheckoutMode: React.FC<CheckoutModeProps> = ({
                 onAnimationEnd={() => setInputAnim(null)}
                 className={`flex h-11 rounded-lg border bg-white shadow-2xs overflow-hidden transition-colors focus-within:border-[#0095DA] focus-within:ring-2 focus-within:ring-[#0095DA]/20 ${inputAnimClass}`}
               >
-                <span className="px-3 bg-slate-100 border-r border-slate-200 font-mono font-bold text-slate-600 flex items-center text-sm select-none">
+                <span className="shrink-0 px-3 bg-slate-100 border-r border-slate-200 font-mono font-bold text-slate-600 flex items-center text-sm select-none">
                   $
                 </span>
                 <input
@@ -230,11 +230,11 @@ export const CheckoutMode: React.FC<CheckoutModeProps> = ({
                   placeholder="Escribe un precio..."
                   value={inputValue}
                   onChange={(e) => setInputValue(e.target.value)}
-                  className="flex-1 px-3 font-mono text-sm font-bold text-slate-900 placeholder:font-normal placeholder:text-slate-400 focus:outline-none bg-white"
+                  className="flex-1 min-w-0 px-3 font-mono text-base font-bold text-slate-900 placeholder:font-normal placeholder:text-slate-400 focus:outline-none bg-white"
                 />
                 <button
                   type="submit"
-                  className="px-4 font-bold text-xs uppercase tracking-wider text-white cursor-pointer transition-opacity hover:opacity-90"
+                  className="shrink-0 px-4 font-bold text-xs uppercase tracking-wider text-white cursor-pointer transition-opacity hover:opacity-90"
                   style={{ backgroundColor: theme.bannerBg }}
                 >
                   Enviar

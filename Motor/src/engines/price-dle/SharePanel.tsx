@@ -224,7 +224,7 @@ export const SharePanel: React.FC<SharePanelProps> = ({
                 onChange={(e) => setImpression(e.target.value)}
                 placeholder="Agrega tu impresión..."
                 aria-label="Agrega tu impresión"
-                className="w-full h-10 px-3.5 rounded-lg border-2 border-slate-300 bg-white text-xs font-medium text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#0095DA]"
+                className="w-full h-10 px-3.5 rounded-lg border-2 border-slate-300 bg-white text-base sm:text-xs font-medium text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#0095DA]"
               />
 
               {feedback && (
