@@ -1,7 +1,7 @@
 import type { PriceGameRules, PriceItem } from '../../../configuracion/types';
 
 export type GameMode = 'checkout' | 'classic';
-export type GuessTier = 'exact' | 'win' | 'close' | 'far';
+export type GuessTier = 'exact' | 'win' | 'very-close' | 'close' | 'far';
 export type GuessDirection = 'exact' | 'higher' | 'lower';
 
 export interface GuessResult {
@@ -190,13 +190,24 @@ export function evaluateGuess(
   const diffPercent = actual > 0 ? absDiff / actual : 0;
 
   const winTol = Math.max(actual * rules.winTolerancePercent, rules.winMinToleranceMxn);
-  const closeTol = Math.max(actual * rules.closeTolerancePercent, rules.closeMinToleranceMxn);
+  const rawVeryClose = Math.min(
+    Math.max(actual * rules.veryCloseTolerancePercent, rules.veryCloseMinToleranceMxn),
+    rules.veryCloseMaxToleranceMxn
+  );
+  const veryCloseTol = Math.max(winTol * 1.6, rawVeryClose);
+  const rawClose = Math.min(
+    Math.max(actual * rules.closeTolerancePercent, rules.closeMinToleranceMxn),
+    rules.closeMaxToleranceMxn
+  );
+  const closeTol = Math.max(veryCloseTol * 1.6, rawClose);
 
   let tier: GuessTier;
   if (absDiff <= 0.05) {
     tier = 'exact';
   } else if (absDiff <= winTol) {
     tier = 'win';
+  } else if (absDiff <= veryCloseTol) {
+    tier = 'very-close';
   } else if (absDiff <= closeTol) {
     tier = 'close';
   } else {
@@ -272,7 +283,8 @@ export function buildClassicShareText(params: {
   const rows = guesses.map((g) => {
     if (g.isWin) return '✅🟩';
     const arrow = g.direction === 'higher' ? '⬆️' : '⬇️';
-    const color = g.tier === 'close' ? '🟨' : '🟥';
+    const color =
+      g.tier === 'very-close' ? '🟧' : g.tier === 'close' ? '🟨' : '🟥';
     return `${arrow}${color}`;
   });
   const streakLine = streak > 0 ? `\n🔥 Racha: ${streak} ${streak === 1 ? 'día' : 'días'}` : '';
@@ -293,6 +305,7 @@ export function buildCheckoutShareText(params: {
   const icons = rounds
     .map((r) => {
       if (r.tier === 'exact' || r.tier === 'win') return '🟩';
+      if (r.tier === 'very-close') return '🟧';
       if (r.tier === 'close') return '🟨';
       return '🟥';
     })

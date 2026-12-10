@@ -78,7 +78,7 @@ export const ClassicMode: React.FC<ClassicModeProps> = ({
     if (result.isWin) {
       playCashRegisterWin(soundEnabled);
       triggerInputAnim('win');
-    } else if (result.tier === 'close') {
+    } else if (result.tier === 'very-close' || result.tier === 'close') {
       playCloseBeep(soundEnabled);
       triggerInputAnim('close');
     } else {
@@ -119,17 +119,25 @@ export const ClassicMode: React.FC<ClassicModeProps> = ({
         animCls: 'animate-guess-win',
       };
     }
-    const dir = g.direction === 'higher' ? '⬆️ Más caro' : '⬇️ Más barato';
+    const singleDir = g.direction === 'higher' ? '⬆️ Más caro' : '⬇️ Más barato';
+    if (g.tier === 'very-close') {
+      return {
+        text: `${g.direction === 'higher' ? '🔥⬆️ Más caro' : '🔥⬇️ Más barato'} · ¡Muy cerca!`,
+        badgeCls: 'bg-orange-500 text-white',
+        rowBorderCls: 'border-orange-300 bg-orange-50/40',
+        animCls: 'animate-guess-close',
+      };
+    }
     if (g.tier === 'close') {
       return {
-        text: `${dir} · Cerca`,
+        text: `${singleDir} · Tibio`,
         badgeCls: 'bg-amber-400 text-slate-900',
         rowBorderCls: 'border-amber-300 bg-amber-50/35',
         animCls: 'animate-guess-close',
       };
     }
     return {
-      text: dir,
+      text: g.direction === 'higher' ? '⬆️⬆️ Más caro' : '⬇️⬇️ Más barato',
       badgeCls: 'bg-rose-500 text-white',
       rowBorderCls: 'border-rose-200 bg-white',
       animCls: 'animate-guess-far',

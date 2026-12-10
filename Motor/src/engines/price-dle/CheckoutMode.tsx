@@ -99,7 +99,7 @@ export const CheckoutMode: React.FC<CheckoutModeProps> = ({
     if (evalRes.isWin) {
       playCashRegisterWin(soundEnabled);
       triggerInputAnim('win');
-    } else if (evalRes.tier === 'close') {
+    } else if (evalRes.tier === 'very-close' || evalRes.tier === 'close') {
       playCloseBeep(soundEnabled);
       triggerInputAnim('close');
     } else {
@@ -135,7 +135,14 @@ export const CheckoutMode: React.FC<CheckoutModeProps> = ({
   const receiptLines: ReceiptLine[] = completedRounds.map((r, idx) => ({
     label: `${idx + 1}. ${r.item.name}`,
     amount: formatMxnFixed(r.item.price),
-    status: r.tier === 'exact' || r.tier === 'win' ? 'win' : r.tier === 'close' ? 'close' : 'far',
+    status:
+      r.tier === 'exact' || r.tier === 'win'
+        ? 'win'
+        : r.tier === 'very-close'
+          ? 'very-close'
+          : r.tier === 'close'
+            ? 'close'
+            : 'far',
   }));
 
   const squareStyle = (idx: number) => {
@@ -148,6 +155,9 @@ export const CheckoutMode: React.FC<CheckoutModeProps> = ({
     }
     if (done.tier === 'exact' || done.tier === 'win') {
       return 'bg-emerald-500 border border-emerald-700 animate-badge-pop';
+    }
+    if (done.tier === 'very-close') {
+      return 'bg-orange-500 border border-orange-700 animate-badge-pop';
     }
     if (done.tier === 'close') {
       return 'bg-amber-400 border border-amber-600 animate-badge-pop';
@@ -171,9 +181,11 @@ export const CheckoutMode: React.FC<CheckoutModeProps> = ({
       ? ''
       : lastRoundReveal.tier === 'exact' || lastRoundReveal.tier === 'win'
         ? 'animate-guess-win border-emerald-300 bg-emerald-50/50'
-        : lastRoundReveal.tier === 'close'
-          ? 'animate-guess-close border-amber-300 bg-amber-50/50'
-          : 'animate-guess-far border-rose-200 bg-white/90';
+        : lastRoundReveal.tier === 'very-close'
+          ? 'animate-guess-close border-orange-300 bg-orange-50/50'
+          : lastRoundReveal.tier === 'close'
+            ? 'animate-guess-close border-amber-300 bg-amber-50/50'
+            : 'animate-guess-far border-rose-200 bg-white/90';
 
   return (
     <div className="flex flex-col md:flex-row items-center md:items-end justify-center gap-6">
@@ -257,9 +269,11 @@ export const CheckoutMode: React.FC<CheckoutModeProps> = ({
                   className={`font-mono text-[11px] font-bold px-2 py-0.5 rounded shrink-0 ml-2 animate-badge-pop ${
                     lastRoundReveal.tier === 'exact' || lastRoundReveal.tier === 'win'
                       ? 'bg-emerald-500 text-white'
-                      : lastRoundReveal.tier === 'close'
-                        ? 'bg-amber-400 text-slate-900'
-                        : 'bg-rose-500 text-white'
+                      : lastRoundReveal.tier === 'very-close'
+                        ? 'bg-orange-500 text-white'
+                        : lastRoundReveal.tier === 'close'
+                          ? 'bg-amber-400 text-slate-900'
+                          : 'bg-rose-500 text-white'
                   }`}
                 >
                   +{lastRoundReveal.score}
@@ -306,9 +320,11 @@ export const CheckoutMode: React.FC<CheckoutModeProps> = ({
                     className={`font-mono text-[11px] font-bold px-2 py-0.5 rounded shrink-0 ${
                       r.tier === 'exact' || r.tier === 'win'
                         ? 'bg-emerald-500 text-white'
-                        : r.tier === 'close'
-                          ? 'bg-amber-400 text-slate-900'
-                          : 'bg-rose-500 text-white'
+                        : r.tier === 'very-close'
+                          ? 'bg-orange-500 text-white'
+                          : r.tier === 'close'
+                            ? 'bg-amber-400 text-slate-900'
+                            : 'bg-rose-500 text-white'
                     }`}
                   >
                     +{r.score}

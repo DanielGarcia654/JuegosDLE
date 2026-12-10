@@ -54,8 +54,12 @@ export interface PriceGameRules {
   checkoutRounds: number;
   winTolerancePercent: number;
   winMinToleranceMxn: number;
+  veryCloseTolerancePercent: number;
+  veryCloseMinToleranceMxn: number;
+  veryCloseMaxToleranceMxn: number;
   closeTolerancePercent: number;
   closeMinToleranceMxn: number;
+  closeMaxToleranceMxn: number;
   showMondayDiscount: boolean;
   mondayDiscountLabel?: string;
   launchDate: string; // YYYY-MM-DD en America/Mexico_City

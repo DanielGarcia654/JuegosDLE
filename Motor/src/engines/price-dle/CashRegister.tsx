@@ -5,7 +5,7 @@ import { formatMxnFixed, formatShortDateMx } from './gameLogic';
 export interface ReceiptLine {
   label: string;
   amount: string;
-  status: 'win' | 'close' | 'far' | 'neutral';
+  status: 'win' | 'very-close' | 'close' | 'far' | 'neutral';
 }
 
 interface CashRegisterProps {
@@ -35,6 +35,8 @@ export const CashRegister: React.FC<CashRegisterProps> = ({
     switch (status) {
       case 'win':
         return 'text-emerald-600';
+      case 'very-close':
+        return 'text-orange-600';
       case 'close':
         return 'text-amber-600';
       case 'far':

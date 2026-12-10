@@ -468,9 +468,10 @@ export const PriceDleApp: React.FC<PriceDleAppProps> = ({ config, catalog }) => 
                   </button>
                 </div>
 
-                <div className="flex items-center justify-between gap-1.5 bg-slate-50 border border-slate-100 rounded-lg px-2.5 py-2 mb-3.5 text-[11px] font-bold">
-                  <span className="text-emerald-600">🟩 ±5% Acierto</span>
-                  <span className="text-amber-600">🟨 ±20% Cerca</span>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 bg-slate-50 border border-slate-100 rounded-lg px-2.5 py-2 mb-3.5 text-[11px] font-bold text-center">
+                  <span className="text-emerald-600">🟩 Acierto</span>
+                  <span className="text-orange-600">🟧 ¡Muy cerca!</span>
+                  <span className="text-amber-600">🟨 Tibio</span>
                   <span className="text-rose-600">🟥 Lejos</span>
                 </div>
 
@@ -497,13 +498,13 @@ export const PriceDleApp: React.FC<PriceDleAppProps> = ({ config, catalog }) => 
                   <div className="h-8 rounded border border-rose-200 bg-white flex items-center justify-between px-2.5 text-[11px]">
                     <span className="font-mono font-bold text-[#173F7A]">$20</span>
                     <span className="px-2 py-0.5 rounded font-bold bg-rose-500 text-white">
-                      ⬆️ Más caro
+                      ⬆️⬆️ Más caro
                     </span>
                   </div>
-                  <div className="h-8 rounded border border-amber-300 bg-amber-50/40 flex items-center justify-between px-2.5 text-[11px]">
+                  <div className="h-8 rounded border border-orange-300 bg-orange-50/40 flex items-center justify-between px-2.5 text-[11px]">
                     <span className="font-mono font-bold text-[#173F7A]">$48</span>
-                    <span className="px-2 py-0.5 rounded font-bold bg-amber-400 text-slate-900">
-                      ⬇️ Más barato · Cerca
+                    <span className="px-2 py-0.5 rounded font-bold bg-orange-500 text-white">
+                      🔥⬇️ Más barato · ¡Muy cerca!
                     </span>
                   </div>
                   <div className="h-8 rounded border border-emerald-400 bg-emerald-50/50 flex items-center justify-between px-2.5 text-[11px]">
@@ -549,16 +550,20 @@ export const PriceDleApp: React.FC<PriceDleAppProps> = ({ config, catalog }) => 
 
                 <div className="space-y-2 mb-3.5 bg-slate-50 border border-slate-100 rounded-lg p-3 text-[11px]">
                   <div className="flex items-center justify-between">
-                    <span className="text-slate-700">🟩 Dentro de ±5%</span>
+                    <span className="text-slate-700">🟩 Acierto (±5%)</span>
                     <strong className="font-mono text-emerald-700">920 – 1,000 pts</strong>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-slate-700">🟨 Cerca (±20%)</span>
-                    <strong className="font-mono text-amber-700">720 – 900 pts</strong>
+                    <span className="text-slate-700">🟧 ¡Muy cerca! (±10%)</span>
+                    <strong className="font-mono text-orange-600">810 – 900 pts</strong>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-slate-700">🟥 Lejos (&gt;20%)</span>
-                    <strong className="font-mono text-rose-600">0 – 719 pts</strong>
+                    <span className="text-slate-700">🟨 Tibio (±25%)</span>
+                    <strong className="font-mono text-amber-700">675 – 809 pts</strong>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-slate-700">🟥 Lejos (&gt;25%)</span>
+                    <strong className="font-mono text-rose-600">0 – 674 pts</strong>
                   </div>
                 </div>
 
