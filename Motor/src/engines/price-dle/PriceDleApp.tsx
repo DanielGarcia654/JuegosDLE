@@ -18,6 +18,8 @@ import { playRegisterBeep } from './sound';
 
 type HelpScope = 'both' | GameMode;
 
+const HELP_SESSION_TTL_MS = 30 * 60 * 1000;
+
 interface PriceDleAppProps {
   config: GameConfig;
   catalog: PriceCatalog;
@@ -39,8 +41,8 @@ export const PriceDleApp: React.FC<PriceDleAppProps> = ({ config, catalog }) => 
   const [helpScope, setHelpScope] = useState<HelpScope>('both');
   const [practiceSeed, setPracticeSeed] = useState<string | null>(null);
   const [soundEnabled, setSoundEnabled] = useState(true);
-  // Al entrar a la página se muestra el modal general (ambos modos) listo para tachar
-  const [showHelp, setShowHelp] = useState(true);
+  // Solo se abre al entrar si no hay sesión activa de los últimos 30 minutos ni actividad hoy
+  const [showHelp, setShowHelp] = useState(false);
   const [showStats, setShowStats] = useState(false);
 
   const [dayState, setDayState] = useState<SavedDayState>({
@@ -60,39 +62,73 @@ export const PriceDleApp: React.FC<PriceDleAppProps> = ({ config, catalog }) => 
   const dayStorageKey = `${config.id}:day:${todayStr}`;
   const statsStorageKey = `${config.id}:stats:v1`;
   const soundStorageKey = `${config.id}:sound:v1`;
+  const helpSessionKey = `${config.id}:help-session:v1`;
+
+  const touchHelpSession = () => {
+    try {
+      localStorage.setItem(helpSessionKey, String(Date.now()));
+    } catch {
+      // ignore
+    }
+  };
+
+  const dismissHelp = () => {
+    setShowHelp(false);
+    touchHelpSession();
+  };
 
   useEffect(() => {
     try {
+      let parsedDay: SavedDayState | null = null;
       const savedDay = localStorage.getItem(dayStorageKey);
-      if (savedDay) setDayState(JSON.parse(savedDay));
+      if (savedDay) {
+        parsedDay = JSON.parse(savedDay);
+        if (parsedDay) setDayState(parsedDay);
+      }
       const savedStats = localStorage.getItem(statsStorageKey);
       if (savedStats) setStats({ ...getDefaultStats(), ...JSON.parse(savedStats) });
       const savedSound = localStorage.getItem(soundStorageKey);
       if (savedSound !== null) setSoundEnabled(savedSound === '1');
+
+      const lastActive = Number(localStorage.getItem(helpSessionKey) || 0);
+      const sessionActive =
+        Number.isFinite(lastActive) && Date.now() - lastActive < HELP_SESSION_TTL_MS;
+      const hasActivityToday =
+        (parsedDay?.classic?.guesses?.length ?? 0) > 0 ||
+        (parsedDay?.checkout?.guesses?.length ?? 0) > 0;
+
+      if (!sessionActive && !hasActivityToday) {
+        setShowHelp(true);
+      } else {
+        touchHelpSession();
+      }
     } catch {
-      // ignore
+      setShowHelp(true);
     } finally {
       setHydrated(true);
     }
-  }, [dayStorageKey, statsStorageKey, soundStorageKey]);
+  }, [dayStorageKey, statsStorageKey, soundStorageKey, helpSessionKey]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setShowHelp(false);
+        setShowHelp((wasOpen) => {
+          if (wasOpen) touchHelpSession();
+          return false;
+        });
         setShowStats(false);
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, []);
+  }, [helpSessionKey]);
 
   const selectMode = (nextMode: GameMode, closeModal = false) => {
     playRegisterBeep(soundEnabled);
     setMode(nextMode);
     setHasSelectedMode(true);
     setHelpScope(nextMode);
-    if (closeModal) setShowHelp(false);
+    if (closeModal) dismissHelp();
   };
 
   const openHelpButton = () => {
@@ -155,6 +191,7 @@ export const PriceDleApp: React.FC<PriceDleAppProps> = ({ config, catalog }) => 
 
   const startPractice = () => {
     playRegisterBeep(soundEnabled);
+    touchHelpSession();
     setPracticeSeed(`practice-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`);
     setPracticeClassic({ guesses: [], status: 'playing' });
     setPracticeCheckoutGuesses([]);
@@ -167,6 +204,7 @@ export const PriceDleApp: React.FC<PriceDleAppProps> = ({ config, catalog }) => 
 
   const handleClassicGuess = (guess: number, result: GuessResult) => {
     setHasSelectedMode(true);
+    touchHelpSession();
     if (isPractice) {
       const nextGuesses = [...practiceClassic.guesses, guess];
       const nextStatus = result.isWin
@@ -224,6 +262,7 @@ export const PriceDleApp: React.FC<PriceDleAppProps> = ({ config, catalog }) => 
     totalScore: number
   ) => {
     setHasSelectedMode(true);
+    touchHelpSession();
     if (isPractice) {
       setPracticeCheckoutGuesses((prev) => [...prev, guess]);
       return;
@@ -397,7 +436,7 @@ export const PriceDleApp: React.FC<PriceDleAppProps> = ({ config, catalog }) => 
       {showHelp && (
         <div
           className="fixed inset-0 z-50 bg-slate-900/45 flex items-center justify-center p-4"
-          onClick={() => setShowHelp(false)}
+          onClick={dismissHelp}
         >
           <div
             role="dialog"
@@ -408,7 +447,7 @@ export const PriceDleApp: React.FC<PriceDleAppProps> = ({ config, catalog }) => 
           >
             <button
               type="button"
-              onClick={() => setShowHelp(false)}
+              onClick={dismissHelp}
               aria-label="Cerrar instrucciones"
               className="absolute top-3.5 right-3.5 w-7 h-7 rounded-full text-slate-400 hover:text-slate-800 hover:bg-slate-100 font-bold text-sm cursor-pointer flex items-center justify-center transition-colors"
             >
@@ -477,7 +516,7 @@ export const PriceDleApp: React.FC<PriceDleAppProps> = ({ config, catalog }) => 
 
                 <button
                   type="button"
-                  onClick={() => setShowHelp(false)}
+                  onClick={dismissHelp}
                   className="w-full py-2 rounded-lg font-bold text-xs uppercase tracking-wider text-white cursor-pointer hover:opacity-90 transition-opacity"
                   style={{ backgroundColor: theme.bannerBg }}
                 >
@@ -538,7 +577,7 @@ export const PriceDleApp: React.FC<PriceDleAppProps> = ({ config, catalog }) => 
                   </button>
                   <button
                     type="button"
-                    onClick={() => setShowHelp(false)}
+                    onClick={dismissHelp}
                     className="flex-1 py-2 rounded-lg font-bold text-xs uppercase tracking-wider text-white cursor-pointer hover:opacity-90"
                     style={{ backgroundColor: theme.bannerBg }}
                   >
@@ -589,7 +628,7 @@ export const PriceDleApp: React.FC<PriceDleAppProps> = ({ config, catalog }) => 
                   </button>
                   <button
                     type="button"
-                    onClick={() => setShowHelp(false)}
+                    onClick={dismissHelp}
                     className="flex-1 py-2 rounded-lg font-bold text-xs uppercase tracking-wider text-white cursor-pointer hover:opacity-90"
                     style={{ backgroundColor: theme.bannerBg }}
                   >
