@@ -12,6 +12,6 @@ export const SITIO_INFO = {
   // ID del bloque de anuncio (data-ad-slot) creado en AdSense
   adsenseSlots: {
     simidleBottom: '8450358047',
-    metrodleBottom: '',
+    metrodleBottom: '2177814925',
   },
 } as const;
