@@ -239,7 +239,7 @@ export const SharePanel: React.FC<SharePanelProps> = ({
       : null;
 
   return (
-    <div className="space-y-2.5 pt-1">
+    <div className="flex flex-col gap-2.5">
       {/* Mensaje de regreso diario */}
       <div className="bg-sky-50/80 border border-sky-200/80 rounded-lg px-3 py-2 text-center">
         <p className="text-xs font-bold text-[#173F7A]">

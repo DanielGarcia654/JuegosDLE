@@ -317,31 +317,40 @@ export const CheckoutMode: React.FC<CheckoutModeProps> = ({
               ))}
             </div>
 
-            {!isPractice && (
-              <SharePanel
-                baseShareText={baseShareText}
-                shareDomain={config.shareDomain}
-                timezone={rules.timezone}
-                buttonColor={theme.bannerBg}
-              />
-            )}
+            <div className="flex flex-col gap-2.5 pt-1 text-center">
+              {!isPractice && (
+                <SharePanel
+                  baseShareText={baseShareText}
+                  shareDomain={config.shareDomain}
+                  timezone={rules.timezone}
+                  buttonColor={theme.bannerBg}
+                />
+              )}
 
-            <div className="flex flex-col gap-2 pt-1">
               <button
                 type="button"
                 onClick={onSwitchToClassic}
-                className="w-full py-2 px-3 rounded-lg text-xs font-bold text-white cursor-pointer hover:opacity-90"
+                className="w-full py-2.5 px-3 rounded-lg text-xs font-bold uppercase tracking-wider text-white cursor-pointer hover:opacity-90 transition-opacity shadow-2xs"
                 style={{ backgroundColor: theme.primary }}
               >
                 Ir a Modo Clásico →
               </button>
-              <button
-                type="button"
-                onClick={onNewPractice}
-                className="w-full py-1.5 px-3 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer"
-              >
-                Jugar práctica aleatoria
-              </button>
+
+              <div className="pt-2.5 border-t border-slate-100 space-y-1.5">
+                {!isPractice && (
+                  <p className="text-[11px] font-medium text-slate-500">
+                    Mientras esperas, prueba otra caja de la tienda:
+                  </p>
+                )}
+                <button
+                  type="button"
+                  onClick={onNewPractice}
+                  className="w-full py-2.5 px-3 rounded-lg text-xs font-bold text-amber-950 bg-amber-50 border border-amber-300 hover:bg-amber-100/80 transition-colors cursor-pointer flex items-center justify-center gap-1.5 shadow-2xs"
+                >
+                  <span>🎲</span>
+                  <span>Probar otra caja al azar (5)</span>
+                </button>
+              </div>
             </div>
           </div>
         )}
