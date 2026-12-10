@@ -18,6 +18,18 @@ const LINE_ROUTES: Record<string, string> = {
   '12': 'Mixcoac,Insurgentes Sur,Hospital 20 de Noviembre,Zapata,Parque de los Venados,Eje Central,Ermita,Mexicaltzingo,Atlalilco,Culhuacán,San Andrés Tomatlán,Lomas Estrella,Calle 11,Periférico Oriente,Tezonco,Olivos,Nopalera,Zapotitlán,Tlaltenco,Tláhuac',
 };
 
+/** Rumbos que usa el modo Radar, con su posición alrededor de la rosa. */
+const COMPASS: Array<[string, number, number]> = [
+  ["N", 0, -70],
+  ["NE", 50, -50],
+  ["E", 70, 0],
+  ["SE", 50, 50],
+  ["S", 0, 70],
+  ["SO", -50, 50],
+  ["O", -70, 0],
+  ["NO", -50, -50],
+];
+
 const WIDTH = 1000;
 const PAD = 45;
 const LON_SCALE = Math.cos((19.4 * Math.PI) / 180);
@@ -28,9 +40,21 @@ interface HeatMapProps {
   /** Solo se pasa al terminar la partida, para revelar la respuesta. */
   reveal?: MetroStation;
   onPick?: (station: MetroStation) => void;
+  /** Modo guía: tocar una estación solo la consulta, sin leyenda de temperaturas. */
+  onInspect?: (station: MetroStation) => void;
+  selectedId?: string | null;
+  highlightLine?: string | null;
 }
 
-export const HeatMap: React.FC<HeatMapProps> = ({ catalog, guesses, reveal, onPick }) => {
+export const HeatMap: React.FC<HeatMapProps> = ({
+  catalog,
+  guesses,
+  reveal,
+  onPick,
+  onInspect,
+  selectedId,
+  highlightLine,
+}) => {
   const [picked, setPicked] = useState<MetroStation | null>(null);
 
   const { points, routes, height } = useMemo(() => {
@@ -67,7 +91,7 @@ export const HeatMap: React.FC<HeatMapProps> = ({ catalog, guesses, reveal, onPi
   const guessed = new Set(guesses.map((g) => g.station.id));
 
   const handleClick = (e: React.MouseEvent<SVGSVGElement>) => {
-    if (!onPick) return;
+    if (!onPick && !onInspect) return;
     const box = e.currentTarget.getBoundingClientRect();
     const x = ((e.clientX - box.left) / box.width) * WIDTH;
     const y = ((e.clientY - box.top) / box.height) * height;
@@ -81,10 +105,15 @@ export const HeatMap: React.FC<HeatMapProps> = ({ catalog, guesses, reveal, onPi
         bestDist = d;
       }
     }
+    if (onInspect) {
+      if (best) onInspect(best);
+      return;
+    }
     setPicked(best);
   };
 
-  const pickedPoint = picked && !guessed.has(picked.id) ? points.get(picked.id) : undefined;
+  const markedId = onInspect ? selectedId : picked && !guessed.has(picked.id) ? picked.id : null;
+  const pickedPoint = markedId ? points.get(markedId) : undefined;
   const revealPoint = reveal ? points.get(reveal.id) : undefined;
 
   return (
@@ -92,9 +121,11 @@ export const HeatMap: React.FC<HeatMapProps> = ({ catalog, guesses, reveal, onPi
       <div className="rounded-xl border border-stone-200 bg-white shadow-2xs overflow-hidden">
         <svg
           viewBox={`0 0 ${WIDTH} ${height}`}
-          className={`block w-full h-auto ${onPick ? 'cursor-pointer' : ''}`}
+          className={`block w-full h-auto ${onPick || onInspect ? 'cursor-pointer' : ''}`}
           role="img"
-          aria-label="Mapa del Metro con las zonas de calor de tus intentos"
+          aria-label={
+            onInspect ? 'Mapa del Metro' : 'Mapa del Metro con las zonas de calor de tus intentos'
+          }
           onClick={handleClick}
         >
           <defs>
@@ -128,7 +159,7 @@ export const HeatMap: React.FC<HeatMapProps> = ({ catalog, guesses, reveal, onPi
               strokeWidth={6}
               strokeLinejoin="round"
               strokeLinecap="round"
-              opacity={0.75}
+              opacity={!highlightLine ? 0.75 : highlightLine === r.line ? 1 : 0.15}
             />
           ))}
 
@@ -174,6 +205,38 @@ export const HeatMap: React.FC<HeatMapProps> = ({ catalog, guesses, reveal, onPi
             );
           })}
 
+          {/* Rosa de los vientos fija (solo en la guía): el norte siempre queda arriba */}
+          {onInspect && (
+            <g transform={`translate(110 ${height - 105}) scale(1.2)`} pointerEvents="none" aria-hidden="true">
+              <circle r={50} fill="#fff" fillOpacity={0.9} stroke="#d6d3d1" strokeWidth={2} />
+              <path
+                d="M0,-46 L7,-7 L46,0 L7,7 L0,46 L-7,7 L-46,0 L-7,-7 Z"
+                fill="#57534e"
+                transform="rotate(45) scale(0.6)"
+                opacity={0.55}
+              />
+              <path d="M0,-46 L9,-9 L46,0 L9,9 L0,46 L-9,9 L-46,0 L-9,-9 Z" fill="#292524" />
+              <path d="M0,-46 L9,-9 L0,0 L-9,-9 Z" fill="#FF6A00" />
+              {COMPASS.map(([label, x, y]) => (
+                <text
+                  key={label}
+                  x={x}
+                  y={y}
+                  textAnchor="middle"
+                  dominantBaseline="central"
+                  fontSize={label.length === 1 ? 28 : 19}
+                  fontWeight={800}
+                  fill={label === "N" ? "#EA580C" : "#44403c"}
+                  stroke="#fff"
+                  strokeWidth={5}
+                  paintOrder="stroke"
+                >
+                  {label}
+                </text>
+              ))}
+            </g>
+          )}
+
           {revealPoint && (
             <text x={revealPoint.x} y={revealPoint.y + 18} textAnchor="middle" fontSize={52}>
               🎯
@@ -200,12 +263,13 @@ export const HeatMap: React.FC<HeatMapProps> = ({ catalog, guesses, reveal, onPi
             onPick(picked);
             setPicked(null);
           }}
-          className="w-full py-2 rounded-lg text-xs font-bold text-white bg-[#FF6A00] hover:bg-[#EA580C] cursor-pointer"
+          className="animate-reveal w-full py-2 rounded-lg text-xs font-bold text-white bg-[#FF6A00] hover:bg-[#EA580C] cursor-pointer"
         >
           Probar {picked.name}
         </button>
       )}
 
+      {!onInspect && (
       <div className="flex flex-wrap justify-center gap-x-2.5 gap-y-1 text-[10px] font-semibold text-stone-600">
         {HEAT_LEVELS.map((h) => (
           <span key={h.id} className="inline-flex items-center gap-1">
@@ -214,6 +278,7 @@ export const HeatMap: React.FC<HeatMapProps> = ({ catalog, guesses, reveal, onPi
           </span>
         ))}
       </div>
+      )}
     </div>
   );
 };

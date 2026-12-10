@@ -10,25 +10,26 @@ import { SITIO_INFO } from '../../configuracion/sitio';
   <main class="w-full max-w-2xl mx-auto px-4 py-8">
     <div class="mb-4">
       <a
+        data-back
         href="/"
-        class="inline-flex items-center gap-1.5 text-xs font-bold text-[#0095DA] hover:text-[#173F7A] transition-colors"
+        class="inline-flex items-center gap-1.5 text-xs font-bold text-stone-700 hover:text-stone-950 transition-colors"
       >
         ← Volver al inicio
       </a>
     </div>
 
-    <article class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6 text-sm text-slate-700 leading-relaxed">
-      <header class="border-b border-slate-100 pb-4">
-        <h1 class="font-display text-2xl sm:text-3xl font-bold uppercase text-[#173F7A]">
+    <article class="animate-reveal bg-white rounded-xl border border-stone-200 shadow-sm p-6 sm:p-8 space-y-6 text-sm text-stone-700 leading-relaxed">
+      <header class="border-b border-stone-100 pb-4">
+        <h1 class="font-display text-2xl sm:text-3xl font-bold uppercase text-stone-900">
           Aviso Legal y Deslinde
         </h1>
-        <p class="text-xs text-slate-400 mt-1">
+        <p class="text-xs text-stone-400 mt-1">
           Última actualización: {SITIO_INFO.lastUpdated} · Autor: {SITIO_INFO.authorName}
         </p>
       </header>
 
       <section class="space-y-2">
-        <h2 class="font-display text-base font-bold uppercase text-[#173F7A]">
+        <h2 class="font-display text-base font-bold uppercase text-stone-900">
           1. Naturaleza del proyecto y no afiliación
         </h2>
         <p>
@@ -47,8 +48,8 @@ import { SITIO_INFO } from '../../configuracion/sitio';
       </section>
 
       <section class="space-y-2">
-        <h2 class="font-display text-base font-bold uppercase text-[#173F7A]">
-          2. Precios referenciales, temporales y sin fines comerciales
+        <h2 class="font-display text-base font-bold uppercase text-stone-900">
+          2. Simidle: precios referenciales, temporales y sin fines comerciales
         </h2>
         <p>
           Este sitio <strong>no es una tienda en línea, no vende productos y no procesa pedidos</strong>.
@@ -64,8 +65,8 @@ import { SITIO_INFO } from '../../configuracion/sitio';
       </section>
 
       <section class="space-y-2">
-        <h2 class="font-display text-base font-bold uppercase text-[#173F7A]">
-          3. Deslinde de salud y consumo
+        <h2 class="font-display text-base font-bold uppercase text-stone-900">
+          3. Simidle: deslinde de salud y consumo
         </h2>
         <p>
           La aparición de medicamentos de libre venta, suplementos alimenticios, vitaminas o
@@ -76,21 +77,26 @@ import { SITIO_INFO } from '../../configuracion/sitio';
       </section>
 
       <section class="space-y-2">
-        <h2 class="font-display text-base font-bold uppercase text-[#173F7A]">
-          4. Datos de Metrodle
+        <h2 class="font-display text-base font-bold uppercase text-stone-900">
+          4. Metrodle: datos y fotografías
         </h2>
         <p>
           La información de las estaciones se recopila de{' '}
-          <a href="https://es.wikipedia.org/wiki/Anexo:Estaciones_del_Metro_de_la_Ciudad_de_M%C3%A9xico" target="_blank" rel="noopener noreferrer" class="font-bold text-[#0095DA] underline">Wikipedia en español</a>,
+          <a href="https://es.wikipedia.org/wiki/Anexo:Estaciones_del_Metro_de_la_Ciudad_de_M%C3%A9xico" target="_blank" rel="noopener noreferrer" class="font-bold text-stone-700 underline">Wikipedia en español</a>,
           disponible bajo licencia{' '}
-          <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener noreferrer" class="font-bold text-[#0095DA] underline">CC BY-SA 4.0</a>,
+          <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener noreferrer" class="font-bold text-stone-700 underline">CC BY-SA 4.0</a>,
           y fue adaptada para el juego. Puede contener errores o estar desactualizada; no la uses para
           planear viajes.
+        </p>
+        <p>
+          Las fotografías del modo Difuso provienen de Wikimedia Commons bajo licencias libres. El
+          autor y la licencia de cada una se muestran junto a la imagen, que se presenta recortada y
+          con filtros de desenfoque y color.
         </p>
       </section>
 
       <section class="space-y-2">
-        <h2 class="font-display text-base font-bold uppercase text-[#173F7A]">
+        <h2 class="font-display text-base font-bold uppercase text-stone-900">
           5. Propiedad intelectual y retiro de contenido (Notice &amp; Takedown)
         </h2>
         <p>
@@ -99,7 +105,7 @@ import { SITIO_INFO } from '../../configuracion/sitio';
           actualización, por favor escribe a{' '}
           <a
             href={`mailto:${SITIO_INFO.contactEmail}`}
-            class="font-bold text-[#0095DA] underline hover:text-[#173F7A]"
+            class="font-bold text-stone-700 underline hover:text-stone-950"
           >
             {SITIO_INFO.contactEmail}
           </a>{' '}

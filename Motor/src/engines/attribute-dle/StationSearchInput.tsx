@@ -112,7 +112,7 @@ export const StationSearchInput: React.FC<StationSearchInputProps> = ({
       {isOpen && query.trim().length > 0 && !disabled && (
         <ul
           role="listbox"
-          className="absolute z-30 left-0 right-0 mt-1 bg-white rounded-xl border border-stone-200 shadow-lg max-h-64 overflow-y-auto divide-y divide-stone-100"
+          className="animate-reveal absolute z-30 left-0 right-0 mt-1 bg-white rounded-xl border border-stone-200 shadow-lg max-h-64 overflow-y-auto divide-y divide-stone-100"
         >
           {suggestions.length === 0 ? (
             <li className="px-3.5 py-2.5 text-xs text-stone-400 text-center">

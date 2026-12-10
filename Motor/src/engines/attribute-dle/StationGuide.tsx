@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import type { MetroCatalog, MetroLevel, MetroStation } from '../../../configuracion/types';
+import { HeatMap } from './HeatMap';
 import { formatMillions, normalizeText } from './metroLogic';
 import { LinePill } from './MetroLogo';
 
@@ -50,6 +51,8 @@ export const StationGuide: React.FC<{ catalog: MetroCatalog }> = ({ catalog }) =
   const [query, setQuery] = useState('');
   const [line, setLine] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [showMap, setShowMap] = useState(false);
+  const selected = catalog.stations.find((s) => s.id === selectedId);
 
   const q = normalizeText(query);
   const results = catalog.stations.filter(
@@ -69,7 +72,7 @@ export const StationGuide: React.FC<{ catalog: MetroCatalog }> = ({ catalog }) =
       </button>
 
       {open && (
-        <div className="mt-1.5 rounded-xl border border-stone-200 bg-white shadow-sm p-2.5 space-y-2">
+        <div className="animate-reveal mt-1.5 rounded-xl border border-stone-200 bg-white shadow-sm p-2.5 space-y-2">
           <ul className="text-[10.5px] text-stone-600 leading-snug">
             {Object.entries(LEVEL_HELP).map(([level, help]) => (
               <li key={level}>
@@ -81,7 +84,11 @@ export const StationGuide: React.FC<{ catalog: MetroCatalog }> = ({ catalog }) =
           <input
             type="text"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setShowMap(false);
+              setLine(null);
+            }}
             placeholder="Buscar estación..."
             aria-label="Buscar en la guía"
             autoComplete="off"
@@ -104,9 +111,43 @@ export const StationGuide: React.FC<{ catalog: MetroCatalog }> = ({ catalog }) =
                   <LinePill lineId={id} meta={catalog.lineMeta[id]} size="sm" />
                 </button>
               ))}
+            <button
+              type="button"
+              onClick={() => setShowMap(!showMap)}
+              aria-pressed={showMap}
+              className={`h-[26px] rounded-md border px-2 text-[11px] font-bold cursor-pointer ${
+                showMap
+                  ? 'bg-stone-900 border-stone-900 text-white'
+                  : 'bg-white border-stone-300 text-stone-700 hover:bg-stone-50'
+              }`}
+            >
+              🗺️ Mapa
+            </button>
           </div>
 
-          <ul className="max-h-72 overflow-y-auto divide-y divide-stone-100 border-t border-stone-100">
+          {showMap && (
+            <div className="animate-reveal space-y-2">
+              <HeatMap
+                catalog={catalog}
+                guesses={[]}
+                onInspect={(s) => setSelectedId(s.id)}
+                selectedId={selectedId}
+                highlightLine={line}
+              />
+              {selected ? (
+                <div className="space-y-1.5">
+                  <p className="text-center text-sm font-bold text-stone-900">{selected.name}</p>
+                  <StationFacts station={selected} catalog={catalog} />
+                </div>
+              ) : (
+                <p className="text-center text-[11px] text-stone-500">
+                  Toca una estación para ver sus datos.
+                </p>
+              )}
+            </div>
+          )}
+
+          <ul hidden={showMap} className="max-h-72 overflow-y-auto divide-y divide-stone-100 border-t border-stone-100">
             {results.length === 0 && (
               <li className="py-3 text-center text-xs text-stone-400">Sin coincidencias</li>
             )}
@@ -126,7 +167,7 @@ export const StationGuide: React.FC<{ catalog: MetroCatalog }> = ({ catalog }) =
                   </span>
                 </button>
                 {selectedId === s.id && (
-                  <div className="pb-2">
+                  <div className="animate-reveal pb-2">
                     <StationFacts station={s} catalog={catalog} />
                   </div>
                 )}

@@ -113,6 +113,14 @@ export interface MetroStation {
   };
 }
 
+export interface MetroPhoto {
+  file: string;
+  author: string;
+  license: string;
+  licenseUrl: string;
+  source: string;
+}
+
 export interface MetroCatalog {
   schemaVersion: string;
   gameId: string;

@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import type { GameConfig, MetroCatalog, MetroStation } from '../../../configuracion/types';
+import type { GameConfig, MetroCatalog, MetroPhoto, MetroStation } from '../../../configuracion/types';
 import { getDayNumber, getTodayDateStr } from '../price-dle/gameLogic';
 import { SharePanel } from '../price-dle/SharePanel';
 import { playCashRegisterWin, playCloseBeep, playMissBeep, playRegisterBeep } from '../price-dle/sound';
@@ -8,6 +8,7 @@ import {
   evaluateMetroGuess,
   expireStreaks,
   heatLevel,
+  METRO_BLUR_MAX_GUESSES,
   METRO_HEAT_MAX_GUESSES,
   getDefaultMetroStats,
   METRO_CLASSIC_MAX_GUESSES,
@@ -21,6 +22,7 @@ import {
   type MetroPlayerStats,
   type MetroSavedDayState,
 } from './metroLogic';
+import { BlurPhoto } from './BlurPhoto';
 import { HeatMap } from './HeatMap';
 import { LinePill, MetroLogo } from './MetroLogo';
 import { StationFacts, StationGuide } from './StationGuide';
@@ -28,24 +30,27 @@ import { StationSearchInput } from './StationSearchInput';
 
 type HelpScope = 'both' | MetroGameMode;
 
-const MODE_ORDER: MetroGameMode[] = ['classic', 'radar', 'heat'];
+const MODE_ORDER: MetroGameMode[] = ['classic', 'radar', 'heat', 'blur'];
 const MODE_LABEL: Record<MetroGameMode, string> = {
   classic: 'Clásico 🚇',
   radar: 'Radar 🧭',
   heat: 'Papa caliente 🥔',
+  blur: 'Difuso 📸',
 };
 const MAX_GUESSES: Record<MetroGameMode, number> = {
   classic: METRO_CLASSIC_MAX_GUESSES,
   radar: METRO_RADAR_MAX_GUESSES,
   heat: METRO_HEAT_MAX_GUESSES,
+  blur: METRO_BLUR_MAX_GUESSES,
 };
-const NO_PRACTICE: Record<MetroGameMode, string[]> = { classic: [], radar: [], heat: [] };
+const NO_PRACTICE: Record<MetroGameMode, string[]> = { classic: [], radar: [], heat: [], blur: [] };
 
 const HELP_SESSION_TTL_MS = 30 * 60 * 1000;
 
 interface MetrodleAppProps {
   config: GameConfig;
   catalog: MetroCatalog;
+  photos: Record<string, MetroPhoto>;
 }
 
 function cellBg(status: MatchStatus): string {
@@ -54,7 +59,7 @@ function cellBg(status: MatchStatus): string {
   return 'bg-rose-500 text-white border-rose-600';
 }
 
-export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog }) => {
+export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog, photos }) => {
   const todayStr = useMemo(() => getTodayDateStr(METRO_TIMEZONE), []);
   const dayNumber = useMemo(() => getDayNumber(todayStr, METRO_LAUNCH_DATE), [todayStr]);
 
@@ -77,6 +82,7 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog }) => 
     classic: { guessIds: [], status: 'playing' },
     radar: { guessIds: [], status: 'playing' },
     heat: { guessIds: [], status: 'playing' },
+    blur: { guessIds: [], status: 'playing' },
   });
   const [practiceIds, setPracticeIds] = useState(NO_PRACTICE);
   const [stats, setStats] = useState<MetroPlayerStats>(getDefaultMetroStats);
@@ -123,7 +129,8 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog }) => 
       const hasActivityToday =
         (parsedDay?.classic?.guessIds?.length ?? 0) > 0 ||
         (parsedDay?.radar?.guessIds?.length ?? 0) > 0 ||
-        (parsedDay?.heat?.guessIds?.length ?? 0) > 0;
+        (parsedDay?.heat?.guessIds?.length ?? 0) > 0 ||
+        (parsedDay?.blur?.guessIds?.length ?? 0) > 0;
 
       if (!sessionActive && !hasActivityToday) {
         setShowHelp(true);
@@ -215,7 +222,23 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog }) => 
     [catalog.stations, activeSeed, classicTarget.id, radarTarget.id]
   );
 
-  const target = { classic: classicTarget, radar: radarTarget, heat: heatTarget }[mode];
+  const blurTarget = useMemo(
+    () =>
+      pickDailyMetroStation(
+        catalog.stations.filter((s) => photos[s.id]),
+        'blur',
+        activeSeed,
+        [classicTarget.id, radarTarget.id, heatTarget.id]
+      ),
+    [catalog.stations, photos, activeSeed, classicTarget.id, radarTarget.id, heatTarget.id]
+  );
+
+  const target = {
+    classic: classicTarget,
+    radar: radarTarget,
+    heat: heatTarget,
+    blur: blurTarget,
+  }[mode];
   const maxGuesses = MAX_GUESSES[mode];
   const nextMode = MODE_ORDER[(MODE_ORDER.indexOf(mode) + 1) % MODE_ORDER.length];
 
@@ -299,6 +322,14 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog }) => 
               : {}),
           },
         });
+      } else if (mode === 'blur') {
+        saveStats({
+          ...stats,
+          blurPlayed: stats.blurPlayed + 1,
+          blurWon: stats.blurWon + (nextStatus === 'won' ? 1 : 0),
+          blurStreak: nextStatus === 'won' ? stats.blurStreak + 1 : 0,
+          lastBlurWinDate: nextStatus === 'won' ? todayStr : stats.lastBlurWinDate,
+        });
       } else if (mode === 'heat') {
         saveStats({
           ...stats,
@@ -322,6 +353,7 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog }) => 
   const dailyClassicDone = dayState.classic?.status && dayState.classic.status !== 'playing';
   const dailyRadarDone = dayState.radar?.status && dayState.radar.status !== 'playing';
   const dailyHeatDone = dayState.heat?.status && dayState.heat.status !== 'playing';
+  const dailyBlurDone = dayState.blur?.status && dayState.blur.status !== 'playing';
 
   const baseShareText = buildMetroShareText({
     mode,
@@ -329,7 +361,12 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog }) => 
     won,
     evals: evaluated,
     maxGuesses,
-    streak: { classic: stats.classicStreak, radar: stats.radarStreak, heat: stats.heatStreak }[mode],
+    streak: {
+      classic: stats.classicStreak,
+      radar: stats.radarStreak,
+      heat: stats.heatStreak,
+      blur: stats.blurStreak,
+    }[mode],
     domain: config.shareDomain,
   });
 
@@ -397,7 +434,7 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog }) => 
         </div>
 
         {/* Pestañas: CLÁSICO primero, RADAR segundo */}
-        <nav className="flex justify-center gap-6 pt-2 text-xs font-bold tracking-widest uppercase">
+        <nav className="flex justify-center gap-3 sm:gap-6 pt-2 text-[11px] sm:text-xs font-bold tracking-wide uppercase whitespace-nowrap">
           <button
             type="button"
             onClick={() => selectMode('classic')}
@@ -433,6 +470,18 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog }) => 
           >
             Caliente 🥔 {!isPractice && dailyHeatDone ? '✓' : ''}
           </button>
+
+          <button
+            type="button"
+            onClick={() => selectMode('blur')}
+            className={`pb-1 border-b-2 transition-colors cursor-pointer ${
+              mode === 'blur'
+                ? 'border-[#FF6A00] text-stone-900'
+                : 'border-transparent text-stone-400 hover:text-stone-700'
+            }`}
+          >
+            Difuso 📸 {!isPractice && dailyBlurDone ? '✓' : ''}
+          </button>
         </nav>
       </header>
 
@@ -455,6 +504,8 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog }) => 
       <main className={`mt-5 space-y-4 ${hydrated ? 'opacity-100 transition-opacity' : 'opacity-95'}`}>
         <StationGuide catalog={catalog} />
 
+        <div key={mode} className="animate-reveal space-y-4">
+
         {!isFinished ? (
           <div className="space-y-2">
             <div className="max-w-md mx-auto flex items-center justify-between px-0.5 font-mono text-xs font-bold text-stone-700">
@@ -466,7 +517,9 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog }) => 
                   ? `${catalog.totalStations} estaciones del STC`
                   : mode === 'radar'
                     ? 'Guíate por distancia y brújula'
-                    : 'Busca o toca el mapa'}
+                    : mode === 'heat'
+                      ? 'Busca o toca el mapa'
+                      : '¿Qué estación es?'}
               </span>
             </div>
 
@@ -566,7 +619,7 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog }) => 
                 return (
                   <li
                     key={ev.station.id}
-                    className="rounded-xl bg-white border border-stone-200 px-3 py-2 flex items-center justify-between gap-2 shadow-2xs"
+                    className="animate-card-swap rounded-xl bg-white border border-stone-200 px-3 py-2 flex items-center justify-between gap-2 shadow-2xs"
                   >
                     <span className="min-w-0 truncate text-sm font-bold text-stone-800">
                       {evaluated.length - idx}. {ev.station.name}
@@ -591,8 +644,46 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog }) => 
           </>
         )}
 
+        {mode === 'blur' && (
+          <>
+            <BlurPhoto
+              photo={photos[target.id]}
+              misses={evaluated.length}
+              revealed={isFinished}
+            />
+            <ul className="max-w-md mx-auto space-y-1.5">
+              {reversedEvals.map((ev) => (
+                <li
+                  key={ev.station.id}
+                  className="animate-card-swap rounded-xl bg-white border border-stone-200 px-3 py-2 flex items-center justify-between gap-2 shadow-2xs"
+                >
+                  <span className="min-w-0 flex items-center gap-2">
+                    {ev.station.lines.map((l) => (
+                      <LinePill key={l} lineId={l} meta={catalog.lineMeta[l]} />
+                    ))}
+                    <span className="truncate text-sm font-bold text-stone-800">
+                      {ev.station.name}
+                    </span>
+                  </span>
+                  <span
+                    className={`shrink-0 rounded-lg px-2.5 py-1 text-[11px] font-bold ${
+                      ev.isWin
+                        ? 'bg-emerald-500 text-white'
+                        : ev.lines === 'miss'
+                          ? 'bg-rose-500 text-white'
+                          : 'bg-amber-400 text-stone-900'
+                    }`}
+                  >
+                    {ev.isWin ? '🎯 ¡Esa es!' : ev.lines === 'miss' ? 'Otra línea' : 'Misma línea'}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+
         {/* Tabla de pistas (Clásico) o Lista de Radar */}
-        {mode === 'heat' ? null : evaluated.length === 0 ? (
+        {mode === 'heat' || mode === 'blur' ? null : evaluated.length === 0 ? (
           <div className="max-w-md mx-auto text-center py-6 text-xs text-stone-400">
             {mode === 'classic'
               ? 'Escribe cualquier estación del Metro CDMX para revelar tus primeras pistas.'
@@ -744,19 +835,20 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog }) => 
             })}
           </div>
         )}
+        </div>
       </main>
 
       {/* Modal de instrucciones (ambos modos al entrar -> personalizado al elegir modo) */}
       {showHelp && (
         <div
-          className="fixed inset-0 z-50 bg-stone-900/45 flex items-center justify-center p-4"
+          className="animate-backdrop fixed inset-0 z-50 bg-stone-900/45 flex items-center justify-center p-4"
           onClick={dismissHelp}
         >
           <div
             role="dialog"
             aria-modal="true"
             aria-labelledby="metro-help-title"
-            className="bg-white rounded-xl border border-stone-200 shadow-xl max-w-sm w-full p-5 text-xs text-stone-700 relative animate-card-swap"
+            className="bg-white rounded-xl border border-stone-200 shadow-xl max-w-sm w-full max-h-[90vh] overflow-y-auto p-5 text-xs text-stone-700 relative animate-card-swap"
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -830,6 +922,22 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog }) => 
                     <p className="text-stone-600 mt-0.5 leading-snug">
                       Un mapa del Metro: <strong>rojo</strong> si estás cerca, <strong>azul</strong>{' '}
                       si estás lejos.
+                    </p>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => selectMode('blur', true)}
+                    className="w-full text-left p-2.5 rounded-lg border border-stone-200 hover:border-orange-200 hover:bg-stone-50 transition-colors cursor-pointer"
+                  >
+                    <div className="font-bold text-stone-900 flex items-center justify-between">
+                      <span>📸 4. Difuso</span>
+                      <span className="text-[10px] text-[#EA580C] uppercase">
+                        {METRO_BLUR_MAX_GUESSES} intentos →
+                      </span>
+                    </div>
+                    <p className="text-stone-600 mt-0.5 leading-snug">
+                      Reconoce la estación en una <strong>foto borrosa</strong> que se va aclarando.
                     </p>
                   </button>
                 </div>
@@ -921,6 +1029,22 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog }) => 
               </>
             )}
 
+            {helpScope === 'blur' && (
+              <>
+                <p className="text-stone-600 leading-relaxed mb-3.5">
+                  Tienes <strong>{METRO_BLUR_MAX_GUESSES} intentos</strong>. Cada fallo aclara un poco
+                  la foto y te dice si tu estación comparte línea con la secreta.
+                </p>
+                <button
+                  type="button"
+                  onClick={dismissHelp}
+                  className="w-full py-2 rounded-lg font-bold text-xs uppercase tracking-wider text-white bg-[#FF6A00] hover:bg-[#EA580C] cursor-pointer"
+                >
+                  Jugar Difuso
+                </button>
+              </>
+            )}
+
             {helpScope === 'radar' && (
               <>
                 <p className="text-stone-600 leading-relaxed mb-3">
@@ -957,7 +1081,7 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog }) => 
       {/* Modal de estadísticas */}
       {showStats && (
         <div
-          className="fixed inset-0 z-50 bg-stone-900/45 flex items-center justify-center p-4"
+          className="animate-backdrop fixed inset-0 z-50 bg-stone-900/45 flex items-center justify-center p-4"
           onClick={() => setShowStats(false)}
         >
           <div
@@ -1012,6 +1136,9 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog }) => 
             <p className="text-center text-[11px] text-stone-500">
               🥔 Papa caliente: <strong>{stats.heatWon}</strong> de {stats.heatPlayed} ganadas ·
               racha <strong>{stats.heatStreak}</strong>
+              <br />
+              📸 Difuso: <strong>{stats.blurWon}</strong> de {stats.blurPlayed} ganadas · racha{' '}
+              <strong>{stats.blurStreak}</strong>
             </p>
 
             <div className="space-y-1.5">

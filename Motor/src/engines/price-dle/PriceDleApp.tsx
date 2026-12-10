@@ -400,7 +400,7 @@ export const PriceDleApp: React.FC<PriceDleAppProps> = ({ config, catalog }) => 
       )}
 
       {/* Tablero principal */}
-      <main className={`mt-6 ${hydrated ? 'opacity-100 transition-opacity' : 'opacity-95'}`}>
+      <main key={mode} className={`animate-reveal mt-6 ${hydrated ? 'opacity-100 transition-opacity' : 'opacity-95'}`}>
         {mode === 'classic' ? (
           <ClassicMode
             config={config}
@@ -435,7 +435,7 @@ export const PriceDleApp: React.FC<PriceDleAppProps> = ({ config, catalog }) => 
       {/* Modal de instrucciones: Ambos modos al entrar -> Personalizado al elegir modo */}
       {showHelp && (
         <div
-          className="fixed inset-0 z-50 bg-slate-900/45 flex items-center justify-center p-4"
+          className="animate-backdrop fixed inset-0 z-50 bg-slate-900/45 flex items-center justify-center p-4"
           onClick={dismissHelp}
         >
           <div
@@ -644,7 +644,7 @@ export const PriceDleApp: React.FC<PriceDleAppProps> = ({ config, catalog }) => 
       {/* Modal limpio de estadísticas */}
       {showStats && (
         <div
-          className="fixed inset-0 z-50 bg-slate-900/45 flex items-center justify-center p-4"
+          className="animate-backdrop fixed inset-0 z-50 bg-slate-900/45 flex items-center justify-center p-4"
           onClick={() => setShowStats(false)}
         >
           <div

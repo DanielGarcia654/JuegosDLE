@@ -210,3 +210,61 @@
     animation: none !important;
   }
 }
+
+/* Entradas suaves compartidas. "backwards" evita dejar un transform que tape menús flotantes. */
+@keyframes revealIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+.animate-reveal {
+  animation: revealIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.animate-backdrop {
+  animation: fadeIn 0.2s ease-out backwards;
+}
+
+/* Preguntas frecuentes: aparecen suave en cualquier navegador... */
+details[open] > :not(summary) {
+  animation: revealIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+/* ...y además abren y cierran con altura animada donde el navegador lo permite. */
+@supports selector(::details-content) {
+  :root {
+    interpolate-size: allow-keywords;
+  }
+
+  details::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition:
+      block-size 0.3s ease,
+      content-visibility 0.3s allow-discrete;
+  }
+
+  details[open]::details-content {
+    block-size: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-reveal,
+  .animate-backdrop,
+  details[open] > :not(summary) {
+    animation: none !important;
+  }
+
+  details::details-content {
+    transition: none !important;
+  }
+}

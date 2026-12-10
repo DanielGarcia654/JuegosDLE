@@ -1,6 +1,6 @@
 import type { MetroCatalog, MetroStation } from '../../../configuracion/types';
 
-export type MetroGameMode = 'classic' | 'radar' | 'heat';
+export type MetroGameMode = 'classic' | 'radar' | 'heat' | 'blur';
 export type MatchStatus = 'exact' | 'partial' | 'miss';
 export type DirectionHint = 'exact' | 'higher' | 'lower';
 
@@ -40,6 +40,10 @@ export interface MetroSavedDayState {
     guessIds: string[];
     status: 'playing' | 'won' | 'lost';
   };
+  blur?: {
+    guessIds: string[];
+    status: 'playing' | 'won' | 'lost';
+  };
 }
 
 export interface MetroPlayerStats {
@@ -54,6 +58,10 @@ export interface MetroPlayerStats {
   heatWon: number;
   heatStreak: number;
   lastHeatWinDate?: string;
+  blurPlayed: number;
+  blurWon: number;
+  blurStreak: number;
+  lastBlurWinDate?: string;
   lastClassicWinDate?: string;
   lastRadarWinDate?: string;
   guessDistribution: Record<number, number>;
@@ -64,6 +72,7 @@ export const METRO_TIMEZONE = 'America/Mexico_City';
 export const METRO_CLASSIC_MAX_GUESSES = 10;
 export const METRO_RADAR_MAX_GUESSES = 6;
 export const METRO_HEAT_MAX_GUESSES = 5;
+export const METRO_BLUR_MAX_GUESSES = 5;
 
 /** Temperaturas del modo Papa caliente, de más cerca a más lejos. */
 export const HEAT_LEVELS = [
@@ -280,6 +289,9 @@ export function getDefaultMetroStats(): MetroPlayerStats {
     heatPlayed: 0,
     heatWon: 0,
     heatStreak: 0,
+    blurPlayed: 0,
+    blurWon: 0,
+    blurStreak: 0,
     guessDistribution: {},
   };
 }
@@ -295,6 +307,7 @@ export function expireStreaks(stats: MetroPlayerStats, todayStr: string): MetroP
     classicStreak: alive(stats.lastClassicWinDate) ? stats.classicStreak : 0,
     radarStreak: alive(stats.lastRadarWinDate) ? stats.radarStreak : 0,
     heatStreak: alive(stats.lastHeatWinDate) ? stats.heatStreak : 0,
+    blurStreak: alive(stats.lastBlurWinDate) ? stats.blurStreak : 0,
   };
 }
 
@@ -310,11 +323,12 @@ export function buildMetroShareText(params: {
   domain: string;
 }): string {
   const { mode, dayNumber, won, evals, maxGuesses, streak, domain } = params;
-  const modeLabel = { classic: 'Clásico', radar: 'Radar', heat: 'Papa caliente' }[mode];
+  const modeLabel = { classic: 'Clásico', radar: 'Radar', heat: 'Papa caliente', blur: 'Difuso' }[mode];
   const score = won ? `${evals.length}/${maxGuesses}` : `X/${maxGuesses}`;
 
   const rows = evals.map((e) => {
     if (mode === 'heat') return e.isWin ? '🎯' : heatLevel(e.distanceKm).emoji;
+    if (mode === 'blur') return e.isWin ? '🎯' : e.lines === 'miss' ? '🟥' : '🟨';
     if (mode === 'radar') {
       const distIcon = e.isWin ? '🎯' : e.distanceKm <= 2 ? '🟧' : e.distanceKm <= 5 ? '🟨' : '🟥';
       return `${statusEmoji(e.lines)}${distIcon}${e.compassArrow}`;
@@ -330,5 +344,5 @@ export function buildMetroShareText(params: {
   });
 
   const streakLine = streak > 0 ? `\n🔥 Racha: ${streak} ${streak === 1 ? 'día' : 'días'}` : '';
-  return `🚇 METRODLE #${dayNumber} — ${modeLabel} (${score})\n${rows.join(mode === 'heat' ? '' : '\n')}${streakLine}\n${domain}`;
+  return `🚇 METRODLE #${dayNumber} — ${modeLabel} (${score})\n${rows.join(mode === 'heat' || mode === 'blur' ? '' : '\n')}${streakLine}\n${domain}`;
 }

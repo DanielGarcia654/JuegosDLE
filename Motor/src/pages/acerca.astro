@@ -10,25 +10,26 @@ import { SITIO_INFO } from '../../configuracion/sitio';
   <main class="w-full max-w-2xl mx-auto px-4 py-8">
     <div class="mb-4">
       <a
+        data-back
         href="/"
-        class="inline-flex items-center gap-1.5 text-xs font-bold text-[#0095DA] hover:text-[#173F7A] transition-colors"
+        class="inline-flex items-center gap-1.5 text-xs font-bold text-stone-700 hover:text-stone-950 transition-colors"
       >
         ← Volver al inicio
       </a>
     </div>
 
-    <article class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6 text-sm text-slate-700 leading-relaxed">
-      <header class="border-b border-slate-100 pb-4">
-        <h1 class="font-display text-2xl sm:text-3xl font-bold uppercase text-[#173F7A]">
+    <article class="animate-reveal bg-white rounded-xl border border-stone-200 shadow-sm p-6 sm:p-8 space-y-6 text-sm text-stone-700 leading-relaxed">
+      <header class="border-b border-stone-100 pb-4">
+        <h1 class="font-display text-2xl sm:text-3xl font-bold uppercase text-stone-900">
           Acerca de {SITIO_INFO.suiteName} y Contacto
         </h1>
-        <p class="text-xs text-slate-400 mt-1">
+        <p class="text-xs text-stone-400 mt-1">
           Juegos diarios tropicalizados para {SITIO_INFO.country} y Latinoamérica
         </p>
       </header>
 
       <section class="space-y-2">
-        <h2 class="font-display text-base font-bold uppercase text-[#173F7A]">
+        <h2 class="font-display text-base font-bold uppercase text-stone-900">
           ¿Qué es Simidle?
         </h2>
         <p>
@@ -44,7 +45,7 @@ import { SITIO_INFO } from '../../configuracion/sitio';
       </section>
 
       <section class="space-y-2">
-        <h2 class="font-display text-base font-bold uppercase text-[#173F7A]">
+        <h2 class="font-display text-base font-bold uppercase text-stone-900">
           ¿Qué es Metrodle?
         </h2>
         <p>
@@ -55,8 +56,8 @@ import { SITIO_INFO } from '../../configuracion/sitio';
       </section>
 
       <section class="space-y-2">
-        <h2 class="font-display text-base font-bold uppercase text-[#173F7A]">
-          Sobre el catálogo y los precios
+        <h2 class="font-display text-base font-bold uppercase text-stone-900">
+          Simidle: catálogo y precios
         </h2>
         <p>
           Los precios mostrados se obtienen periódicamente de catálogos públicos con fines
@@ -67,7 +68,7 @@ import { SITIO_INFO } from '../../configuracion/sitio';
       </section>
 
       <section class="space-y-2">
-        <h2 class="font-display text-base font-bold uppercase text-[#173F7A]">
+        <h2 class="font-display text-base font-bold uppercase text-stone-900">
           Autor y contacto
         </h2>
         <p>
@@ -77,11 +78,11 @@ import { SITIO_INFO } from '../../configuracion/sitio';
           Para reportar un precio o dato desactualizado, sugerir nuevos productos, proponer colaboraciones
           o solicitar el retiro de algún contenido, escribe a:
         </p>
-        <div class="bg-sky-50 border border-sky-200 rounded-lg px-4 py-3 text-xs">
-          <span class="text-slate-600">Correo de contacto: </span>
+        <div class="bg-stone-50 border border-stone-200 rounded-lg px-4 py-3 text-xs">
+          <span class="text-stone-600">Correo de contacto: </span>
           <a
             href={`mailto:${SITIO_INFO.contactEmail}`}
-            class="font-mono font-bold text-[#173F7A] underline hover:text-[#0095DA]"
+            class="font-mono font-bold text-stone-900 underline hover:text-stone-950"
           >
             {SITIO_INFO.contactEmail}
           </a>

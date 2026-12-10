@@ -10,25 +10,26 @@ import { SITIO_INFO } from '../../configuracion/sitio';
   <main class="w-full max-w-2xl mx-auto px-4 py-8">
     <div class="mb-4">
       <a
+        data-back
         href="/"
-        class="inline-flex items-center gap-1.5 text-xs font-bold text-[#0095DA] hover:text-[#173F7A] transition-colors"
+        class="inline-flex items-center gap-1.5 text-xs font-bold text-stone-700 hover:text-stone-950 transition-colors"
       >
         ← Volver al inicio
       </a>
     </div>
 
-    <article class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6 text-sm text-slate-700 leading-relaxed">
-      <header class="border-b border-slate-100 pb-4">
-        <h1 class="font-display text-2xl sm:text-3xl font-bold uppercase text-[#173F7A]">
+    <article class="animate-reveal bg-white rounded-xl border border-stone-200 shadow-sm p-6 sm:p-8 space-y-6 text-sm text-stone-700 leading-relaxed">
+      <header class="border-b border-stone-100 pb-4">
+        <h1 class="font-display text-2xl sm:text-3xl font-bold uppercase text-stone-900">
           Aviso de Privacidad
         </h1>
-        <p class="text-xs text-slate-400 mt-1">
+        <p class="text-xs text-stone-400 mt-1">
           Última actualización: {SITIO_INFO.lastUpdated} · {SITIO_INFO.country}
         </p>
       </header>
 
       <section class="space-y-2">
-        <h2 class="font-display text-base font-bold uppercase text-[#173F7A]">
+        <h2 class="font-display text-base font-bold uppercase text-stone-900">
           1. Responsable del proyecto
         </h2>
         <p>
@@ -38,7 +39,7 @@ import { SITIO_INFO } from '../../configuracion/sitio';
           <strong>{SITIO_INFO.suiteName}</strong>: Simidle y Metrodle), con correo de contacto{' '}
           <a
             href={`mailto:${SITIO_INFO.contactEmail}`}
-            class="font-bold text-[#0095DA] underline hover:text-[#173F7A]"
+            class="font-bold text-stone-700 underline hover:text-stone-950"
           >
             {SITIO_INFO.contactEmail}
           </a>, pone a disposición el presente Aviso de Privacidad.
@@ -46,7 +47,7 @@ import { SITIO_INFO } from '../../configuracion/sitio';
       </section>
 
       <section class="space-y-2">
-        <h2 class="font-display text-base font-bold uppercase text-[#173F7A]">
+        <h2 class="font-display text-base font-bold uppercase text-stone-900">
           2. Datos almacenados localmente (localStorage)
         </h2>
         <p>
@@ -62,7 +63,7 @@ import { SITIO_INFO } from '../../configuracion/sitio';
       </section>
 
       <section class="space-y-2">
-        <h2 class="font-display text-base font-bold uppercase text-[#173F7A]">
+        <h2 class="font-display text-base font-bold uppercase text-stone-900">
           3. Cookies, analítica y publicidad de terceros (Google AdSense)
         </h2>
         <p>
@@ -78,7 +79,7 @@ import { SITIO_INFO } from '../../configuracion/sitio';
             href="https://adssettings.google.com/"
             target="_blank"
             rel="noopener noreferrer"
-            class="font-bold text-[#0095DA] underline hover:text-[#173F7A]"
+            class="font-bold text-stone-700 underline hover:text-stone-950"
           >
             Configuración de anuncios de Google
           </a>{' '}
@@ -87,7 +88,7 @@ import { SITIO_INFO } from '../../configuracion/sitio';
             href="https://policies.google.com/technologies/ads"
             target="_blank"
             rel="noopener noreferrer"
-            class="font-bold text-[#0095DA] underline hover:text-[#173F7A]"
+            class="font-bold text-stone-700 underline hover:text-stone-950"
           >
             Políticas de publicidad de Google
           </a>.
@@ -95,7 +96,7 @@ import { SITIO_INFO } from '../../configuracion/sitio';
       </section>
 
       <section class="space-y-2">
-        <h2 class="font-display text-base font-bold uppercase text-[#173F7A]">
+        <h2 class="font-display text-base font-bold uppercase text-stone-900">
           4. Enlaces a redes sociales y terceros
         </h2>
         <p>
@@ -106,7 +107,7 @@ import { SITIO_INFO } from '../../configuracion/sitio';
       </section>
 
       <section class="space-y-2">
-        <h2 class="font-display text-base font-bold uppercase text-[#173F7A]">
+        <h2 class="font-display text-base font-bold uppercase text-stone-900">
           5. Derechos ARCO y contacto
         </h2>
         <p>
@@ -114,7 +115,7 @@ import { SITIO_INFO } from '../../configuracion/sitio';
           tienes cualquier duda sobre la privacidad del sitio, puedes escribirnos directamente a{' '}
           <a
             href={`mailto:${SITIO_INFO.contactEmail}`}
-            class="font-bold text-[#0095DA] underline hover:text-[#173F7A]"
+            class="font-bold text-stone-700 underline hover:text-stone-950"
           >
             {SITIO_INFO.contactEmail}
           </a>.

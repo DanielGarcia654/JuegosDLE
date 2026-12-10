@@ -134,7 +134,7 @@ export const SharePanel: React.FC<SharePanelProps> = ({
     open && typeof document !== 'undefined'
       ? createPortal(
           <div
-            className="fixed inset-0 z-50 bg-slate-900/45 flex items-center justify-center p-4"
+            className="animate-backdrop fixed inset-0 z-50 bg-slate-900/45 flex items-center justify-center p-4"
             onClick={() => setOpen(false)}
           >
             <div
