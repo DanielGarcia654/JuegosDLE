@@ -1,0 +1,33 @@
+---
+import { SITIO_INFO } from '../../configuracion/sitio';
+
+interface Props {
+  slot: string;
+  label?: string;
+}
+
+const { slot, label = 'Publicidad' } = Astro.props;
+const client = SITIO_INFO.adsenseClient;
+const isEnabled = Boolean(client && slot);
+---
+
+{
+  isEnabled && (
+    <aside class="w-full max-w-2xl mx-auto px-4 my-4 text-center" aria-label={label}>
+      <div class="text-[10px] uppercase tracking-widest text-slate-400 mb-1">{label}</div>
+      <div class="bg-white/60 border border-slate-200/70 rounded-xl p-2 min-h-[90px] flex items-center justify-center overflow-hidden">
+        <ins
+          class="adsbygoogle"
+          style="display:block;width:100%;"
+          data-ad-client={client}
+          data-ad-slot={slot}
+          data-ad-format="auto"
+          data-full-width-responsive="true"
+        />
+      </div>
+      <script is:inline>
+        (window.adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </aside>
+  )
+}

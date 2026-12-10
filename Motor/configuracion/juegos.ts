@@ -49,7 +49,20 @@ export const JUEGOS: Record<string, GameConfig> = {
     },
     disclaimer:
       'Juego fan-made de entretenimiento, sin afiliación ni patrocinio oficial de Farmacias Similares. Precios públicos de referencia en MXN.',
-    shareDomain: 'simidle.mx',
+    shareDomain: 'juegosdle.app/simidle',
+  },
+  metrodle: {
+    id: 'metrodle',
+    slug: 'metrodle',
+    name: 'Metrodle',
+    shortName: 'METRODLE',
+    tagline:
+      'Adivina la estación diaria del Metro CDMX por línea, profundidad, alcaldía y afluencia. Próximamente.',
+    engine: 'attribute-dle',
+    status: 'coming-soon',
+    emoji: '🚇',
+    disclaimer: 'Próximamente.',
+    shareDomain: 'juegosdle.app/metrodle',
   },
   medicdle: {
     id: 'medicdle',
@@ -61,7 +74,7 @@ export const JUEGOS: Record<string, GameConfig> = {
     status: 'coming-soon',
     emoji: '🩺',
     disclaimer: 'Próximamente.',
-    shareDomain: 'medicdle.mx',
+    shareDomain: 'juegosdle.app/medicdle',
   },
   '3bdle': {
     id: '3bdle',
@@ -73,19 +86,7 @@ export const JUEGOS: Record<string, GameConfig> = {
     status: 'coming-soon',
     emoji: '🛒',
     disclaimer: 'Próximamente.',
-    shareDomain: '3bdle.mx',
-  },
-  ben10dle: {
-    id: 'ben10dle',
-    slug: 'ben10dle',
-    name: 'Ben10dle',
-    shortName: 'BEN10DLE',
-    tagline: 'Adivina el alien por sus características en doblaje latino. Próximamente.',
-    engine: 'attribute-dle',
-    status: 'coming-soon',
-    emoji: '👽',
-    disclaimer: 'Próximamente.',
-    shareDomain: 'ben10dle.mx',
+    shareDomain: 'juegosdle.app/3bdle',
   },
 };
 

@@ -1,0 +1,125 @@
+---
+interface Props {
+  totalProducts: number;
+}
+
+const { totalProducts } = Astro.props;
+
+const schemaData = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Simidle — Juego diario de precios en MXN',
+  url: 'https://juegosdle.app/simidle',
+  applicationCategory: 'GameApplication',
+  operatingSystem: 'Web',
+  inLanguage: 'es-MX',
+  isAccessibleForFree: true,
+  description:
+    'Juego diario gratuito en español donde adivinas el precio real en pesos mexicanos (MXN) de productos cotidianos de farmacia, botiquín y souvenirs.',
+};
+---
+
+<section
+  aria-labelledby="simidle-info-heading"
+  class="w-full max-w-2xl mx-auto px-4 pb-10 mt-2"
+>
+  <div class="bg-white/75 rounded-xl border border-slate-200/80 p-5 text-xs text-slate-600 space-y-4 leading-relaxed">
+    <div class="space-y-1.5">
+      <h2
+        id="simidle-info-heading"
+        class="font-display text-base font-bold uppercase text-[#173F7A]"
+      >
+        ¿Qué es Simidle?
+      </h2>
+      <p>
+        <strong>Simidle</strong> es el juego diario mexicano de precios en{' '}
+        <strong>pesos mexicanos (MXN)</strong> inspirado en los clásicos <em>-dle</em>. Cada día
+        pones a prueba tu ojo de comprador adivinando cuánto cuesta realmente un artículo de
+        nuestro catálogo curado de <strong>{totalProducts} productos cotidianos</strong> de
+        farmacia, botiquín, vitaminas, cuidado personal y souvenirs.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div class="bg-slate-50/80 border border-slate-200/70 rounded-lg p-3 space-y-1">
+        <h3 class="font-bold text-[#173F7A]">💊 Modo Clásico (6 intentos)</h3>
+        <p>
+          Adivina el precio de 1 producto usando las pistas de cercanía:{' '}
+          <strong>🟩 Acierto (±5%)</strong>, <strong>🟧 ¡Muy cerca! (±10%)</strong>,{' '}
+          <strong>🟨 Tibio (±25%)</strong> y <strong>🟥 Lejos</strong>, junto con flechas para
+          subir o bajar.
+        </p>
+      </div>
+      <div class="bg-slate-50/80 border border-slate-200/70 rounded-lg p-3 space-y-1">
+        <h3 class="font-bold text-[#173F7A]">🧾 Modo Mostrador (5 rondas)</h3>
+        <p>
+          Calcula el precio de 5 artículos seguidos con 1 intento por producto para sumar hasta{' '}
+          <strong>5,000 puntos</strong> en el ticket del mostrador, incluyendo el cálculo de
+          ahorro en <strong>Lunes (−25%)</strong>.
+        </p>
+      </div>
+    </div>
+
+    <div class="space-y-2 pt-1">
+      <h3 class="font-display text-sm font-bold uppercase text-[#173F7A]">
+        Preguntas frecuentes
+      </h3>
+
+      <details class="group border border-slate-200/80 rounded-lg bg-white/80 px-3 py-2">
+        <summary class="font-bold text-slate-800 cursor-pointer list-none flex items-center justify-between">
+          <span>¿A qué hora cambia el reto diario?</span>
+          <span class="text-slate-400 group-open:rotate-180 transition-transform">▾</span>
+        </summary>
+        <p class="mt-2 text-slate-600">
+          El reto se actualiza automáticamente todos los días a las <strong>00:00 hrs</strong>{' '}
+          (hora del Centro de México, <code>America/Mexico_City</code>), y es el mismo producto
+          para todos los jugadores.
+        </p>
+      </details>
+
+      <details class="group border border-slate-200/80 rounded-lg bg-white/80 px-3 py-2">
+        <summary class="font-bold text-slate-800 cursor-pointer list-none flex items-center justify-between">
+          <span>¿Los precios son exactos o pueden variar?</span>
+          <span class="text-slate-400 group-open:rotate-180 transition-transform">▾</span>
+        </summary>
+        <p class="mt-2 text-slate-600">
+          Los valores corresponden a precios de referencia obtenidos de catálogos públicos en MXN.
+          Pueden variar por sucursal, zona geográfica o promociones temporales. Este sitio no
+          realiza ventas ni está afiliado a ninguna cadena comercial (consulta el{' '}
+          <a href="/aviso-legal" class="underline text-[#0095DA] hover:text-[#173F7A]">
+            Aviso legal
+          </a>
+          ).
+        </p>
+      </details>
+
+      <details class="group border border-slate-200/80 rounded-lg bg-white/80 px-3 py-2">
+        <summary class="font-bold text-slate-800 cursor-pointer list-none flex items-center justify-between">
+          <span>¿Necesito registrarme para guardar mi racha?</span>
+          <span class="text-slate-400 group-open:rotate-180 transition-transform">▾</span>
+        </summary>
+        <p class="mt-2 text-slate-600">
+          No. Tus rachas, estadísticas y progreso diario se guardan directamente en el{' '}
+          <code>localStorage</code> de tu navegador sin cuentas ni contraseñas.
+        </p>
+      </details>
+
+      <details class="group border border-slate-200/80 rounded-lg bg-white/80 px-3 py-2">
+        <summary class="font-bold text-slate-800 cursor-pointer list-none flex items-center justify-between">
+          <span>¿Cómo reporto un precio o sugiero un nuevo juego?</span>
+          <span class="text-slate-400 group-open:rotate-180 transition-transform">▾</span>
+        </summary>
+        <p class="mt-2 text-slate-600">
+          Puedes escribir directamente al autor desde la sección de{' '}
+          <a href="/acerca" class="underline text-[#0095DA] hover:text-[#173F7A]">
+            Acerca y Contacto
+          </a>{' '}
+          para reportar precios, sugerir productos o proponer nuevos juegos para la suite{' '}
+          <strong>JuegosDLE</strong>.
+        </p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<script type="application/ld+json" set:html={JSON.stringify(schemaData)} />

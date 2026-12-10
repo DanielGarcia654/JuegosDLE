@@ -1,7 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import AdSlot from '../components/AdSlot.astro';
+import SimidleSeoSection from '../components/SimidleSeoSection.astro';
 import { getGameConfig } from '../../configuracion/juegos';
 import { loadPriceCatalog } from '../../configuracion/loadCatalog';
+import { SITIO_INFO } from '../../configuracion/sitio';
 import { PriceDleApp } from '../engines/price-dle/PriceDleApp';
 
 const config = getGameConfig('simidle');
@@ -9,10 +12,13 @@ const catalog = loadPriceCatalog('simidle');
 ---
 
 <BaseLayout
-  title={`${config.name} — Adivina el precio diario en MXN`}
+  title={`${config.name} — Adivina el precio diario en MXN | ${SITIO_INFO.suiteName}`}
   description={config.tagline}
   activeGameId={config.id}
   bgColor={config.theme?.bgPage}
+  canonicalPath="/simidle"
 >
   <PriceDleApp client:load config={config} catalog={catalog} />
+  <AdSlot slot={SITIO_INFO.adsenseSlots.simidleBottom} />
+  <SimidleSeoSection totalProducts={catalog.totalItems} />
 </BaseLayout>

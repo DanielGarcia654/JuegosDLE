@@ -1,16 +1,23 @@
 ---
 import '../styles/global.css';
 import { LISTA_JUEGOS } from '../../configuracion/juegos';
+import { SITIO_INFO } from '../../configuracion/sitio';
 
 interface Props {
   title: string;
   description: string;
   activeGameId?: string;
   bgColor?: string;
+  canonicalPath?: string;
 }
 
-const { title, description, activeGameId = '' } = Astro.props;
+const { title, description, activeGameId = '', canonicalPath } = Astro.props;
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+const canonicalUrl = new URL(canonicalPath ?? Astro.url.pathname, SITIO_INFO.siteUrl).toString();
+const adsenseClient = SITIO_INFO.adsenseClient;
+
+const faviconSvg =
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230095DA' stroke='%23173F7A' stroke-width='4'/%3E%3Cpath d='M26 16h12v10h10v12H38v10H26V38H16V26h10z' fill='%23FFFFFF'/%3E%3C/svg%3E";
 ---
 
 <!doctype html>
@@ -20,9 +27,31 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href={faviconSvg} />
+
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content={SITIO_INFO.suiteName} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    {
+      adsenseClient && (
+        <>
+          <meta name="google-adsense-account" content={adsenseClient} />
+          <script
+            async
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClient}`}
+            crossorigin="anonymous"
+          />
+        </>
+      )
+    }
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
