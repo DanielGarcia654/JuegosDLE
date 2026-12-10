@@ -1,6 +1,6 @@
 import type { MetroCatalog, MetroStation } from '../../../configuracion/types';
 
-export type MetroGameMode = 'classic' | 'radar';
+export type MetroGameMode = 'classic' | 'radar' | 'heat';
 export type MatchStatus = 'exact' | 'partial' | 'miss';
 export type DirectionHint = 'exact' | 'higher' | 'lower';
 
@@ -36,6 +36,10 @@ export interface MetroSavedDayState {
     guessIds: string[];
     status: 'playing' | 'won' | 'lost';
   };
+  heat?: {
+    guessIds: string[];
+    status: 'playing' | 'won' | 'lost';
+  };
 }
 
 export interface MetroPlayerStats {
@@ -46,6 +50,10 @@ export interface MetroPlayerStats {
   radarPlayed: number;
   radarWon: number;
   radarStreak: number;
+  heatPlayed: number;
+  heatWon: number;
+  heatStreak: number;
+  lastHeatWinDate?: string;
   lastClassicWinDate?: string;
   lastRadarWinDate?: string;
   guessDistribution: Record<number, number>;
@@ -53,8 +61,22 @@ export interface MetroPlayerStats {
 
 export const METRO_LAUNCH_DATE = '2026-12-09';
 export const METRO_TIMEZONE = 'America/Mexico_City';
-export const METRO_CLASSIC_MAX_GUESSES = 8;
+export const METRO_CLASSIC_MAX_GUESSES = 10;
 export const METRO_RADAR_MAX_GUESSES = 6;
+export const METRO_HEAT_MAX_GUESSES = 5;
+
+/** Temperaturas del modo Papa caliente, de más cerca a más lejos. */
+export const HEAT_LEVELS = [
+  { id: 'burning', label: 'Ardiendo', maxKm: 1.5, color: '#dc2626', textColor: '#fff', emoji: '🟥' },
+  { id: 'hot', label: 'Caliente', maxKm: 3, color: '#f97316', textColor: '#fff', emoji: '🟧' },
+  { id: 'warm', label: 'Tibio', maxKm: 5, color: '#facc15', textColor: '#1c1917', emoji: '🟨' },
+  { id: 'cool', label: 'Fresco', maxKm: 8, color: '#22c55e', textColor: '#fff', emoji: '🟩' },
+  { id: 'cold', label: 'Frío', maxKm: Infinity, color: '#2563eb', textColor: '#fff', emoji: '🟦' },
+];
+
+export function heatLevel(km: number) {
+  return HEAT_LEVELS.find((h) => km <= h.maxKm)!;
+}
 
 export function normalizeText(str: string): string {
   return str
@@ -90,9 +112,9 @@ export function pickDailyMetroStation(
   stations: MetroStation[],
   mode: MetroGameMode,
   seedKey: string,
-  excludeId?: string
+  excludeIds: string[] = []
 ): MetroStation {
-  const pool = excludeId ? stations.filter((s) => s.id !== excludeId) : stations;
+  const pool = stations.filter((s) => !excludeIds.includes(s.id));
   const rng = createRng(hashString(`metrodle:${mode}:${seedKey}`));
   return pool[Math.floor(rng() * pool.length)];
 }
@@ -255,7 +277,10 @@ export function getDefaultMetroStats(): MetroPlayerStats {
     radarPlayed: 0,
     radarWon: 0,
     radarStreak: 0,
-    guessDistribution: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0 },
+    heatPlayed: 0,
+    heatWon: 0,
+    heatStreak: 0,
+    guessDistribution: {},
   };
 }
 
@@ -269,6 +294,7 @@ export function expireStreaks(stats: MetroPlayerStats, todayStr: string): MetroP
     ...stats,
     classicStreak: alive(stats.lastClassicWinDate) ? stats.classicStreak : 0,
     radarStreak: alive(stats.lastRadarWinDate) ? stats.radarStreak : 0,
+    heatStreak: alive(stats.lastHeatWinDate) ? stats.heatStreak : 0,
   };
 }
 
@@ -284,10 +310,11 @@ export function buildMetroShareText(params: {
   domain: string;
 }): string {
   const { mode, dayNumber, won, evals, maxGuesses, streak, domain } = params;
-  const modeLabel = mode === 'classic' ? 'Clásico' : 'Radar';
+  const modeLabel = { classic: 'Clásico', radar: 'Radar', heat: 'Papa caliente' }[mode];
   const score = won ? `${evals.length}/${maxGuesses}` : `X/${maxGuesses}`;
 
   const rows = evals.map((e) => {
+    if (mode === 'heat') return e.isWin ? '🎯' : heatLevel(e.distanceKm).emoji;
     if (mode === 'radar') {
       const distIcon = e.isWin ? '🎯' : e.distanceKm <= 2 ? '🟧' : e.distanceKm <= 5 ? '🟨' : '🟥';
       return `${statusEmoji(e.lines)}${distIcon}${e.compassArrow}`;
@@ -303,5 +330,5 @@ export function buildMetroShareText(params: {
   });
 
   const streakLine = streak > 0 ? `\n🔥 Racha: ${streak} ${streak === 1 ? 'día' : 'días'}` : '';
-  return `🚇 METRODLE #${dayNumber} — ${modeLabel} (${score})\n${rows.join('\n')}${streakLine}\n${domain}`;
+  return `🚇 METRODLE #${dayNumber} — ${modeLabel} (${score})\n${rows.join(mode === 'heat' ? '' : '\n')}${streakLine}\n${domain}`;
 }

@@ -1,0 +1,140 @@
+import React, { useState } from 'react';
+import type { MetroCatalog, MetroLevel, MetroStation } from '../../../configuracion/types';
+import { formatMillions, normalizeText } from './metroLogic';
+import { LinePill } from './MetroLogo';
+
+const LEVEL_HELP: Record<MetroLevel, string> = {
+  Elevada: 'en un puente, arriba de la calle',
+  Superficial: 'al nivel de la calle',
+  Subterránea: 'bajo la calle, a poca profundidad',
+  'Túnel profundo': 'excavada muy abajo',
+};
+
+export const StationFacts: React.FC<{ station: MetroStation; catalog: MetroCatalog }> = ({
+  station,
+  catalog,
+}) => {
+  const facts: Array<[string, React.ReactNode]> = [
+    [
+      'Línea(s)',
+      <span className="flex flex-wrap gap-1">
+        {station.lines.map((l) => (
+          <LinePill key={l} lineId={l} meta={catalog.lineMeta[l]} />
+        ))}
+      </span>,
+    ],
+    ['Nivel', station.levels.join(' / ')],
+    ['Alcaldía / municipio', station.boroughs.join(' / ')],
+    ['Inaugurada', station.year],
+    [
+      'Afluencia',
+      `${station.popularityTier} · #${station.ridershipRank} de ${catalog.totalStations} (${formatMillions(station.annualRidership)})`,
+    ],
+    ['Conexiones', station.connections.join(', ') || 'Sin dato'],
+  ];
+
+  return (
+    <dl className="grid grid-cols-2 gap-1.5 text-left text-[11px]">
+      {facts.map(([label, value]) => (
+        <div key={label} className="rounded-lg bg-stone-50 border border-stone-200/80 px-2.5 py-1.5">
+          <dt className="text-[9.5px] font-bold uppercase tracking-wider text-stone-400">{label}</dt>
+          <dd className="mt-0.5 font-semibold text-stone-800 leading-snug">{value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+};
+
+export const StationGuide: React.FC<{ catalog: MetroCatalog }> = ({ catalog }) => {
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState('');
+  const [line, setLine] = useState<string | null>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+
+  const q = normalizeText(query);
+  const results = catalog.stations.filter(
+    (s) => (!line || s.lines.includes(line)) && (!q || normalizeText(s.name).includes(q))
+  );
+
+  return (
+    <div className="max-w-md mx-auto">
+      <button
+        type="button"
+        onClick={() => setOpen(!open)}
+        aria-expanded={open}
+        className="w-full flex items-center justify-between rounded-lg border border-orange-200 bg-orange-50/70 hover:bg-orange-100/70 px-3 py-2 text-xs font-bold text-orange-950 cursor-pointer transition-colors"
+      >
+        <span>📖 Guía de estaciones (no gasta intentos)</span>
+        <span aria-hidden="true">{open ? '▴' : '▾'}</span>
+      </button>
+
+      {open && (
+        <div className="mt-1.5 rounded-xl border border-stone-200 bg-white shadow-sm p-2.5 space-y-2">
+          <ul className="text-[10.5px] text-stone-600 leading-snug">
+            {Object.entries(LEVEL_HELP).map(([level, help]) => (
+              <li key={level}>
+                <strong>{level}:</strong> {help}.
+              </li>
+            ))}
+          </ul>
+
+          <input
+            type="text"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Buscar estación..."
+            aria-label="Buscar en la guía"
+            autoComplete="off"
+            className="w-full h-9 rounded-lg border border-stone-300 px-3 text-base sm:text-xs focus:outline-none focus:border-[#FF6A00]"
+          />
+
+          <div className="flex flex-wrap items-center gap-1" aria-label="Filtrar por línea">
+            {Object.keys(catalog.lineMeta)
+              .sort((a, b) => (Number(a) || 10) - (Number(b) || 10) || a.localeCompare(b))
+              .map((id) => (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => setLine(line === id ? null : id)}
+                  aria-pressed={line === id}
+                  className={`rounded-md p-0.5 cursor-pointer border-2 ${
+                    line === id ? 'border-stone-900' : 'border-transparent'
+                  }`}
+                >
+                  <LinePill lineId={id} meta={catalog.lineMeta[id]} size="sm" />
+                </button>
+              ))}
+          </div>
+
+          <ul className="max-h-72 overflow-y-auto divide-y divide-stone-100 border-t border-stone-100">
+            {results.length === 0 && (
+              <li className="py-3 text-center text-xs text-stone-400">Sin coincidencias</li>
+            )}
+            {results.map((s) => (
+              <li key={s.id}>
+                <button
+                  type="button"
+                  onClick={() => setSelectedId(selectedId === s.id ? null : s.id)}
+                  aria-expanded={selectedId === s.id}
+                  className="w-full flex items-center justify-between gap-2 py-1.5 px-1 text-left cursor-pointer hover:bg-stone-50"
+                >
+                  <span className="text-xs font-bold text-stone-800 truncate">{s.name}</span>
+                  <span className="flex gap-1 shrink-0">
+                    {s.lines.map((l) => (
+                      <LinePill key={l} lineId={l} meta={catalog.lineMeta[l]} />
+                    ))}
+                  </span>
+                </button>
+                {selectedId === s.id && (
+                  <div className="pb-2">
+                    <StationFacts station={s} catalog={catalog} />
+                  </div>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  );
+};
