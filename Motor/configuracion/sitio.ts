@@ -9,8 +9,8 @@ export const SITIO_INFO = {
 
   // ID de editor de Google AdSense
   adsenseClient: 'ca-pub-3926981460438591',
-  // Pega aquí el ID del bloque de anuncio (data-ad-slot) creado en AdSense
+  // ID del bloque de anuncio (data-ad-slot) creado en AdSense
   adsenseSlots: {
-    simidleBottom: '',
+    simidleBottom: '8450358047',
   },
 } as const;
