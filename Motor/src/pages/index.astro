@@ -19,6 +19,6 @@ const catalog = loadPriceCatalog('simidle');
   canonicalPath="/"
 >
   <PriceDleApp client:load config={config} catalog={catalog} />
-  <AdSlot slot={SITIO_INFO.adsenseSlots.simidleBottom} />
+  <AdSlot adSlot={SITIO_INFO.adsenseSlots.simidleBottom} />
   <SimidleSeoSection totalProducts={catalog.totalItems} />
 </BaseLayout>
