@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import type { MetroCatalog, MetroLevel, MetroStation } from '../../../configuracion/types';
 import { HeatMap } from './HeatMap';
 import { LINE_IDS, LINE_ROUTES } from './lineRoutes';
@@ -56,6 +57,19 @@ export const StationGuide: React.FC<{ catalog: MetroCatalog }> = ({ catalog }) =
   const [showMap, setShowMap] = useState(false);
   const selected = catalog.stations.find((s) => s.id === selectedId);
 
+  // Con la guía abierta la página de fondo no se desplaza; Escape la cierra
+  useEffect(() => {
+    if (!open) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = previous;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [open]);
+
   const q = normalizeText(query);
   const byName = new Map(catalog.stations.map((s) => [s.name, s]));
   // Estaciones agrupadas por línea, en el orden del recorrido
@@ -73,16 +87,42 @@ export const StationGuide: React.FC<{ catalog: MetroCatalog }> = ({ catalog }) =
     <div className="max-w-md mx-auto">
       <button
         type="button"
-        onClick={() => setOpen(!open)}
-        aria-expanded={open}
+        onClick={() => setOpen(true)}
+        aria-haspopup="dialog"
         className="w-full flex items-center justify-between rounded-lg border border-orange-200 bg-orange-50/70 hover:bg-orange-100/70 px-3 py-2 text-xs font-bold text-orange-950 cursor-pointer transition-colors"
       >
         <span>📖 Guía de estaciones (no gasta intentos)</span>
-        <span aria-hidden="true">{open ? '▴' : '▾'}</span>
+        <span aria-hidden="true">›</span>
       </button>
 
-      {open && (
-        <div className="animate-reveal mt-1.5 rounded-xl border border-stone-200 bg-white shadow-sm p-2.5 space-y-2">
+      {open &&
+        createPortal(
+          <div
+            className="animate-backdrop fixed inset-0 z-50 bg-stone-900/45 flex items-start justify-center p-3"
+            onClick={() => setOpen(false)}
+          >
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-label="Guía de estaciones"
+              onClick={(e) => e.stopPropagation()}
+              className="animate-reveal flex w-full max-w-md h-[85dvh] flex-col rounded-xl border border-stone-200 bg-white shadow-xl"
+            >
+              <div className="flex items-center justify-between border-b border-stone-100 px-3 py-2">
+                <h2 className="font-display text-base font-bold uppercase text-stone-900">
+                  Guía de estaciones
+                </h2>
+                <button
+                  type="button"
+                  onClick={() => setOpen(false)}
+                  aria-label="Cerrar guía"
+                  className="w-9 h-9 rounded-full text-stone-500 hover:bg-stone-100 font-bold cursor-pointer"
+                >
+                  ✕
+                </button>
+              </div>
+              {/* Un solo scroll, contenido: así no arrastra la página en iOS */}
+              <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-2.5 pb-2.5 pt-2 space-y-2">
           <ul className="text-[10.5px] text-stone-600 leading-snug">
             {Object.entries(LEVEL_HELP).map(([level, help]) => (
               <li key={level}>
@@ -155,13 +195,13 @@ export const StationGuide: React.FC<{ catalog: MetroCatalog }> = ({ catalog }) =
             </div>
           )}
 
-          <div hidden={showMap} className="max-h-72 overflow-y-auto border-t border-stone-100">
+          <div hidden={showMap} className="border-t border-stone-100">
             {groups.length === 0 && (
               <p className="py-3 text-center text-xs text-stone-400">Sin coincidencias</p>
             )}
             {groups.map((group) => (
               <section key={group.id}>
-                <h3 className="sticky top-0 z-10 flex items-center gap-1.5 bg-stone-100 px-1.5 py-1 text-[10.5px] font-bold text-stone-600">
+                <h3 className="sticky -top-2 z-10 flex items-center gap-1.5 bg-stone-100 px-1.5 py-1 text-[10.5px] font-bold text-stone-600">
                   <LinePill lineId={group.id} meta={catalog.lineMeta[group.id]} />
                   <span className="truncate">
                     {LINE_ROUTES[group.id].split(',')[0]} → {LINE_ROUTES[group.id].split(',').pop()}
@@ -200,8 +240,11 @@ export const StationGuide: React.FC<{ catalog: MetroCatalog }> = ({ catalog }) =
               </section>
             ))}
           </div>
-        </div>
-      )}
+              </div>
+            </div>
+          </div>,
+          document.body
+        )}
     </div>
   );
 };
