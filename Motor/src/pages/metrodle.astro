@@ -3,13 +3,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import AdSlot from '../components/AdSlot.astro';
 import MetrodleSeoSection from '../components/MetrodleSeoSection.astro';
 import { getGameConfig } from '../../configuracion/juegos';
-import { loadMetroCatalog, loadMetroPhotos } from '../../configuracion/loadCatalog';
+import { loadMetroCatalog } from '../../configuracion/loadCatalog';
 import { SITIO_INFO } from '../../configuracion/sitio';
 import { MetrodleApp } from '../engines/attribute-dle/MetrodleApp';
 
 const config = getGameConfig('metrodle');
 const catalog = loadMetroCatalog();
-const photos = loadMetroPhotos();
 
 const metroFaviconSvg =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='14' fill='%23FF6A00' stroke='%231C1917' stroke-width='3'/%3E%3Cpath d='M16 48V20c0-3 2-5 5-5h4c2 0 4 1 5 3l2 5 2-5c1-2 3-3 5-3h4c3 0 5 2 5 5v28h-7V24l-6 14h-6l-6-14v24h-7z' fill='%23FFFFFF'/%3E%3C/svg%3E";
@@ -23,7 +22,7 @@ const metroFaviconSvg =
   faviconHref={metroFaviconSvg}
   canonicalPath="/metrodle"
 >
-  <MetrodleApp client:load config={config} catalog={catalog} photos={photos} />
+  <MetrodleApp client:load config={config} catalog={catalog} />
   <AdSlot adSlot={SITIO_INFO.adsenseSlots.metrodleBottom} />
   <MetrodleSeoSection totalStations={catalog.totalStations} />
 </BaseLayout>

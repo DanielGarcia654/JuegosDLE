@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import type { GameConfig, MetroCatalog, MetroPhoto, MetroStation } from '../../../configuracion/types';
+import type { GameConfig, MetroCatalog, MetroStation } from '../../../configuracion/types';
 import { getDayNumber, getTodayDateStr } from '../price-dle/gameLogic';
 import { SharePanel } from '../price-dle/SharePanel';
 import { playCashRegisterWin, playCloseBeep, playMissBeep, playRegisterBeep } from '../price-dle/sound';
@@ -16,13 +16,15 @@ import {
   METRO_RADAR_MAX_GUESSES,
   METRO_TIMEZONE,
   pickDailyMetroStation,
+  pickIconStation,
   type MatchStatus,
   type MetroGameMode,
   type MetroGuessEval,
   type MetroPlayerStats,
   type MetroSavedDayState,
 } from './metroLogic';
-import { BlurPhoto } from './BlurPhoto';
+import { IconReveal } from './IconReveal';
+import { ICONS } from './stationIcons';
 import { HeatMap } from './HeatMap';
 import { LinePill, MetroLogo } from './MetroLogo';
 import { StationFacts, StationGuide } from './StationGuide';
@@ -50,7 +52,6 @@ const HELP_SESSION_TTL_MS = 30 * 60 * 1000;
 interface MetrodleAppProps {
   config: GameConfig;
   catalog: MetroCatalog;
-  photos: Record<string, MetroPhoto>;
 }
 
 function cellBg(status: MatchStatus): string {
@@ -59,7 +60,7 @@ function cellBg(status: MatchStatus): string {
   return 'bg-rose-500 text-white border-rose-600';
 }
 
-export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog, photos }) => {
+export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog }) => {
   const todayStr = useMemo(() => getTodayDateStr(METRO_TIMEZONE), []);
   const dayNumber = useMemo(() => getDayNumber(todayStr, METRO_LAUNCH_DATE), [todayStr]);
 
@@ -222,16 +223,13 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog, photo
     [catalog.stations, activeSeed, classicTarget.id, radarTarget.id]
   );
 
-  const blurTarget = useMemo(
-    () =>
-      pickDailyMetroStation(
-        catalog.stations.filter((s) => photos[s.id]),
-        'blur',
-        activeSeed,
-        [classicTarget.id, radarTarget.id, heatTarget.id]
-      ),
-    [catalog.stations, photos, activeSeed, classicTarget.id, radarTarget.id, heatTarget.id]
-  );
+  const blurTarget = useMemo(() => {
+    const pool = catalog.stations.filter((s) => ICONS[s.id]);
+    const others = [classicTarget.id, radarTarget.id, heatTarget.id];
+    return isPractice
+      ? pickDailyMetroStation(pool, 'blur', activeSeed, others)
+      : pickIconStation(pool, dayNumber, others);
+  }, [catalog.stations, isPractice, activeSeed, dayNumber, classicTarget.id, radarTarget.id, heatTarget.id]);
 
   const target = {
     classic: classicTarget,
@@ -257,7 +255,9 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog, photo
   const won = evaluated.some((e) => e.isWin);
   // El estado guardado manda: una derrota de hoy no se reabre si cambia el máximo de intentos.
   const lost =
-    !won && (evaluated.length >= maxGuesses || (!isPractice && dayState[mode]?.status === 'lost'));
+    !won &&
+    (evaluated.length >= maxGuesses ||
+      (!isPractice && (dayState[mode]?.status ?? 'playing') !== 'playing'));
   const isFinished = won || lost;
 
   const startPractice = () => {
@@ -646,10 +646,12 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog, photo
 
         {mode === 'blur' && (
           <>
-            <BlurPhoto
-              photo={photos[target.id]}
+            <IconReveal
+              key={target.id}
+              stationId={target.id}
               misses={evaluated.length}
               revealed={isFinished}
+              borough={target.boroughs.join(' / ')}
             />
             <ul className="max-w-md mx-auto space-y-1.5">
               {reversedEvals.map((ev) => (
@@ -937,7 +939,7 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog, photo
                       </span>
                     </div>
                     <p className="text-stone-600 mt-0.5 leading-snug">
-                      Reconoce la estación en una <strong>foto borrosa</strong> que se va aclarando.
+                      Reconoce la estación por su <strong>símbolo pixelado</strong>, que se va aclarando.
                     </p>
                   </button>
                 </div>
@@ -1032,8 +1034,9 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog, photo
             {helpScope === 'blur' && (
               <>
                 <p className="text-stone-600 leading-relaxed mb-3.5">
-                  Tienes <strong>{METRO_BLUR_MAX_GUESSES} intentos</strong>. Cada fallo aclara un poco
-                  la foto y te dice si tu estación comparte línea con la secreta.
+                  Tienes <strong>{METRO_BLUR_MAX_GUESSES} intentos</strong> para reconocer la estación por
+                  su símbolo. Cada fallo lo define más y te dice si compartes línea; en el 4.º se ve
+                  el color de la línea y en el 5.º la alcaldía.
                 </p>
                 <button
                   type="button"

@@ -1,7 +1,6 @@
-import type { MetroCatalog, MetroPhoto, MetroStation, PriceCatalog, PriceItem } from './types';
+import type { MetroCatalog, MetroStation, PriceCatalog, PriceItem } from './types';
 import simidleRaw from '../../Simidle/data/simidle-catalog.json';
 import metrodleRaw from '../../Metrodle/data/metrodle-catalog.json';
-import metroPhotosRaw from '../../Metrodle/data/metrodle-photos.json';
 
 interface RawCatalogFile {
   schemaVersion: string;
@@ -48,12 +47,6 @@ export function loadPriceCatalog(gameId: string): PriceCatalog {
     throw new Error(`No hay cargador de catálogo configurado para: ${gameId}`);
   }
   return loader();
-}
-
-export function loadMetroPhotos(): Record<string, MetroPhoto> {
-  return Object.fromEntries(
-    Object.entries(metroPhotosRaw.photos).map(([id, { original: _ignore, ...photo }]) => [id, photo])
-  );
 }
 
 export function loadMetroCatalog(): MetroCatalog {

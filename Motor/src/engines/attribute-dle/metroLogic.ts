@@ -137,6 +137,27 @@ export function pickDailyMetroStation(
   return pool[Math.floor(rng() * pool.length)];
 }
 
+/**
+ * Reto de símbolos: recorre todos los dibujos disponibles antes de repetir alguno.
+ * Si el del día coincide con la respuesta de otro modo, usa el de media vuelta después.
+ */
+export function pickIconStation(
+  stations: MetroStation[],
+  dayNumber: number,
+  excludeIds: string[]
+): MetroStation {
+  const rng = createRng(hashString('metrodle:icons'));
+  const order = stations
+    .map((station) => ({ station, key: rng() }))
+    .sort((a, b) => a.key - b.key)
+    .map((entry) => entry.station);
+  const index = (dayNumber - 1) % order.length;
+  const pick = order[index];
+  return excludeIds.includes(pick.id)
+    ? order[(index + Math.floor(order.length / 2)) % order.length]
+    : pick;
+}
+
 function toRad(deg: number): number {
   return (deg * Math.PI) / 180;
 }
