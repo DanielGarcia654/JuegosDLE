@@ -7,8 +7,8 @@ export const SITIO_INFO = {
   country: 'México',
   lastUpdated: '9 de diciembre de 2026',
 
-  // Pega aquí tu ID de editor de Google AdSense cuando te lo asignen (ej. 'ca-pub-1234567890123456')
-  adsenseClient: '',
+  // ID de editor de Google AdSense
+  adsenseClient: 'ca-pub-3926981460438591',
   // Pega aquí el ID del bloque de anuncio (data-ad-slot) creado en AdSense
   adsenseSlots: {
     simidleBottom: '',
