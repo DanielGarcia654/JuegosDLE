@@ -1,0 +1,128 @@
+---
+interface Props {
+  totalStations: number;
+}
+
+const { totalStations } = Astro.props;
+
+const schemaData = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Metrodle — Juego diario del Metro CDMX',
+  url: 'https://juegosdle.app/metrodle',
+  applicationCategory: 'GameApplication',
+  operatingSystem: 'Web',
+  inLanguage: 'es-MX',
+  isAccessibleForFree: true,
+  description:
+    'Juego diario gratuito en español donde adivinas la estación secreta del Metro de la Ciudad de México usando pistas de línea, nivel, alcaldía, año, afluencia y rumbo.',
+};
+---
+
+<section
+  aria-labelledby="metrodle-info-heading"
+  class="w-full max-w-2xl mx-auto px-4 pb-10 mt-2"
+>
+  <div class="bg-white/80 rounded-xl border border-stone-200/90 p-5 text-xs text-stone-600 space-y-4 leading-relaxed">
+    <div class="space-y-1.5">
+      <h2
+        id="metrodle-info-heading"
+        class="font-display text-base font-bold uppercase text-[#1C1917]"
+      >
+        ¿Qué es Metrodle?
+      </h2>
+      <p>
+        <strong>Metrodle</strong> es el juego diario chilango inspirado en los clásicos{' '}
+        <em>-dle</em>. Cada día pones a prueba qué tanto conoces la red del{' '}
+        <strong>Metro de la Ciudad de México</strong> adivinando una estación secreta entre las{' '}
+        <strong>{totalStations} estaciones físicas</strong> de las 12 líneas operativas (Líneas 1 a
+        9, A, B y 12).
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div class="bg-stone-50/90 border border-stone-200/80 rounded-lg p-3 space-y-1">
+        <h3 class="font-bold text-[#1C1917]">🚇 Modo Clásico (8 intentos)</h3>
+        <p>
+          Deduce la estación secreta comparando 6 atributos en cada intento:{' '}
+          <strong>Línea(s)</strong>, <strong>Nivel/profundidad</strong>, <strong>Alcaldía</strong>,{' '}
+          <strong>Año de apertura</strong>, <strong>Afluencia anual</strong> y{' '}
+          <strong>Rumbo cardinal</strong>.
+        </p>
+      </div>
+      <div class="bg-stone-50/90 border border-stone-200/80 rounded-lg p-3 space-y-1">
+        <h3 class="font-bold text-[#1C1917]">🧭 Modo Radar (6 intentos)</h3>
+        <p>
+          Ubica una estación distinta usando únicamente la <strong>distancia en kilómetros</strong>,
+          la <strong>brújula de 8 rumbos</strong> y si comparte línea con tu intento. Ideal para
+          orientarte en el mapa de la CDMX.
+        </p>
+      </div>
+    </div>
+
+    <div class="space-y-2 pt-1">
+      <h3 class="font-display text-sm font-bold uppercase text-[#1C1917]">
+        Preguntas frecuentes
+      </h3>
+
+      <details class="group border border-stone-200/80 rounded-lg bg-white/80 px-3 py-2">
+        <summary class="font-bold text-stone-800 cursor-pointer list-none flex items-center justify-between">
+          <span>¿A qué hora cambia la estación diaria?</span>
+          <span class="text-stone-400 group-open:rotate-180 transition-transform">▾</span>
+        </summary>
+        <p class="mt-2 text-stone-600">
+          El reto cambia automáticamente todos los días a las <strong>00:00 hrs</strong> (hora del
+          Centro de México, <code>America/Mexico_City</code>), y es la misma estación para todos los
+          jugadores.
+        </p>
+      </details>
+
+      <details class="group border border-stone-200/80 rounded-lg bg-white/80 px-3 py-2">
+        <summary class="font-bold text-stone-800 cursor-pointer list-none flex items-center justify-between">
+          <span>¿Por qué son {totalStations} estaciones y no 195?</span>
+          <span class="text-stone-400 group-open:rotate-180 transition-transform">▾</span>
+        </summary>
+        <p class="mt-2 text-stone-600">
+          El STC cuenta 195 estaciones sumando cada correspondencia por separado (por ejemplo,
+          Pantitlán cuenta 4 veces). En <strong>Metrodle</strong> cada estación física aparece una
+          sola vez con todas sus líneas agrupadas para evitar duplicados ambiguos.
+        </p>
+      </details>
+
+      <details class="group border border-stone-200/80 rounded-lg bg-white/80 px-3 py-2">
+        <summary class="font-bold text-stone-800 cursor-pointer list-none flex items-center justify-between">
+          <span>¿De dónde salen los datos de afluencia, año y nivel?</span>
+          <span class="text-stone-400 group-open:rotate-180 transition-transform">▾</span>
+        </summary>
+        <p class="mt-2 text-stone-600">
+          Los datos de líneas, inauguración, nivel, ubicación y afluencia anual se recopilan de{' '}
+          <a href="https://es.wikipedia.org/wiki/Anexo:Estaciones_del_Metro_de_la_Ciudad_de_M%C3%A9xico" target="_blank" rel="noopener noreferrer" class="underline text-[#EA580C] hover:text-[#9A3412]">Wikipedia en español</a>{' '}
+          (licencia CC BY-SA 4.0), que cita las cifras de afluencia del STC. Este proyecto es
+          independiente y no está afiliado al STC ni al Gobierno de la CDMX (consulta el{' '}
+          <a href="/aviso-legal" class="underline text-[#EA580C] hover:text-[#9A3412]">
+            Aviso legal
+          </a>
+          ).
+        </p>
+      </details>
+
+      <details class="group border border-stone-200/80 rounded-lg bg-white/80 px-3 py-2">
+        <summary class="font-bold text-stone-800 cursor-pointer list-none flex items-center justify-between">
+          <span>¿Necesito cuenta para guardar mi racha?</span>
+          <span class="text-stone-400 group-open:rotate-180 transition-transform">▾</span>
+        </summary>
+        <p class="mt-2 text-stone-600">
+          No. Tu progreso diario, rachas y estadísticas se guardan localmente en el{' '}
+          <code>localStorage</code> de tu navegador sin registro ni contraseñas. Si encuentras algún
+          dato por corregir, escríbenos desde{' '}
+          <a href="/acerca" class="underline text-[#EA580C] hover:text-[#9A3412]">
+            Acerca y Contacto
+          </a>
+          .
+        </p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<script type="application/ld+json" set:html={JSON.stringify(schemaData)} />

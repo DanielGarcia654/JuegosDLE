@@ -1,0 +1,250 @@
+{
+  "generatedAt": "2026-12-10T04:35:04.984Z",
+  "totalStations": 163,
+  "transfersCount": 28,
+  "skippedNonStations": [
+    "Álvaro Obregón (estación) (en construcción)",
+    "Valentín Campa (estación) (en construcción)"
+  ],
+  "missingCounts": {
+    "year": 0,
+    "levels": 0,
+    "boroughs": 0,
+    "annualRidership": 0,
+    "coords": 0
+  },
+  "missingSummary": {
+    "year": [],
+    "levels": [],
+    "boroughs": [],
+    "annualRidership": [],
+    "coords": []
+  },
+  "lineCounts": {
+    "1": 20,
+    "2": 24,
+    "3": 21,
+    "4": 10,
+    "5": 13,
+    "6": 11,
+    "7": 14,
+    "8": 19,
+    "9": 12,
+    "12": 20,
+    "A": 10,
+    "B": 21
+  },
+  "levelCounts": {
+    "Superficial": 54,
+    "Subterránea": 78,
+    "Túnel profundo": 23,
+    "Elevada": 25
+  },
+  "boroughCounts": {
+    "Cuauhtémoc": 36,
+    "Venustiano Carranza": 27,
+    "Iztapalapa": 21,
+    "Gustavo A. Madero": 21,
+    "Benito Juárez": 18,
+    "Miguel Hidalgo": 15,
+    "Iztacalco": 10,
+    "Azcapotzalco": 9,
+    "Coyoacán": 8,
+    "Ecatepec de Morelos": 6,
+    "Tláhuac": 5,
+    "Álvaro Obregón": 4,
+    "Nezahualcóyotl": 3,
+    "La Paz": 2,
+    "Naucalpan de Juárez": 1
+  },
+  "top10Busiest": [
+    {
+      "rank": 1,
+      "name": "Pantitlán",
+      "lines": [
+        "1",
+        "5",
+        "9",
+        "A"
+      ],
+      "annualRidership": 55089833,
+      "tier": "Muy alta"
+    },
+    {
+      "rank": 2,
+      "name": "Cuatro Caminos",
+      "lines": [
+        "2"
+      ],
+      "annualRidership": 34816623,
+      "tier": "Muy alta"
+    },
+    {
+      "rank": 3,
+      "name": "Constitución de 1917",
+      "lines": [
+        "8"
+      ],
+      "annualRidership": 33195227,
+      "tier": "Muy alta"
+    },
+    {
+      "rank": 4,
+      "name": "Indios Verdes",
+      "lines": [
+        "3"
+      ],
+      "annualRidership": 32192712,
+      "tier": "Muy alta"
+    },
+    {
+      "rank": 5,
+      "name": "Tacubaya",
+      "lines": [
+        "1",
+        "7",
+        "9"
+      ],
+      "annualRidership": 24468717,
+      "tier": "Muy alta"
+    },
+    {
+      "rank": 6,
+      "name": "Pino Suárez",
+      "lines": [
+        "1",
+        "2"
+      ],
+      "annualRidership": 19652259,
+      "tier": "Muy alta"
+    },
+    {
+      "rank": 7,
+      "name": "Tasqueña",
+      "lines": [
+        "2"
+      ],
+      "annualRidership": 19382368,
+      "tier": "Muy alta"
+    },
+    {
+      "rank": 8,
+      "name": "Tláhuac",
+      "lines": [
+        "12"
+      ],
+      "annualRidership": 19273158,
+      "tier": "Muy alta"
+    },
+    {
+      "rank": 9,
+      "name": "Universidad",
+      "lines": [
+        "3"
+      ],
+      "annualRidership": 18716988,
+      "tier": "Muy alta"
+    },
+    {
+      "rank": 10,
+      "name": "Buenavista",
+      "lines": [
+        "B"
+      ],
+      "annualRidership": 17231622,
+      "tier": "Muy alta"
+    }
+  ],
+  "bottom10Quietest": [
+    {
+      "rank": 154,
+      "name": "Norte 45",
+      "lines": [
+        "6"
+      ],
+      "annualRidership": 1918380,
+      "tier": "Baja"
+    },
+    {
+      "rank": 155,
+      "name": "Bosque de Aragón",
+      "lines": [
+        "B"
+      ],
+      "annualRidership": 1899325,
+      "tier": "Baja"
+    },
+    {
+      "rank": 156,
+      "name": "Tezozómoc",
+      "lines": [
+        "6"
+      ],
+      "annualRidership": 1846251,
+      "tier": "Baja"
+    },
+    {
+      "rank": 157,
+      "name": "Bondojito",
+      "lines": [
+        "4"
+      ],
+      "annualRidership": 1834368,
+      "tier": "Baja"
+    },
+    {
+      "rank": 158,
+      "name": "Tlaltenco",
+      "lines": [
+        "12"
+      ],
+      "annualRidership": 1674428,
+      "tier": "Baja"
+    },
+    {
+      "rank": 159,
+      "name": "Hangares",
+      "lines": [
+        "5"
+      ],
+      "annualRidership": 1605965,
+      "tier": "Baja"
+    },
+    {
+      "rank": 160,
+      "name": "Valle Gómez",
+      "lines": [
+        "5"
+      ],
+      "annualRidership": 1414821,
+      "tier": "Baja"
+    },
+    {
+      "rank": 161,
+      "name": "Observatorio",
+      "lines": [
+        "1"
+      ],
+      "annualRidership": 1335100,
+      "tier": "Baja"
+    },
+    {
+      "rank": 162,
+      "name": "Talismán",
+      "lines": [
+        "4"
+      ],
+      "annualRidership": 1090897,
+      "tier": "Baja"
+    },
+    {
+      "rank": 163,
+      "name": "Juanacatlán",
+      "lines": [
+        "1"
+      ],
+      "annualRidership": 227089,
+      "tier": "Baja"
+    }
+  ]
+}

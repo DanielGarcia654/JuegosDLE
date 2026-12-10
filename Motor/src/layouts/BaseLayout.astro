@@ -8,16 +8,27 @@ interface Props {
   description: string;
   activeGameId?: string;
   bgColor?: string;
+  bodyClass?: string;
+  faviconHref?: string;
   canonicalPath?: string;
 }
 
-const { title, description, activeGameId = '', canonicalPath } = Astro.props;
+const {
+  title,
+  description,
+  activeGameId = '',
+  bodyClass = 'bg-linear-to-b from-[#E6F3FB] via-[#F2F7FB] to-[#F8FAFC]',
+  faviconHref,
+  canonicalPath,
+} = Astro.props;
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 const canonicalUrl = new URL(canonicalPath ?? Astro.url.pathname, SITIO_INFO.siteUrl).toString();
 const adsenseClient = SITIO_INFO.adsenseClient;
 
-const faviconSvg =
+const defaultFaviconSvg =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230095DA' stroke='%23173F7A' stroke-width='4'/%3E%3Cpath d='M26 16h12v10h10v12H38v10H26V38H16V26h10z' fill='%23FFFFFF'/%3E%3C/svg%3E";
+const faviconSvg = faviconHref ?? defaultFaviconSvg;
+const isMetro = activeGameId === 'metrodle';
 ---
 
 <!doctype html>
@@ -59,7 +70,7 @@ const faviconSvg =
       rel="stylesheet"
     />
   </head>
-  <body class="min-h-screen flex flex-col bg-linear-to-b from-[#E6F3FB] via-[#F2F7FB] to-[#F8FAFC] text-slate-900">
+  <body class:list={['min-h-screen flex flex-col text-slate-900', bodyClass]}>
     <div class="flex-1 flex flex-col">
       <slot />
     </div>
@@ -73,8 +84,12 @@ const faviconSvg =
               <a
                 href={`/${g.slug}`}
                 class:list={[
-                  'hover:text-[#0095DA] transition-colors',
-                  g.id === activeGameId ? 'font-bold text-[#173F7A]' : '',
+                  isMetro ? 'hover:text-[#FF6A00] transition-colors' : 'hover:text-[#0095DA] transition-colors',
+                  g.id === activeGameId
+                    ? isMetro
+                      ? 'font-bold text-[#EA580C]'
+                      : 'font-bold text-[#173F7A]'
+                    : '',
                 ]}
               >
                 {g.name}

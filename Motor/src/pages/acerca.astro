@@ -4,8 +4,8 @@ import { SITIO_INFO } from '../../configuracion/sitio';
 ---
 
 <BaseLayout
-  title={`Acerca y Contacto — Simidle | ${SITIO_INFO.suiteName}`}
-  description="Información sobre Simidle, la suite de juegos diarios JuegosDLE y contacto con el autor."
+  title={`Acerca y Contacto | ${SITIO_INFO.suiteName}`}
+  description="Información sobre Simidle, Metrodle, la suite de juegos diarios JuegosDLE y contacto con el autor."
 >
   <main class="w-full max-w-2xl mx-auto px-4 py-8">
     <div class="mb-4">
@@ -13,7 +13,7 @@ import { SITIO_INFO } from '../../configuracion/sitio';
         href="/"
         class="inline-flex items-center gap-1.5 text-xs font-bold text-[#0095DA] hover:text-[#173F7A] transition-colors"
       >
-        ← Volver a Simidle
+        ← Volver al inicio
       </a>
     </div>
 
@@ -45,6 +45,17 @@ import { SITIO_INFO } from '../../configuracion/sitio';
 
       <section class="space-y-2">
         <h2 class="font-display text-base font-bold uppercase text-[#173F7A]">
+          ¿Qué es Metrodle?
+        </h2>
+        <p>
+          <a href="/metrodle" class="font-bold underline">Metrodle</a> es el reto diario para adivinar
+          una estación del Metro de la Ciudad de México, por sus características (modo Clásico) o por
+          distancia y rumbo (modo Radar). Los datos provienen de Wikipedia en español (CC BY-SA 4.0).
+        </p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="font-display text-base font-bold uppercase text-[#173F7A]">
           Sobre el catálogo y los precios
         </h2>
         <p>
@@ -63,7 +74,7 @@ import { SITIO_INFO } from '../../configuracion/sitio';
           Proyecto creado y mantenido por <strong>{SITIO_INFO.authorName}</strong> (autor).
         </p>
         <p>
-          Para reportar un precio desactualizado, sugerir nuevos productos, proponer colaboraciones
+          Para reportar un precio o dato desactualizado, sugerir nuevos productos, proponer colaboraciones
           o solicitar el retiro de algún contenido, escribe a:
         </p>
         <div class="bg-sky-50 border border-sky-200 rounded-lg px-4 py-3 text-xs">

@@ -1,0 +1,5099 @@
+{
+  "schemaVersion": "1.0.0",
+  "gameId": "metrodle",
+  "systemName": "Metro de la Ciudad de México",
+  "source": "es.wikipedia.org (datos de afluencia STC Metro CDMX)",
+  "generatedAt": "2026-12-10T04:35:04.984Z",
+  "totalStations": 163,
+  "lineMeta": {
+    "1": {
+      "id": "1",
+      "name": "Línea 1",
+      "color": "#F04E98",
+      "textColor": "#FFFFFF"
+    },
+    "2": {
+      "id": "2",
+      "name": "Línea 2",
+      "color": "#005EB8",
+      "textColor": "#FFFFFF"
+    },
+    "3": {
+      "id": "3",
+      "name": "Línea 3",
+      "color": "#AF9800",
+      "textColor": "#FFFFFF"
+    },
+    "4": {
+      "id": "4",
+      "name": "Línea 4",
+      "color": "#6BBBAE",
+      "textColor": "#0F172A"
+    },
+    "5": {
+      "id": "5",
+      "name": "Línea 5",
+      "color": "#FFD100",
+      "textColor": "#0F172A"
+    },
+    "6": {
+      "id": "6",
+      "name": "Línea 6",
+      "color": "#DA291C",
+      "textColor": "#FFFFFF"
+    },
+    "7": {
+      "id": "7",
+      "name": "Línea 7",
+      "color": "#E87722",
+      "textColor": "#FFFFFF"
+    },
+    "8": {
+      "id": "8",
+      "name": "Línea 8",
+      "color": "#009A44",
+      "textColor": "#FFFFFF"
+    },
+    "9": {
+      "id": "9",
+      "name": "Línea 9",
+      "color": "#51280E",
+      "textColor": "#FFFFFF"
+    },
+    "12": {
+      "id": "12",
+      "name": "Línea 12",
+      "color": "#B09A5B",
+      "textColor": "#FFFFFF"
+    },
+    "A": {
+      "id": "A",
+      "name": "Línea A",
+      "color": "#981D97",
+      "textColor": "#FFFFFF"
+    },
+    "B": {
+      "id": "B",
+      "name": "Línea B",
+      "color": "#B1B3B3",
+      "textColor": "#0F172A"
+    }
+  },
+  "stations": [
+    {
+      "id": "metro-acatitla",
+      "name": "Acatitla",
+      "wikiTitle": "Acatitla (estación)",
+      "lines": [
+        "A"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1991,
+      "levels": [
+        "Superficial"
+      ],
+      "primaryLevel": "Superficial",
+      "depthRank": 2,
+      "boroughs": [
+        "Iztapalapa"
+      ],
+      "annualRidership": 4977505,
+      "ridershipYear": 2025,
+      "ridershipRank": 98,
+      "popularityTier": "Media",
+      "connections": [
+        "RTP"
+      ],
+      "coords": {
+        "lat": 19.36474,
+        "lon": -99.00589
+      }
+    },
+    {
+      "id": "metro-aculco",
+      "name": "Aculco",
+      "wikiTitle": "Aculco (estación)",
+      "lines": [
+        "8"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1994,
+      "levels": [
+        "Superficial"
+      ],
+      "primaryLevel": "Superficial",
+      "depthRank": 2,
+      "boroughs": [
+        "Iztapalapa"
+      ],
+      "annualRidership": 2733499,
+      "ridershipYear": 2025,
+      "ridershipRank": 141,
+      "popularityTier": "Baja",
+      "connections": [
+        "Metrobús"
+      ],
+      "coords": {
+        "lat": 19.37407,
+        "lon": -99.10809
+      }
+    },
+    {
+      "id": "metro-agricola-oriental",
+      "name": "Agrícola Oriental",
+      "wikiTitle": "Agrícola Oriental (estación)",
+      "lines": [
+        "A"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1991,
+      "levels": [
+        "Superficial"
+      ],
+      "primaryLevel": "Superficial",
+      "depthRank": 2,
+      "boroughs": [
+        "Iztacalco"
+      ],
+      "annualRidership": 3666485,
+      "ridershipYear": 2025,
+      "ridershipRank": 127,
+      "popularityTier": "Baja",
+      "connections": [
+        "RTP"
+      ],
+      "coords": {
+        "lat": 19.40483,
+        "lon": -99.0699
+      }
+    },
+    {
+      "id": "metro-allende",
+      "name": "Allende",
+      "wikiTitle": "Allende (estación)",
+      "lines": [
+        "2"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1970,
+      "levels": [
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Cuauhtémoc"
+      ],
+      "annualRidership": 9738543,
+      "ridershipYear": 2025,
+      "ridershipRank": 38,
+      "popularityTier": "Alta",
+      "connections": [],
+      "coords": {
+        "lat": 19.43551,
+        "lon": -99.13741
+      }
+    },
+    {
+      "id": "metro-apatlaco",
+      "name": "Apatlaco",
+      "wikiTitle": "Apatlaco (estación)",
+      "lines": [
+        "8"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1994,
+      "levels": [
+        "Superficial"
+      ],
+      "primaryLevel": "Superficial",
+      "depthRank": 2,
+      "boroughs": [
+        "Iztapalapa"
+      ],
+      "annualRidership": 4059013,
+      "ridershipYear": 2025,
+      "ridershipRank": 118,
+      "popularityTier": "Media",
+      "connections": [
+        "Metrobús",
+        "Trolebús"
+      ],
+      "coords": {
+        "lat": 19.37929,
+        "lon": -99.1096
+      }
+    },
+    {
+      "id": "metro-aquiles-serdan",
+      "name": "Aquiles Serdán",
+      "wikiTitle": "Aquiles Serdán (estación)",
+      "lines": [
+        "7"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1988,
+      "levels": [
+        "Túnel profundo"
+      ],
+      "primaryLevel": "Túnel profundo",
+      "depthRank": 4,
+      "boroughs": [
+        "Azcapotzalco"
+      ],
+      "annualRidership": 4267643,
+      "ridershipYear": 2025,
+      "ridershipRank": 113,
+      "popularityTier": "Media",
+      "connections": [
+        "Trolebús",
+        "RTP"
+      ],
+      "coords": {
+        "lat": 19.49042,
+        "lon": -99.19487
+      }
+    },
+    {
+      "id": "metro-aragon",
+      "name": "Aragón",
+      "wikiTitle": "Aragón (estación)",
+      "lines": [
+        "5"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1981,
+      "levels": [
+        "Superficial"
+      ],
+      "primaryLevel": "Superficial",
+      "depthRank": 2,
+      "boroughs": [
+        "Gustavo A. Madero",
+        "Venustiano Carranza"
+      ],
+      "annualRidership": 2242171,
+      "ridershipYear": 2025,
+      "ridershipRank": 150,
+      "popularityTier": "Baja",
+      "connections": [
+        "RTP"
+      ],
+      "coords": {
+        "lat": 19.45124,
+        "lon": -99.09589
+      }
+    },
+    {
+      "id": "metro-atlalilco",
+      "name": "Atlalilco",
+      "wikiTitle": "Atlalilco (estación)",
+      "lines": [
+        "8",
+        "12"
+      ],
+      "isTransfer": true,
+      "lineCount": 2,
+      "year": 1994,
+      "levels": [
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Iztapalapa"
+      ],
+      "annualRidership": 8885029,
+      "ridershipYear": 2025,
+      "ridershipRank": 43,
+      "popularityTier": "Alta",
+      "connections": [
+        "Trolebús",
+        "RTP"
+      ],
+      "coords": {
+        "lat": 19.35613,
+        "lon": -99.10131
+      }
+    },
+    {
+      "id": "metro-auditorio",
+      "name": "Auditorio",
+      "wikiTitle": "Auditorio (estación del Metro de Ciudad de México)",
+      "lines": [
+        "7"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1984,
+      "levels": [
+        "Túnel profundo"
+      ],
+      "primaryLevel": "Túnel profundo",
+      "depthRank": 4,
+      "boroughs": [
+        "Miguel Hidalgo"
+      ],
+      "annualRidership": 11247139,
+      "ridershipYear": 2025,
+      "ridershipRank": 28,
+      "popularityTier": "Muy alta",
+      "connections": [
+        "Metrobús",
+        "RTP"
+      ],
+      "coords": {
+        "lat": 19.4255,
+        "lon": -99.19199
+      }
+    },
+    {
+      "id": "metro-autobuses-del-norte",
+      "name": "Autobuses del Norte",
+      "wikiTitle": "Autobuses del Norte (estación)",
+      "lines": [
+        "5"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1982,
+      "levels": [
+        "Superficial"
+      ],
+      "primaryLevel": "Superficial",
+      "depthRank": 2,
+      "boroughs": [
+        "Gustavo A. Madero"
+      ],
+      "annualRidership": 6556986,
+      "ridershipYear": 2025,
+      "ridershipRank": 70,
+      "popularityTier": "Alta",
+      "connections": [
+        "Trolebús",
+        "RTP"
+      ],
+      "coords": {
+        "lat": 19.47897,
+        "lon": -99.14067
+      }
+    },
+    {
+      "id": "metro-balbuena",
+      "name": "Balbuena",
+      "wikiTitle": "Balbuena (estación)",
+      "lines": [
+        "1"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1969,
+      "levels": [
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Venustiano Carranza"
+      ],
+      "annualRidership": 2671330,
+      "ridershipYear": 2025,
+      "ridershipRank": 142,
+      "popularityTier": "Baja",
+      "connections": [
+        "CETRAM"
+      ],
+      "coords": {
+        "lat": 19.42306,
+        "lon": -99.10222
+      }
+    },
+    {
+      "id": "metro-balderas",
+      "name": "Balderas",
+      "wikiTitle": "Balderas (estación)",
+      "lines": [
+        "1",
+        "3"
+      ],
+      "isTransfer": true,
+      "lineCount": 2,
+      "year": 1969,
+      "levels": [
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Cuauhtémoc"
+      ],
+      "annualRidership": 9820333,
+      "ridershipYear": 2025,
+      "ridershipRank": 37,
+      "popularityTier": "Alta",
+      "connections": [
+        "Metrobús",
+        "RTP"
+      ],
+      "coords": {
+        "lat": 19.42744,
+        "lon": -99.14904
+      }
+    },
+    {
+      "id": "metro-barranca-del-muerto",
+      "name": "Barranca del Muerto",
+      "wikiTitle": "Barranca del Muerto (estación)",
+      "lines": [
+        "7"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1985,
+      "levels": [
+        "Túnel profundo"
+      ],
+      "primaryLevel": "Túnel profundo",
+      "depthRank": 4,
+      "boroughs": [
+        "Álvaro Obregón"
+      ],
+      "annualRidership": 11434645,
+      "ridershipYear": 2025,
+      "ridershipRank": 26,
+      "popularityTier": "Muy alta",
+      "connections": [
+        "RTP",
+        "CETRAM"
+      ],
+      "coords": {
+        "lat": 19.3616,
+        "lon": -99.1892
+      }
+    },
+    {
+      "id": "metro-bellas-artes",
+      "name": "Bellas Artes",
+      "wikiTitle": "Bellas Artes (estación del Metro de Ciudad de México)",
+      "lines": [
+        "2",
+        "8"
+      ],
+      "isTransfer": true,
+      "lineCount": 2,
+      "year": 1970,
+      "levels": [
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Cuauhtémoc"
+      ],
+      "annualRidership": 15634296,
+      "ridershipYear": 2025,
+      "ridershipRank": 11,
+      "popularityTier": "Muy alta",
+      "connections": [
+        "Metrobús",
+        "Trolebús"
+      ],
+      "coords": {
+        "lat": 19.43624,
+        "lon": -99.14195
+      }
+    },
+    {
+      "id": "metro-bondojito",
+      "name": "Bondojito",
+      "wikiTitle": "Bondojito (estación)",
+      "lines": [
+        "4"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1981,
+      "levels": [
+        "Elevada"
+      ],
+      "primaryLevel": "Elevada",
+      "depthRank": 1,
+      "boroughs": [
+        "Gustavo A. Madero"
+      ],
+      "annualRidership": 1834368,
+      "ridershipYear": 2025,
+      "ridershipRank": 157,
+      "popularityTier": "Baja",
+      "connections": [
+        "RTP"
+      ],
+      "coords": {
+        "lat": 19.46461,
+        "lon": -99.11196
+      }
+    },
+    {
+      "id": "metro-bosque-de-aragon",
+      "name": "Bosque de Aragón",
+      "wikiTitle": "Bosque de Aragón (estación)",
+      "lines": [
+        "B"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1999,
+      "levels": [
+        "Superficial"
+      ],
+      "primaryLevel": "Superficial",
+      "depthRank": 2,
+      "boroughs": [
+        "Gustavo A. Madero"
+      ],
+      "annualRidership": 1899325,
+      "ridershipYear": 2025,
+      "ridershipRank": 155,
+      "popularityTier": "Baja",
+      "connections": [],
+      "coords": {
+        "lat": 19.45812,
+        "lon": -99.06919
+      }
+    },
+    {
+      "id": "metro-boulevard-puerto-aereo",
+      "name": "Boulevard Puerto Aéreo",
+      "wikiTitle": "Boulevard Puerto Aéreo (estación)",
+      "lines": [
+        "1"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1969,
+      "levels": [
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Venustiano Carranza"
+      ],
+      "annualRidership": 5919006,
+      "ridershipYear": 2025,
+      "ridershipRank": 81,
+      "popularityTier": "Media",
+      "connections": [
+        "Trolebús",
+        "RTP",
+        "CETRAM"
+      ],
+      "coords": {
+        "lat": 19.41967,
+        "lon": -99.09595
+      }
+    },
+    {
+      "id": "metro-buenavista",
+      "name": "Buenavista",
+      "wikiTitle": "Buenavista (estación)",
+      "lines": [
+        "B"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1999,
+      "levels": [
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Cuauhtémoc"
+      ],
+      "annualRidership": 17231622,
+      "ridershipYear": 2025,
+      "ridershipRank": 10,
+      "popularityTier": "Muy alta",
+      "connections": [
+        "Metrobús",
+        "Suburbano",
+        "CETRAM"
+      ],
+      "coords": {
+        "lat": 19.4466,
+        "lon": -99.1532
+      }
+    },
+    {
+      "id": "metro-calle-11",
+      "name": "Calle 11",
+      "wikiTitle": "Calle 11 (estación)",
+      "lines": [
+        "12"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 2012,
+      "levels": [
+        "Elevada"
+      ],
+      "primaryLevel": "Elevada",
+      "depthRank": 1,
+      "boroughs": [
+        "Iztapalapa"
+      ],
+      "annualRidership": 4224835,
+      "ridershipYear": 2025,
+      "ridershipRank": 114,
+      "popularityTier": "Media",
+      "connections": [
+        "Trolebús"
+      ],
+      "coords": {
+        "lat": 19.3205,
+        "lon": -99.0859
+      }
+    },
+    {
+      "id": "metro-camarones",
+      "name": "Camarones",
+      "wikiTitle": "Camarones (estación)",
+      "lines": [
+        "7"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1988,
+      "levels": [
+        "Túnel profundo"
+      ],
+      "primaryLevel": "Túnel profundo",
+      "depthRank": 4,
+      "boroughs": [
+        "Azcapotzalco"
+      ],
+      "annualRidership": 4352213,
+      "ridershipYear": 2025,
+      "ridershipRank": 111,
+      "popularityTier": "Media",
+      "connections": [
+        "Trolebús",
+        "RTP"
+      ],
+      "coords": {
+        "lat": 19.47914,
+        "lon": -99.19006
+      }
+    },
+    {
+      "id": "metro-canal-de-san-juan",
+      "name": "Canal de San Juan",
+      "wikiTitle": "Canal de San Juan (estación)",
+      "lines": [
+        "A"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1991,
+      "levels": [
+        "Superficial"
+      ],
+      "primaryLevel": "Superficial",
+      "depthRank": 2,
+      "boroughs": [
+        "Iztacalco",
+        "Iztapalapa"
+      ],
+      "annualRidership": 4014892,
+      "ridershipYear": 2025,
+      "ridershipRank": 119,
+      "popularityTier": "Media",
+      "connections": [
+        "RTP"
+      ],
+      "coords": {
+        "lat": 19.39868,
+        "lon": -99.05936
+      }
+    },
+    {
+      "id": "metro-canal-del-norte",
+      "name": "Canal del Norte",
+      "wikiTitle": "Canal del Norte (estación)",
+      "lines": [
+        "4"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1981,
+      "levels": [
+        "Elevada"
+      ],
+      "primaryLevel": "Elevada",
+      "depthRank": 1,
+      "boroughs": [
+        "Venustiano Carranza"
+      ],
+      "annualRidership": 2407295,
+      "ridershipYear": 2025,
+      "ridershipRank": 145,
+      "popularityTier": "Baja",
+      "connections": [
+        "RTP"
+      ],
+      "coords": {
+        "lat": 19.44911,
+        "lon": -99.11651
+      }
+    },
+    {
+      "id": "metro-candelaria",
+      "name": "Candelaria",
+      "wikiTitle": "Candelaria (estación del Metro de Ciudad de México)",
+      "lines": [
+        "1",
+        "4"
+      ],
+      "isTransfer": true,
+      "lineCount": 2,
+      "year": 1969,
+      "levels": [
+        "Superficial",
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Venustiano Carranza"
+      ],
+      "annualRidership": 8884996,
+      "ridershipYear": 2025,
+      "ridershipRank": 44,
+      "popularityTier": "Alta",
+      "connections": [
+        "RTP"
+      ],
+      "coords": {
+        "lat": 19.42884,
+        "lon": -99.11951
+      }
+    },
+    {
+      "id": "metro-centro-medico",
+      "name": "Centro Médico",
+      "wikiTitle": "Centro Médico (estación)",
+      "lines": [
+        "3",
+        "9"
+      ],
+      "isTransfer": true,
+      "lineCount": 2,
+      "year": 1980,
+      "levels": [
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Cuauhtémoc"
+      ],
+      "annualRidership": 10282360,
+      "ridershipYear": 2025,
+      "ridershipRank": 33,
+      "popularityTier": "Alta",
+      "connections": [
+        "Metrobús"
+      ],
+      "coords": {
+        "lat": 19.40664,
+        "lon": -99.15575
+      }
+    },
+    {
+      "id": "metro-cerro-de-la-estrella",
+      "name": "Cerro de la Estrella",
+      "wikiTitle": "Cerro de la Estrella (estación)",
+      "lines": [
+        "8"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1994,
+      "levels": [
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Iztapalapa"
+      ],
+      "annualRidership": 3578601,
+      "ridershipYear": 2025,
+      "ridershipRank": 128,
+      "popularityTier": "Baja",
+      "connections": [
+        "Trolebús",
+        "RTP"
+      ],
+      "coords": {
+        "lat": 19.35601,
+        "lon": -99.08552
+      }
+    },
+    {
+      "id": "metro-chabacano",
+      "name": "Chabacano",
+      "wikiTitle": "Chabacano (estación)",
+      "lines": [
+        "2",
+        "8",
+        "9"
+      ],
+      "isTransfer": true,
+      "lineCount": 3,
+      "year": 1970,
+      "levels": [
+        "Superficial",
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Cuauhtémoc"
+      ],
+      "annualRidership": 11969655,
+      "ridershipYear": 2025,
+      "ridershipRank": 25,
+      "popularityTier": "Muy alta",
+      "connections": [
+        "RTP"
+      ],
+      "coords": {
+        "lat": 19.40917,
+        "lon": -99.13556
+      }
+    },
+    {
+      "id": "metro-chapultepec",
+      "name": "Chapultepec",
+      "wikiTitle": "Chapultepec (estación)",
+      "lines": [
+        "1"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1969,
+      "levels": [
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Miguel Hidalgo",
+        "Cuauhtémoc"
+      ],
+      "annualRidership": 10165138,
+      "ridershipYear": 2025,
+      "ridershipRank": 35,
+      "popularityTier": "Alta",
+      "connections": [
+        "Metrobús",
+        "Trolebús",
+        "RTP",
+        "CETRAM"
+      ],
+      "coords": {
+        "lat": 19.42083,
+        "lon": -99.17611
+      }
+    },
+    {
+      "id": "metro-chilpancingo",
+      "name": "Chilpancingo",
+      "wikiTitle": "Chilpancingo (estación)",
+      "lines": [
+        "9"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1988,
+      "levels": [
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Cuauhtémoc"
+      ],
+      "annualRidership": 13386721,
+      "ridershipYear": 2025,
+      "ridershipRank": 17,
+      "popularityTier": "Muy alta",
+      "connections": [
+        "Metrobús"
+      ],
+      "coords": {
+        "lat": 19.4059,
+        "lon": -99.1686
+      }
+    },
+    {
+      "id": "metro-ciudad-azteca",
+      "name": "Ciudad Azteca",
+      "wikiTitle": "Ciudad Azteca (estación)",
+      "lines": [
+        "B"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 2000,
+      "levels": [
+        "Superficial"
+      ],
+      "primaryLevel": "Superficial",
+      "depthRank": 2,
+      "boroughs": [
+        "Ecatepec de Morelos"
+      ],
+      "annualRidership": 14832384,
+      "ridershipYear": 2025,
+      "ridershipRank": 15,
+      "popularityTier": "Muy alta",
+      "connections": [
+        "Mexibús",
+        "CETRAM"
+      ],
+      "coords": {
+        "lat": 19.5346,
+        "lon": -99.0275
+      }
+    },
+    {
+      "id": "metro-ciudad-deportiva",
+      "name": "Ciudad Deportiva",
+      "wikiTitle": "Ciudad Deportiva (estación)",
+      "lines": [
+        "9"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1987,
+      "levels": [
+        "Elevada"
+      ],
+      "primaryLevel": "Elevada",
+      "depthRank": 1,
+      "boroughs": [
+        "Venustiano Carranza",
+        "Iztacalco"
+      ],
+      "annualRidership": 2248481,
+      "ridershipYear": 2025,
+      "ridershipRank": 149,
+      "popularityTier": "Baja",
+      "connections": [
+        "Trolebús"
+      ],
+      "coords": {
+        "lat": 19.40836,
+        "lon": -99.09123
+      }
+    },
+    {
+      "id": "metro-colegio-militar",
+      "name": "Colegio Militar",
+      "wikiTitle": "Colegio Militar (estación)",
+      "lines": [
+        "2"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1970,
+      "levels": [
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Miguel Hidalgo"
+      ],
+      "annualRidership": 4779034,
+      "ridershipYear": 2025,
+      "ridershipRank": 104,
+      "popularityTier": "Media",
+      "connections": [],
+      "coords": {
+        "lat": 19.44935,
+        "lon": -99.17225
+      }
+    },
+    {
+      "id": "metro-constitucion-de-1917",
+      "name": "Constitución de 1917",
+      "wikiTitle": "Constitución de 1917 (estación)",
+      "lines": [
+        "8"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1994,
+      "levels": [
+        "Superficial"
+      ],
+      "primaryLevel": "Superficial",
+      "depthRank": 2,
+      "boroughs": [
+        "Iztapalapa"
+      ],
+      "annualRidership": 33195227,
+      "ridershipYear": 2025,
+      "ridershipRank": 3,
+      "popularityTier": "Muy alta",
+      "connections": [
+        "Cablebús",
+        "Trolebús",
+        "RTP",
+        "CETRAM"
+      ],
+      "coords": {
+        "lat": 19.34593,
+        "lon": -99.06389
+      }
+    },
+    {
+      "id": "metro-constituyentes",
+      "name": "Constituyentes",
+      "wikiTitle": "Constituyentes (estación)",
+      "lines": [
+        "7"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1985,
+      "levels": [
+        "Túnel profundo"
+      ],
+      "primaryLevel": "Túnel profundo",
+      "depthRank": 4,
+      "boroughs": [
+        "Miguel Hidalgo"
+      ],
+      "annualRidership": 4812800,
+      "ridershipYear": 2025,
+      "ridershipRank": 103,
+      "popularityTier": "Media",
+      "connections": [
+        "Cablebús",
+        "RTP"
+      ],
+      "coords": {
+        "lat": 19.41186,
+        "lon": -99.19126
+      }
+    },
+    {
+      "id": "metro-consulado",
+      "name": "Consulado",
+      "wikiTitle": "Consulado (estación)",
+      "lines": [
+        "4",
+        "5"
+      ],
+      "isTransfer": true,
+      "lineCount": 2,
+      "year": 1981,
+      "levels": [
+        "Elevada",
+        "Superficial"
+      ],
+      "primaryLevel": "Superficial",
+      "depthRank": 2,
+      "boroughs": [
+        "Venustiano Carranza",
+        "Gustavo A. Madero"
+      ],
+      "annualRidership": 2667795,
+      "ridershipYear": 2025,
+      "ridershipRank": 143,
+      "popularityTier": "Baja",
+      "connections": [
+        "RTP"
+      ],
+      "coords": {
+        "lat": 19.45789,
+        "lon": -99.11393
+      }
+    },
+    {
+      "id": "metro-copilco",
+      "name": "Copilco",
+      "wikiTitle": "Copilco (estación)",
+      "lines": [
+        "3"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1983,
+      "levels": [
+        "Túnel profundo"
+      ],
+      "primaryLevel": "Túnel profundo",
+      "depthRank": 4,
+      "boroughs": [
+        "Coyoacán"
+      ],
+      "annualRidership": 10927105,
+      "ridershipYear": 2025,
+      "ridershipRank": 31,
+      "popularityTier": "Muy alta",
+      "connections": [
+        "RTP"
+      ],
+      "coords": {
+        "lat": 19.33589,
+        "lon": -99.17665
+      }
+    },
+    {
+      "id": "metro-coyoacan",
+      "name": "Coyoacán",
+      "wikiTitle": "Coyoacán (estación)",
+      "lines": [
+        "3"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1983,
+      "levels": [
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Benito Juárez"
+      ],
+      "annualRidership": 8898251,
+      "ridershipYear": 2025,
+      "ridershipRank": 42,
+      "popularityTier": "Alta",
+      "connections": [
+        "RTP"
+      ],
+      "coords": {
+        "lat": 19.36142,
+        "lon": -99.17071
+      }
+    },
+    {
+      "id": "metro-coyuya",
+      "name": "Coyuya",
+      "wikiTitle": "Coyuya (estación)",
+      "lines": [
+        "8"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1994,
+      "levels": [
+        "Superficial"
+      ],
+      "primaryLevel": "Superficial",
+      "depthRank": 2,
+      "boroughs": [
+        "Iztacalco"
+      ],
+      "annualRidership": 8518725,
+      "ridershipYear": 2025,
+      "ridershipRank": 48,
+      "popularityTier": "Alta",
+      "connections": [
+        "Metrobús",
+        "CETRAM"
+      ],
+      "coords": {
+        "lat": 19.39852,
+        "lon": -99.11354
+      }
+    },
+    {
+      "id": "metro-cuatro-caminos",
+      "name": "Cuatro Caminos",
+      "wikiTitle": "Cuatro Caminos (estación del Metro de Ciudad de México)",
+      "lines": [
+        "2"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1984,
+      "levels": [
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Naucalpan de Juárez"
+      ],
+      "annualRidership": 34816623,
+      "ridershipYear": 2025,
+      "ridershipRank": 2,
+      "popularityTier": "Muy alta",
+      "connections": [
+        "RTP",
+        "CETRAM"
+      ],
+      "coords": {
+        "lat": 19.45959,
+        "lon": -99.2159
+      }
+    },
+    {
+      "id": "metro-cuauhtemoc",
+      "name": "Cuauhtémoc",
+      "wikiTitle": "Cuauhtémoc (estación del Metro de la Ciudad de México)",
+      "lines": [
+        "1"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1969,
+      "levels": [
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Cuauhtémoc"
+      ],
+      "annualRidership": 3027738,
+      "ridershipYear": 2025,
+      "ridershipRank": 136,
+      "popularityTier": "Baja",
+      "connections": [
+        "Metrobús"
+      ],
+      "coords": {
+        "lat": 19.42586,
+        "lon": -99.1547
+      }
+    },
+    {
+      "id": "metro-cuitlahuac",
+      "name": "Cuitláhuac",
+      "wikiTitle": "Cuitláhuac (estación)",
+      "lines": [
+        "2"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1970,
+      "levels": [
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Miguel Hidalgo"
+      ],
+      "annualRidership": 4846998,
+      "ridershipYear": 2025,
+      "ridershipRank": 99,
+      "popularityTier": "Media",
+      "connections": [
+        "Trolebús",
+        "RTP"
+      ],
+      "coords": {
+        "lat": 19.45745,
+        "lon": -99.18204
+      }
+    },
+    {
+      "id": "metro-culhuacan",
+      "name": "Culhuacán",
+      "wikiTitle": "Culhuacán (estación)",
+      "lines": [
+        "12"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 2012,
+      "levels": [
+        "Elevada"
+      ],
+      "primaryLevel": "Elevada",
+      "depthRank": 1,
+      "boroughs": [
+        "Iztapalapa"
+      ],
+      "annualRidership": 5378305,
+      "ridershipYear": 2025,
+      "ridershipRank": 91,
+      "popularityTier": "Media",
+      "connections": [
+        "Trolebús"
+      ],
+      "coords": {
+        "lat": 19.337,
+        "lon": -99.109
+      }
+    },
+    {
+      "id": "metro-deportivo-18-de-marzo",
+      "name": "Deportivo 18 de Marzo",
+      "wikiTitle": "Deportivo 18 de Marzo (estación)",
+      "lines": [
+        "3",
+        "6"
+      ],
+      "isTransfer": true,
+      "lineCount": 2,
+      "year": 1979,
+      "levels": [
+        "Superficial",
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Gustavo A. Madero"
+      ],
+      "annualRidership": 9722275,
+      "ridershipYear": 2025,
+      "ridershipRank": 39,
+      "popularityTier": "Alta",
+      "connections": [
+        "Metrobús",
+        "CETRAM"
+      ],
+      "coords": {
+        "lat": 19.48507,
+        "lon": -99.12549
+      }
+    },
+    {
+      "id": "metro-deportivo-oceania",
+      "name": "Deportivo Oceanía",
+      "wikiTitle": "Deportivo Oceanía (estación)",
+      "lines": [
+        "B"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1999,
+      "levels": [
+        "Superficial"
+      ],
+      "primaryLevel": "Superficial",
+      "depthRank": 2,
+      "boroughs": [
+        "Gustavo A. Madero"
+      ],
+      "annualRidership": 4380121,
+      "ridershipYear": 2025,
+      "ridershipRank": 110,
+      "popularityTier": "Media",
+      "connections": [],
+      "coords": {
+        "lat": 19.45103,
+        "lon": -99.07917
+      }
+    },
+    {
+      "id": "metro-division-del-norte",
+      "name": "División del Norte",
+      "wikiTitle": "División del Norte (estación del Metro de Ciudad de México)",
+      "lines": [
+        "3"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1980,
+      "levels": [
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Benito Juárez"
+      ],
+      "annualRidership": 4557795,
+      "ridershipYear": 2025,
+      "ridershipRank": 108,
+      "popularityTier": "Media",
+      "connections": [
+        "Metrobús"
+      ],
+      "coords": {
+        "lat": 19.38002,
+        "lon": -99.15888
+      }
+    },
+    {
+      "id": "metro-doctores",
+      "name": "Doctores",
+      "wikiTitle": "Doctores (estación)",
+      "lines": [
+        "8"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1994,
+      "levels": [
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Cuauhtémoc"
+      ],
+      "annualRidership": 3542109,
+      "ridershipYear": 2025,
+      "ridershipRank": 129,
+      "popularityTier": "Baja",
+      "connections": [
+        "Trolebús"
+      ],
+      "coords": {
+        "lat": 19.42161,
+        "lon": -99.14337
+      }
+    },
+    {
+      "id": "metro-ecatepec",
+      "name": "Ecatepec",
+      "wikiTitle": "Ecatepec (estación)",
+      "lines": [
+        "B"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 2000,
+      "levels": [
+        "Superficial"
+      ],
+      "primaryLevel": "Superficial",
+      "depthRank": 2,
+      "boroughs": [
+        "Ecatepec de Morelos"
+      ],
+      "annualRidership": 7737382,
+      "ridershipYear": 2025,
+      "ridershipRank": 56,
+      "popularityTier": "Alta",
+      "connections": [],
+      "coords": {
+        "lat": 19.5153,
+        "lon": -99.036
+      }
+    },
+    {
+      "id": "metro-eduardo-molina",
+      "name": "Eduardo Molina",
+      "wikiTitle": "Eduardo Molina (estación)",
+      "lines": [
+        "5"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1981,
+      "levels": [
+        "Superficial"
+      ],
+      "primaryLevel": "Superficial",
+      "depthRank": 2,
+      "boroughs": [
+        "Gustavo A. Madero",
+        "Venustiano Carranza"
+      ],
+      "annualRidership": 2189174,
+      "ridershipYear": 2025,
+      "ridershipRank": 151,
+      "popularityTier": "Baja",
+      "connections": [
+        "RTP"
+      ],
+      "coords": {
+        "lat": 19.45138,
+        "lon": -99.10543
+      }
+    },
+    {
+      "id": "metro-eje-central",
+      "name": "Eje Central",
+      "wikiTitle": "Eje Central (estación)",
+      "lines": [
+        "12"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 2012,
+      "levels": [
+        "Túnel profundo"
+      ],
+      "primaryLevel": "Túnel profundo",
+      "depthRank": 4,
+      "boroughs": [
+        "Benito Juárez"
+      ],
+      "annualRidership": 3867359,
+      "ridershipYear": 2025,
+      "ridershipRank": 121,
+      "popularityTier": "Media",
+      "connections": [
+        "Trolebús",
+        "RTP"
+      ],
+      "coords": {
+        "lat": 19.3613,
+        "lon": -99.1515
+      }
+    },
+    {
+      "id": "metro-el-rosario",
+      "name": "El Rosario",
+      "wikiTitle": "El Rosario (estación)",
+      "lines": [
+        "6",
+        "7"
+      ],
+      "isTransfer": true,
+      "lineCount": 2,
+      "year": 1983,
+      "levels": [
+        "Superficial"
+      ],
+      "primaryLevel": "Superficial",
+      "depthRank": 2,
+      "boroughs": [
+        "Azcapotzalco"
+      ],
+      "annualRidership": 14852448,
+      "ridershipYear": 2025,
+      "ridershipRank": 14,
+      "popularityTier": "Muy alta",
+      "connections": [
+        "Metrobús",
+        "Trolebús",
+        "RTP",
+        "CETRAM"
+      ],
+      "coords": {
+        "lat": 19.50454,
+        "lon": -99.20002
+      }
+    },
+    {
+      "id": "metro-ermita",
+      "name": "Ermita",
+      "wikiTitle": "Ermita (estación)",
+      "lines": [
+        "2",
+        "12"
+      ],
+      "isTransfer": true,
+      "lineCount": 2,
+      "year": 1970,
+      "levels": [
+        "Superficial",
+        "Túnel profundo"
+      ],
+      "primaryLevel": "Túnel profundo",
+      "depthRank": 4,
+      "boroughs": [
+        "Benito Juárez"
+      ],
+      "annualRidership": 4822828,
+      "ridershipYear": 2025,
+      "ridershipRank": 101,
+      "popularityTier": "Media",
+      "connections": [
+        "Trolebús",
+        "RTP"
+      ],
+      "coords": {
+        "lat": 19.36028,
+        "lon": -99.14306
+      }
+    },
+    {
+      "id": "metro-escuadron-201",
+      "name": "Escuadrón 201",
+      "wikiTitle": "Escuadrón 201 (estación)",
+      "lines": [
+        "8"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1994,
+      "levels": [
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Iztapalapa"
+      ],
+      "annualRidership": 6476990,
+      "ridershipYear": 2025,
+      "ridershipRank": 71,
+      "popularityTier": "Alta",
+      "connections": [
+        "Metrobús"
+      ],
+      "coords": {
+        "lat": 19.36492,
+        "lon": -99.10955
+      }
+    },
+    {
+      "id": "metro-etiopia-plaza-de-la-transparencia",
+      "name": "Etiopía-Plaza de la Transparencia",
+      "wikiTitle": "Etiopía-Plaza de la Transparencia (estación)",
+      "lines": [
+        "3"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1980,
+      "levels": [
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Benito Juárez"
+      ],
+      "annualRidership": 7755607,
+      "ridershipYear": 2023,
+      "ridershipRank": 54,
+      "popularityTier": "Alta",
+      "connections": [
+        "Metrobús"
+      ],
+      "coords": {
+        "lat": 19.39559,
+        "lon": -99.15627
+      }
+    },
+    {
+      "id": "metro-eugenia",
+      "name": "Eugenia",
+      "wikiTitle": "Eugenia (estación)",
+      "lines": [
+        "3"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1980,
+      "levels": [
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Benito Juárez"
+      ],
+      "annualRidership": 4182163,
+      "ridershipYear": 2025,
+      "ridershipRank": 115,
+      "popularityTier": "Media",
+      "connections": [
+        "Metrobús"
+      ],
+      "coords": {
+        "lat": 19.38611,
+        "lon": -99.15722
+      }
+    },
+    {
+      "id": "metro-ferreria-arena-ciudad-de-mexico",
+      "name": "Ferrería/Arena Ciudad de México",
+      "wikiTitle": "Ferrería/Arena Ciudad de México (estación)",
+      "lines": [
+        "6"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1983,
+      "levels": [
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Azcapotzalco"
+      ],
+      "annualRidership": 6637584,
+      "ridershipYear": 2025,
+      "ridershipRank": 67,
+      "popularityTier": "Alta",
+      "connections": [
+        "Suburbano",
+        "CETRAM"
+      ],
+      "coords": {
+        "lat": 19.49075,
+        "lon": -99.17384
+      }
+    },
+    {
+      "id": "metro-fray-servando",
+      "name": "Fray Servando",
+      "wikiTitle": "Fray Servando (estación)",
+      "lines": [
+        "4"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1982,
+      "levels": [
+        "Elevada"
+      ],
+      "primaryLevel": "Elevada",
+      "depthRank": 1,
+      "boroughs": [
+        "Venustiano Carranza"
+      ],
+      "annualRidership": 2822924,
+      "ridershipYear": 2025,
+      "ridershipRank": 139,
+      "popularityTier": "Baja",
+      "connections": [
+        "RTP"
+      ],
+      "coords": {
+        "lat": 19.42163,
+        "lon": -99.12054
+      }
+    },
+    {
+      "id": "metro-garibaldi-lagunilla",
+      "name": "Garibaldi/Lagunilla",
+      "wikiTitle": "Garibaldi/Lagunilla (estación)",
+      "lines": [
+        "8",
+        "B"
+      ],
+      "isTransfer": true,
+      "lineCount": 2,
+      "year": 1994,
+      "levels": [
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Cuauhtémoc"
+      ],
+      "annualRidership": 8291657,
+      "ridershipYear": 2025,
+      "ridershipRank": 51,
+      "popularityTier": "Alta",
+      "connections": [
+        "Trolebús",
+        "RTP"
+      ],
+      "coords": {
+        "lat": 19.44446,
+        "lon": -99.13972
+      }
+    },
+    {
+      "id": "metro-general-anaya",
+      "name": "General Anaya",
+      "wikiTitle": "General Anaya (estación)",
+      "lines": [
+        "2"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1970,
+      "levels": [
+        "Superficial"
+      ],
+      "primaryLevel": "Superficial",
+      "depthRank": 2,
+      "boroughs": [
+        "Coyoacán"
+      ],
+      "annualRidership": 6647350,
+      "ridershipYear": 2025,
+      "ridershipRank": 66,
+      "popularityTier": "Alta",
+      "connections": [
+        "RTP"
+      ],
+      "coords": {
+        "lat": 19.35326,
+        "lon": -99.145
+      }
+    },
+    {
+      "id": "metro-gomez-farias",
+      "name": "Gómez Farías",
+      "wikiTitle": "Gómez Farías (estación)",
+      "lines": [
+        "1"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1969,
+      "levels": [
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Venustiano Carranza"
+      ],
+      "annualRidership": 7161044,
+      "ridershipYear": 2025,
+      "ridershipRank": 60,
+      "popularityTier": "Alta",
+      "connections": [],
+      "coords": {
+        "lat": 19.41647,
+        "lon": -99.09035
+      }
+    },
+    {
+      "id": "metro-guelatao",
+      "name": "Guelatao",
+      "wikiTitle": "Guelatao (estación)",
+      "lines": [
+        "A"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1991,
+      "levels": [
+        "Superficial"
+      ],
+      "primaryLevel": "Superficial",
+      "depthRank": 2,
+      "boroughs": [
+        "Iztapalapa"
+      ],
+      "annualRidership": 6270222,
+      "ridershipYear": 2025,
+      "ridershipRank": 75,
+      "popularityTier": "Media",
+      "connections": [
+        "RTP"
+      ],
+      "coords": {
+        "lat": 19.38516,
+        "lon": -99.03574
+      }
+    },
+    {
+      "id": "metro-guerrero",
+      "name": "Guerrero",
+      "wikiTitle": "Guerrero (estación)",
+      "lines": [
+        "3",
+        "B"
+      ],
+      "isTransfer": true,
+      "lineCount": 2,
+      "year": 1970,
+      "levels": [
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Cuauhtémoc"
+      ],
+      "annualRidership": 4825278,
+      "ridershipYear": 2025,
+      "ridershipRank": 100,
+      "popularityTier": "Media",
+      "connections": [
+        "Metrobús"
+      ],
+      "coords": {
+        "lat": 19.44515,
+        "lon": -99.14539
+      }
+    },
+    {
+      "id": "metro-hangares",
+      "name": "Hangares",
+      "wikiTitle": "Hangares (estación)",
+      "lines": [
+        "5"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1981,
+      "levels": [
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Venustiano Carranza"
+      ],
+      "annualRidership": 1605965,
+      "ridershipYear": 2025,
+      "ridershipRank": 159,
+      "popularityTier": "Baja",
+      "connections": [
+        "Metrobús"
+      ],
+      "coords": {
+        "lat": 19.42414,
+        "lon": -99.0875
+      }
+    },
+    {
+      "id": "metro-hidalgo",
+      "name": "Hidalgo",
+      "wikiTitle": "Hidalgo (estación)",
+      "lines": [
+        "2",
+        "3"
+      ],
+      "isTransfer": true,
+      "lineCount": 2,
+      "year": 1970,
+      "levels": [
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Cuauhtémoc"
+      ],
+      "annualRidership": 14904593,
+      "ridershipYear": 2025,
+      "ridershipRank": 13,
+      "popularityTier": "Muy alta",
+      "connections": [
+        "Metrobús",
+        "Trolebús",
+        "RTP"
+      ],
+      "coords": {
+        "lat": 19.4373,
+        "lon": -99.1471
+      }
+    },
+    {
+      "id": "metro-hospital-20-de-noviembre",
+      "name": "Hospital 20 de Noviembre",
+      "wikiTitle": "Hospital 20 de Noviembre (estación)",
+      "lines": [
+        "12"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 2012,
+      "levels": [
+        "Túnel profundo"
+      ],
+      "primaryLevel": "Túnel profundo",
+      "depthRank": 4,
+      "boroughs": [
+        "Benito Juárez"
+      ],
+      "annualRidership": 3460894,
+      "ridershipYear": 2025,
+      "ridershipRank": 130,
+      "popularityTier": "Baja",
+      "connections": [
+        "Trolebús"
+      ],
+      "coords": {
+        "lat": 19.3719,
+        "lon": -99.1708
+      }
+    },
+    {
+      "id": "metro-hospital-general",
+      "name": "Hospital General",
+      "wikiTitle": "Hospital General (estación)",
+      "lines": [
+        "3"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1970,
+      "levels": [
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Cuauhtémoc"
+      ],
+      "annualRidership": 5797040,
+      "ridershipYear": 2025,
+      "ridershipRank": 83,
+      "popularityTier": "Media",
+      "connections": [
+        "Metrobús",
+        "Trolebús"
+      ],
+      "coords": {
+        "lat": 19.41358,
+        "lon": -99.15389
+      }
+    },
+    {
+      "id": "metro-impulsora",
+      "name": "Impulsora",
+      "wikiTitle": "Impulsora (estación)",
+      "lines": [
+        "B"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 2000,
+      "levels": [
+        "Superficial"
+      ],
+      "primaryLevel": "Superficial",
+      "depthRank": 2,
+      "boroughs": [
+        "Nezahualcóyotl"
+      ],
+      "annualRidership": 7113520,
+      "ridershipYear": 2025,
+      "ridershipRank": 61,
+      "popularityTier": "Alta",
+      "connections": [],
+      "coords": {
+        "lat": 19.48585,
+        "lon": -99.04891
+      }
+    },
+    {
+      "id": "metro-indios-verdes",
+      "name": "Indios Verdes",
+      "wikiTitle": "Indios Verdes (estación de metro)",
+      "lines": [
+        "3"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1979,
+      "levels": [
+        "Superficial"
+      ],
+      "primaryLevel": "Superficial",
+      "depthRank": 2,
+      "boroughs": [
+        "Gustavo A. Madero"
+      ],
+      "annualRidership": 32192712,
+      "ridershipYear": 2025,
+      "ridershipRank": 4,
+      "popularityTier": "Muy alta",
+      "connections": [
+        "Metrobús",
+        "Cablebús",
+        "Mexibús",
+        "Mexicable",
+        "RTP",
+        "CETRAM"
+      ],
+      "coords": {
+        "lat": 19.49536,
+        "lon": -99.11947
+      }
+    },
+    {
+      "id": "metro-instituto-del-petroleo",
+      "name": "Instituto del Petróleo",
+      "wikiTitle": "Instituto del Petróleo (estación)",
+      "lines": [
+        "5",
+        "6"
+      ],
+      "isTransfer": true,
+      "lineCount": 2,
+      "year": 1982,
+      "levels": [
+        "Superficial",
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Gustavo A. Madero"
+      ],
+      "annualRidership": 2767146,
+      "ridershipYear": 2025,
+      "ridershipRank": 140,
+      "popularityTier": "Baja",
+      "connections": [
+        "Metrobús",
+        "Trolebús",
+        "RTP"
+      ],
+      "coords": {
+        "lat": 19.48957,
+        "lon": -99.14526
+      }
+    },
+    {
+      "id": "metro-insurgentes",
+      "name": "Insurgentes",
+      "wikiTitle": "Insurgentes (estación)",
+      "lines": [
+        "1"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1969,
+      "levels": [
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Cuauhtémoc"
+      ],
+      "annualRidership": 7664365,
+      "ridershipYear": 2025,
+      "ridershipRank": 57,
+      "popularityTier": "Alta",
+      "connections": [
+        "Metrobús",
+        "Suburbano",
+        "RTP"
+      ],
+      "coords": {
+        "lat": 19.42329,
+        "lon": -99.16318
+      }
+    },
+    {
+      "id": "metro-insurgentes-sur",
+      "name": "Insurgentes Sur",
+      "wikiTitle": "Insurgentes Sur (estación)",
+      "lines": [
+        "12"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 2012,
+      "levels": [
+        "Túnel profundo"
+      ],
+      "primaryLevel": "Túnel profundo",
+      "depthRank": 4,
+      "boroughs": [
+        "Benito Juárez"
+      ],
+      "annualRidership": 11325317,
+      "ridershipYear": 2025,
+      "ridershipRank": 27,
+      "popularityTier": "Muy alta",
+      "connections": [
+        "Metrobús",
+        "Trolebús",
+        "Suburbano"
+      ],
+      "coords": {
+        "lat": 19.3736,
+        "lon": -99.1788
+      }
+    },
+    {
+      "id": "metro-isabel-la-catolica",
+      "name": "Isabel La Católica",
+      "wikiTitle": "Isabel La Católica (estación)",
+      "lines": [
+        "1"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1969,
+      "levels": [
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Cuauhtémoc"
+      ],
+      "annualRidership": 4815351,
+      "ridershipYear": 2025,
+      "ridershipRank": 102,
+      "popularityTier": "Media",
+      "connections": [
+        "Metrobús"
+      ],
+      "coords": {
+        "lat": 19.42673,
+        "lon": -99.13768
+      }
+    },
+    {
+      "id": "metro-iztacalco",
+      "name": "Iztacalco",
+      "wikiTitle": "Iztacalco (estación)",
+      "lines": [
+        "8"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1994,
+      "levels": [
+        "Superficial"
+      ],
+      "primaryLevel": "Superficial",
+      "depthRank": 2,
+      "boroughs": [
+        "Iztacalco"
+      ],
+      "annualRidership": 5544801,
+      "ridershipYear": 2025,
+      "ridershipRank": 85,
+      "popularityTier": "Media",
+      "connections": [
+        "Trolebús"
+      ],
+      "coords": {
+        "lat": 19.38856,
+        "lon": -99.11221
+      }
+    },
+    {
+      "id": "metro-iztapalapa",
+      "name": "Iztapalapa",
+      "wikiTitle": "Iztapalapa (estación)",
+      "lines": [
+        "8"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1994,
+      "levels": [
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Iztapalapa"
+      ],
+      "annualRidership": 3332124,
+      "ridershipYear": 2025,
+      "ridershipRank": 133,
+      "popularityTier": "Baja",
+      "connections": [
+        "Trolebús",
+        "RTP"
+      ],
+      "coords": {
+        "lat": 19.35783,
+        "lon": -99.09346
+      }
+    },
+    {
+      "id": "metro-jamaica",
+      "name": "Jamaica",
+      "wikiTitle": "Jamaica (estación del Metro de Ciudad de México)",
+      "lines": [
+        "4",
+        "9"
+      ],
+      "isTransfer": true,
+      "lineCount": 2,
+      "year": 1982,
+      "levels": [
+        "Elevada",
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Venustiano Carranza"
+      ],
+      "annualRidership": 6149571,
+      "ridershipYear": 2025,
+      "ridershipRank": 77,
+      "popularityTier": "Media",
+      "connections": [
+        "Trolebús"
+      ],
+      "coords": {
+        "lat": 19.409,
+        "lon": -99.12217
+      }
+    },
+    {
+      "id": "metro-juanacatlan",
+      "name": "Juanacatlán",
+      "wikiTitle": "Juanacatlán (estación)",
+      "lines": [
+        "1"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1970,
+      "levels": [
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Miguel Hidalgo",
+        "Cuauhtémoc"
+      ],
+      "annualRidership": 227089,
+      "ridershipYear": 2025,
+      "ridershipRank": 163,
+      "popularityTier": "Baja",
+      "connections": [
+        "RTP"
+      ],
+      "coords": {
+        "lat": 19.41289,
+        "lon": -99.18217
+      }
+    },
+    {
+      "id": "metro-juarez",
+      "name": "Juárez",
+      "wikiTitle": "Juárez (estación)",
+      "lines": [
+        "3"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1970,
+      "levels": [
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Cuauhtémoc"
+      ],
+      "annualRidership": 4729441,
+      "ridershipYear": 2025,
+      "ridershipRank": 105,
+      "popularityTier": "Media",
+      "connections": [
+        "Metrobús"
+      ],
+      "coords": {
+        "lat": 19.43317,
+        "lon": -99.14779
+      }
+    },
+    {
+      "id": "metro-la-paz",
+      "name": "La Paz",
+      "wikiTitle": "La Paz (estación del Metro de Ciudad de México)",
+      "lines": [
+        "A"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1991,
+      "levels": [
+        "Superficial"
+      ],
+      "primaryLevel": "Superficial",
+      "depthRank": 2,
+      "boroughs": [
+        "La Paz"
+      ],
+      "annualRidership": 14258524,
+      "ridershipYear": 2025,
+      "ridershipRank": 16,
+      "popularityTier": "Muy alta",
+      "connections": [
+        "CETRAM"
+      ],
+      "coords": {
+        "lat": 19.35053,
+        "lon": -98.96074
+      }
+    },
+    {
+      "id": "metro-la-raza",
+      "name": "La Raza",
+      "wikiTitle": "La Raza (estación)",
+      "lines": [
+        "3",
+        "5"
+      ],
+      "isTransfer": true,
+      "lineCount": 2,
+      "year": 1978,
+      "levels": [
+        "Superficial",
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Gustavo A. Madero"
+      ],
+      "annualRidership": 13029191,
+      "ridershipYear": 2025,
+      "ridershipRank": 20,
+      "popularityTier": "Muy alta",
+      "connections": [
+        "Metrobús",
+        "Trolebús",
+        "Mexibús",
+        "RTP",
+        "CETRAM"
+      ],
+      "coords": {
+        "lat": 19.47015,
+        "lon": -99.13689
+      }
+    },
+    {
+      "id": "metro-la-viga",
+      "name": "La Viga",
+      "wikiTitle": "La Viga (estación)",
+      "lines": [
+        "8"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1994,
+      "levels": [
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Cuauhtémoc",
+        "Venustiano Carranza"
+      ],
+      "annualRidership": 2269090,
+      "ridershipYear": 2025,
+      "ridershipRank": 148,
+      "popularityTier": "Baja",
+      "connections": [],
+      "coords": {
+        "lat": 19.4065,
+        "lon": -99.12625
+      }
+    },
+    {
+      "id": "metro-la-villa-basilica",
+      "name": "La Villa-Basílica",
+      "wikiTitle": "La Villa-Basílica (estación)",
+      "lines": [
+        "6"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1986,
+      "levels": [
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Gustavo A. Madero"
+      ],
+      "annualRidership": 3835393,
+      "ridershipYear": 2025,
+      "ridershipRank": 123,
+      "popularityTier": "Baja",
+      "connections": [
+        "Metrobús",
+        "Trolebús"
+      ],
+      "coords": {
+        "lat": 19.4816,
+        "lon": -99.11845
+      }
+    },
+    {
+      "id": "metro-lagunilla",
+      "name": "Lagunilla",
+      "wikiTitle": "Lagunilla (estación)",
+      "lines": [
+        "B"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1999,
+      "levels": [
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Cuauhtémoc"
+      ],
+      "annualRidership": 6596913,
+      "ridershipYear": 2025,
+      "ridershipRank": 68,
+      "popularityTier": "Alta",
+      "connections": [
+        "RTP"
+      ],
+      "coords": {
+        "lat": 19.44339,
+        "lon": -99.13133
+      }
+    },
+    {
+      "id": "metro-lazaro-cardenas",
+      "name": "Lázaro Cárdenas",
+      "wikiTitle": "Lázaro Cárdenas (estación del Metro de la Ciudad de México)",
+      "lines": [
+        "9"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1987,
+      "levels": [
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Cuauhtémoc"
+      ],
+      "annualRidership": 3806031,
+      "ridershipYear": 2025,
+      "ridershipRank": 124,
+      "popularityTier": "Baja",
+      "connections": [
+        "Trolebús"
+      ],
+      "coords": {
+        "lat": 19.40696,
+        "lon": -99.14487
+      }
+    },
+    {
+      "id": "metro-lindavista",
+      "name": "Lindavista",
+      "wikiTitle": "Lindavista (estación)",
+      "lines": [
+        "6"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1986,
+      "levels": [
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Gustavo A. Madero"
+      ],
+      "annualRidership": 5037606,
+      "ridershipYear": 2025,
+      "ridershipRank": 97,
+      "popularityTier": "Media",
+      "connections": [],
+      "coords": {
+        "lat": 19.48861,
+        "lon": -99.13504
+      }
+    },
+    {
+      "id": "metro-lomas-estrella",
+      "name": "Lomas Estrella",
+      "wikiTitle": "Lomas Estrella (estación)",
+      "lines": [
+        "12"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 2012,
+      "levels": [
+        "Elevada"
+      ],
+      "primaryLevel": "Elevada",
+      "depthRank": 1,
+      "boroughs": [
+        "Iztapalapa"
+      ],
+      "annualRidership": 3089078,
+      "ridershipYear": 2025,
+      "ridershipRank": 135,
+      "popularityTier": "Baja",
+      "connections": [
+        "Trolebús"
+      ],
+      "coords": {
+        "lat": 19.3222,
+        "lon": -99.0957
+      }
+    },
+    {
+      "id": "metro-los-reyes",
+      "name": "Los Reyes",
+      "wikiTitle": "Los Reyes (estación)",
+      "lines": [
+        "A"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1991,
+      "levels": [
+        "Superficial"
+      ],
+      "primaryLevel": "Superficial",
+      "depthRank": 2,
+      "boroughs": [
+        "La Paz"
+      ],
+      "annualRidership": 6755636,
+      "ridershipYear": 2025,
+      "ridershipRank": 64,
+      "popularityTier": "Alta",
+      "connections": [],
+      "coords": {
+        "lat": 19.35897,
+        "lon": -98.9769
+      }
+    },
+    {
+      "id": "metro-martin-carrera",
+      "name": "Martín Carrera",
+      "wikiTitle": "Martín Carrera (estación)",
+      "lines": [
+        "4",
+        "6"
+      ],
+      "isTransfer": true,
+      "lineCount": 2,
+      "year": 1981,
+      "levels": [
+        "Superficial",
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Gustavo A. Madero"
+      ],
+      "annualRidership": 15349914,
+      "ridershipYear": 2025,
+      "ridershipRank": 12,
+      "popularityTier": "Muy alta",
+      "connections": [
+        "Metrobús",
+        "Trolebús",
+        "RTP",
+        "CETRAM"
+      ],
+      "coords": {
+        "lat": 19.48253,
+        "lon": -99.10615
+      }
+    },
+    {
+      "id": "metro-merced",
+      "name": "Merced",
+      "wikiTitle": "Merced (estación)",
+      "lines": [
+        "1"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1969,
+      "levels": [
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Cuauhtémoc",
+        "Venustiano Carranza"
+      ],
+      "annualRidership": 12385822,
+      "ridershipYear": 2025,
+      "ridershipRank": 22,
+      "popularityTier": "Muy alta",
+      "connections": [
+        "Metrobús"
+      ],
+      "coords": {
+        "lat": 19.42556,
+        "lon": -99.12464
+      }
+    },
+    {
+      "id": "metro-mexicaltzingo",
+      "name": "Mexicaltzingo",
+      "wikiTitle": "Mexicaltzingo (estación del Metro de Ciudad de México)",
+      "lines": [
+        "12"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 2012,
+      "levels": [
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Coyoacán",
+        "Iztapalapa"
+      ],
+      "annualRidership": 5453367,
+      "ridershipYear": 2025,
+      "ridershipRank": 86,
+      "popularityTier": "Media",
+      "connections": [
+        "Trolebús",
+        "RTP"
+      ],
+      "coords": {
+        "lat": 19.3579,
+        "lon": -99.1227
+      }
+    },
+    {
+      "id": "metro-miguel-angel-de-quevedo",
+      "name": "Miguel Ángel de Quevedo",
+      "wikiTitle": "Miguel Ángel de Quevedo (estación)",
+      "lines": [
+        "3"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1983,
+      "levels": [
+        "Túnel profundo"
+      ],
+      "primaryLevel": "Túnel profundo",
+      "depthRank": 4,
+      "boroughs": [
+        "Álvaro Obregón",
+        "Coyoacán"
+      ],
+      "annualRidership": 10652452,
+      "ridershipYear": 2025,
+      "ridershipRank": 32,
+      "popularityTier": "Muy alta",
+      "connections": [
+        "Trolebús",
+        "RTP"
+      ],
+      "coords": {
+        "lat": 19.3464,
+        "lon": -99.18103
+      }
+    },
+    {
+      "id": "metro-misterios",
+      "name": "Misterios",
+      "wikiTitle": "Misterios (estación)",
+      "lines": [
+        "5"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1982,
+      "levels": [
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Gustavo A. Madero",
+        "Cuauhtémoc"
+      ],
+      "annualRidership": 2400344,
+      "ridershipYear": 2025,
+      "ridershipRank": 147,
+      "popularityTier": "Baja",
+      "connections": [
+        "Metrobús",
+        "RTP"
+      ],
+      "coords": {
+        "lat": 19.46332,
+        "lon": -99.1308
+      }
+    },
+    {
+      "id": "metro-mixcoac",
+      "name": "Mixcoac",
+      "wikiTitle": "Mixcoac (estación)",
+      "lines": [
+        "7",
+        "12"
+      ],
+      "isTransfer": true,
+      "lineCount": 2,
+      "year": 1985,
+      "levels": [
+        "Túnel profundo"
+      ],
+      "primaryLevel": "Túnel profundo",
+      "depthRank": 4,
+      "boroughs": [
+        "Benito Juárez"
+      ],
+      "annualRidership": 11163214,
+      "ridershipYear": 2025,
+      "ridershipRank": 29,
+      "popularityTier": "Muy alta",
+      "connections": [
+        "Trolebús",
+        "RTP",
+        "CETRAM"
+      ],
+      "coords": {
+        "lat": 19.37589,
+        "lon": -99.18753
+      }
+    },
+    {
+      "id": "metro-mixiuhca",
+      "name": "Mixiuhca",
+      "wikiTitle": "Mixiuhca (estación)",
+      "lines": [
+        "9"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1987,
+      "levels": [
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Venustiano Carranza"
+      ],
+      "annualRidership": 7006397,
+      "ridershipYear": 2025,
+      "ridershipRank": 62,
+      "popularityTier": "Alta",
+      "connections": [
+        "Metrobús",
+        "Trolebús"
+      ],
+      "coords": {
+        "lat": 19.40848,
+        "lon": -99.1129
+      }
+    },
+    {
+      "id": "metro-moctezuma",
+      "name": "Moctezuma",
+      "wikiTitle": "Moctezuma (estación)",
+      "lines": [
+        "1"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1969,
+      "levels": [
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Venustiano Carranza"
+      ],
+      "annualRidership": 5956135,
+      "ridershipYear": 2025,
+      "ridershipRank": 79,
+      "popularityTier": "Media",
+      "connections": [
+        "Metrobús"
+      ],
+      "coords": {
+        "lat": 19.42722,
+        "lon": -99.1103
+      }
+    },
+    {
+      "id": "metro-morelos",
+      "name": "Morelos",
+      "wikiTitle": "Morelos (estación)",
+      "lines": [
+        "4",
+        "B"
+      ],
+      "isTransfer": true,
+      "lineCount": 2,
+      "year": 1981,
+      "levels": [
+        "Elevada",
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Venustiano Carranza"
+      ],
+      "annualRidership": 3861688,
+      "ridershipYear": 2025,
+      "ridershipRank": 122,
+      "popularityTier": "Media",
+      "connections": [
+        "RTP"
+      ],
+      "coords": {
+        "lat": 19.43897,
+        "lon": -99.11827
+      }
+    },
+    {
+      "id": "metro-muzquiz",
+      "name": "Múzquiz",
+      "wikiTitle": "Múzquiz (estación)",
+      "lines": [
+        "B"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 2000,
+      "levels": [
+        "Superficial"
+      ],
+      "primaryLevel": "Superficial",
+      "depthRank": 2,
+      "boroughs": [
+        "Ecatepec de Morelos"
+      ],
+      "annualRidership": 8631839,
+      "ridershipYear": 2025,
+      "ridershipRank": 46,
+      "popularityTier": "Alta",
+      "connections": [],
+      "coords": {
+        "lat": 19.50163,
+        "lon": -99.04205
+      }
+    },
+    {
+      "id": "metro-nativitas",
+      "name": "Nativitas",
+      "wikiTitle": "Nativitas (estación)",
+      "lines": [
+        "2"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1970,
+      "levels": [
+        "Superficial"
+      ],
+      "primaryLevel": "Superficial",
+      "depthRank": 2,
+      "boroughs": [
+        "Benito Juárez"
+      ],
+      "annualRidership": 6116761,
+      "ridershipYear": 2025,
+      "ridershipRank": 78,
+      "popularityTier": "Media",
+      "connections": [
+        "RTP"
+      ],
+      "coords": {
+        "lat": 19.37947,
+        "lon": -99.14022
+      }
+    },
+    {
+      "id": "metro-nezahualcoyotl",
+      "name": "Nezahualcóyotl",
+      "wikiTitle": "Nezahualcóyotl (estación)",
+      "lines": [
+        "B"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 2000,
+      "levels": [
+        "Superficial"
+      ],
+      "primaryLevel": "Superficial",
+      "depthRank": 2,
+      "boroughs": [
+        "Nezahualcóyotl"
+      ],
+      "annualRidership": 6580951,
+      "ridershipYear": 2025,
+      "ridershipRank": 69,
+      "popularityTier": "Alta",
+      "connections": [],
+      "coords": {
+        "lat": 19.47307,
+        "lon": -99.05454
+      }
+    },
+    {
+      "id": "metro-ninos-heroes-poder-judicial-cdmx",
+      "name": "Niños Héroes-Poder Judicial CDMX",
+      "wikiTitle": "Niños Héroes-Poder Judicial CDMX (estación)",
+      "lines": [
+        "3"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1970,
+      "levels": [
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Cuauhtémoc"
+      ],
+      "annualRidership": 6277869,
+      "ridershipYear": 2025,
+      "ridershipRank": 73,
+      "popularityTier": "Alta",
+      "connections": [],
+      "coords": {
+        "lat": 19.41951,
+        "lon": -99.15058
+      }
+    },
+    {
+      "id": "metro-nopalera",
+      "name": "Nopalera",
+      "wikiTitle": "Nopalera (estación)",
+      "lines": [
+        "12"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 2012,
+      "levels": [
+        "Elevada"
+      ],
+      "primaryLevel": "Elevada",
+      "depthRank": 1,
+      "boroughs": [
+        "Tláhuac"
+      ],
+      "annualRidership": 7737864,
+      "ridershipYear": 2025,
+      "ridershipRank": 55,
+      "popularityTier": "Alta",
+      "connections": [
+        "RTP"
+      ],
+      "coords": {
+        "lat": 19.3,
+        "lon": -99.04667
+      }
+    },
+    {
+      "id": "metro-normal",
+      "name": "Normal",
+      "wikiTitle": "Normal (estación)",
+      "lines": [
+        "2"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1970,
+      "levels": [
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Miguel Hidalgo"
+      ],
+      "annualRidership": 10176323,
+      "ridershipYear": 2025,
+      "ridershipRank": 34,
+      "popularityTier": "Alta",
+      "connections": [
+        "RTP"
+      ],
+      "coords": {
+        "lat": 19.4444,
+        "lon": -99.1674
+      }
+    },
+    {
+      "id": "metro-norte-45",
+      "name": "Norte 45",
+      "wikiTitle": "Norte 45 (estación)",
+      "lines": [
+        "6"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1983,
+      "levels": [
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Azcapotzalco"
+      ],
+      "annualRidership": 1918380,
+      "ridershipYear": 2025,
+      "ridershipRank": 154,
+      "popularityTier": "Baja",
+      "connections": [],
+      "coords": {
+        "lat": 19.48868,
+        "lon": -99.16277
+      }
+    },
+    {
+      "id": "metro-obrera",
+      "name": "Obrera",
+      "wikiTitle": "Obrera (estación)",
+      "lines": [
+        "8"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1994,
+      "levels": [
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Cuauhtémoc"
+      ],
+      "annualRidership": 4080264,
+      "ridershipYear": 2025,
+      "ridershipRank": 117,
+      "popularityTier": "Media",
+      "connections": [
+        "Trolebús"
+      ],
+      "coords": {
+        "lat": 19.41356,
+        "lon": -99.14419
+      }
+    },
+    {
+      "id": "metro-observatorio",
+      "name": "Observatorio",
+      "wikiTitle": "Observatorio (estación del Metro de la Ciudad de México)",
+      "lines": [
+        "1"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1972,
+      "levels": [
+        "Superficial"
+      ],
+      "primaryLevel": "Superficial",
+      "depthRank": 2,
+      "boroughs": [
+        "Álvaro Obregón"
+      ],
+      "annualRidership": 1335100,
+      "ridershipYear": 2025,
+      "ridershipRank": 161,
+      "popularityTier": "Baja",
+      "connections": [
+        "Suburbano",
+        "CETRAM"
+      ],
+      "coords": {
+        "lat": 19.39824,
+        "lon": -99.20036
+      }
+    },
+    {
+      "id": "metro-oceania",
+      "name": "Oceanía",
+      "wikiTitle": "Oceanía (estación)",
+      "lines": [
+        "5",
+        "B"
+      ],
+      "isTransfer": true,
+      "lineCount": 2,
+      "year": 1981,
+      "levels": [
+        "Elevada",
+        "Superficial"
+      ],
+      "primaryLevel": "Superficial",
+      "depthRank": 2,
+      "boroughs": [
+        "Venustiano Carranza",
+        "Gustavo A. Madero"
+      ],
+      "annualRidership": 5417560,
+      "ridershipYear": 2025,
+      "ridershipRank": 89,
+      "popularityTier": "Media",
+      "connections": [
+        "Trolebús",
+        "RTP"
+      ],
+      "coords": {
+        "lat": 19.44567,
+        "lon": -99.08724
+      }
+    },
+    {
+      "id": "metro-olimpica",
+      "name": "Olímpica",
+      "wikiTitle": "Olímpica (estación)",
+      "lines": [
+        "B"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 2000,
+      "levels": [
+        "Superficial"
+      ],
+      "primaryLevel": "Superficial",
+      "depthRank": 2,
+      "boroughs": [
+        "Ecatepec de Morelos"
+      ],
+      "annualRidership": 5275319,
+      "ridershipYear": 2025,
+      "ridershipRank": 93,
+      "popularityTier": "Media",
+      "connections": [],
+      "coords": {
+        "lat": 19.52133,
+        "lon": -99.03342
+      }
+    },
+    {
+      "id": "metro-olivos",
+      "name": "Olivos",
+      "wikiTitle": "Olivos (estación)",
+      "lines": [
+        "12"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 2012,
+      "levels": [
+        "Elevada"
+      ],
+      "primaryLevel": "Elevada",
+      "depthRank": 1,
+      "boroughs": [
+        "Iztapalapa",
+        "Tláhuac"
+      ],
+      "annualRidership": 5262538,
+      "ridershipYear": 2025,
+      "ridershipRank": 94,
+      "popularityTier": "Media",
+      "connections": [
+        "RTP"
+      ],
+      "coords": {
+        "lat": 19.30417,
+        "lon": -99.05972
+      }
+    },
+    {
+      "id": "metro-panteones",
+      "name": "Panteones",
+      "wikiTitle": "Panteones (estación)",
+      "lines": [
+        "2"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1984,
+      "levels": [
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Miguel Hidalgo"
+      ],
+      "annualRidership": 3685280,
+      "ridershipYear": 2025,
+      "ridershipRank": 126,
+      "popularityTier": "Baja",
+      "connections": [
+        "RTP"
+      ],
+      "coords": {
+        "lat": 19.45876,
+        "lon": -99.20315
+      }
+    },
+    {
+      "id": "metro-pantitlan",
+      "name": "Pantitlán",
+      "wikiTitle": "Pantitlán (estación)",
+      "lines": [
+        "1",
+        "5",
+        "9",
+        "A"
+      ],
+      "isTransfer": true,
+      "lineCount": 4,
+      "year": 1981,
+      "levels": [
+        "Elevada",
+        "Superficial",
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Venustiano Carranza",
+        "Iztacalco"
+      ],
+      "annualRidership": 55089833,
+      "ridershipYear": 2025,
+      "ridershipRank": 1,
+      "popularityTier": "Muy alta",
+      "connections": [
+        "Metrobús",
+        "Trolebús",
+        "Mexibús",
+        "RTP",
+        "CETRAM"
+      ],
+      "coords": {
+        "lat": 19.41491,
+        "lon": -99.07346
+      }
+    },
+    {
+      "id": "metro-parque-de-los-venados",
+      "name": "Parque de los Venados",
+      "wikiTitle": "Parque de los Venados (estación)",
+      "lines": [
+        "12"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 2012,
+      "levels": [
+        "Túnel profundo"
+      ],
+      "primaryLevel": "Túnel profundo",
+      "depthRank": 4,
+      "boroughs": [
+        "Benito Juárez"
+      ],
+      "annualRidership": 3443453,
+      "ridershipYear": 2025,
+      "ridershipRank": 131,
+      "popularityTier": "Baja",
+      "connections": [
+        "Trolebús"
+      ],
+      "coords": {
+        "lat": 19.3707,
+        "lon": -99.1587
+      }
+    },
+    {
+      "id": "metro-patriotismo",
+      "name": "Patriotismo",
+      "wikiTitle": "Patriotismo (estación)",
+      "lines": [
+        "9"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1988,
+      "levels": [
+        "Túnel profundo"
+      ],
+      "primaryLevel": "Túnel profundo",
+      "depthRank": 4,
+      "boroughs": [
+        "Miguel Hidalgo",
+        "Cuauhtémoc"
+      ],
+      "annualRidership": 5927230,
+      "ridershipYear": 2025,
+      "ridershipRank": 80,
+      "popularityTier": "Media",
+      "connections": [
+        "Metrobús",
+        "RTP"
+      ],
+      "coords": {
+        "lat": 19.4062,
+        "lon": -99.1789
+      }
+    },
+    {
+      "id": "metro-penon-viejo",
+      "name": "Peñón Viejo",
+      "wikiTitle": "Peñón Viejo (estación)",
+      "lines": [
+        "A"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1991,
+      "levels": [
+        "Superficial"
+      ],
+      "primaryLevel": "Superficial",
+      "depthRank": 2,
+      "boroughs": [
+        "Iztapalapa"
+      ],
+      "annualRidership": 4170975,
+      "ridershipYear": 2025,
+      "ridershipRank": 116,
+      "popularityTier": "Media",
+      "connections": [
+        "RTP"
+      ],
+      "coords": {
+        "lat": 19.37332,
+        "lon": -99.01709
+      }
+    },
+    {
+      "id": "metro-periferico-oriente",
+      "name": "Periférico Oriente",
+      "wikiTitle": "Periférico Oriente (estación)",
+      "lines": [
+        "12"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 2012,
+      "levels": [
+        "Elevada"
+      ],
+      "primaryLevel": "Elevada",
+      "depthRank": 1,
+      "boroughs": [
+        "Iztapalapa"
+      ],
+      "annualRidership": 11143567,
+      "ridershipYear": 2025,
+      "ridershipRank": 30,
+      "popularityTier": "Muy alta",
+      "connections": [
+        "Trolebús",
+        "RTP",
+        "CETRAM"
+      ],
+      "coords": {
+        "lat": 19.3176,
+        "lon": -99.0746
+      }
+    },
+    {
+      "id": "metro-pino-suarez",
+      "name": "Pino Suárez",
+      "wikiTitle": "Pino Suárez (estación del Metro de Ciudad de México)",
+      "lines": [
+        "1",
+        "2"
+      ],
+      "isTransfer": true,
+      "lineCount": 2,
+      "year": 1969,
+      "levels": [
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Cuauhtémoc"
+      ],
+      "annualRidership": 19652259,
+      "ridershipYear": 2025,
+      "ridershipRank": 6,
+      "popularityTier": "Muy alta",
+      "connections": [
+        "Metrobús",
+        "RTP",
+        "CETRAM"
+      ],
+      "coords": {
+        "lat": 19.42534,
+        "lon": -99.13294
+      }
+    },
+    {
+      "id": "metro-plaza-aragon",
+      "name": "Plaza Aragón",
+      "wikiTitle": "Plaza Aragón (estación)",
+      "lines": [
+        "B"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 2000,
+      "levels": [
+        "Superficial"
+      ],
+      "primaryLevel": "Superficial",
+      "depthRank": 2,
+      "boroughs": [
+        "Ecatepec de Morelos"
+      ],
+      "annualRidership": 5657890,
+      "ridershipYear": 2025,
+      "ridershipRank": 84,
+      "popularityTier": "Media",
+      "connections": [],
+      "coords": {
+        "lat": 19.52845,
+        "lon": -99.03012
+      }
+    },
+    {
+      "id": "metro-polanco",
+      "name": "Polanco",
+      "wikiTitle": "Polanco (estación)",
+      "lines": [
+        "7"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1984,
+      "levels": [
+        "Túnel profundo"
+      ],
+      "primaryLevel": "Túnel profundo",
+      "depthRank": 4,
+      "boroughs": [
+        "Miguel Hidalgo"
+      ],
+      "annualRidership": 12214282,
+      "ridershipYear": 2025,
+      "ridershipRank": 23,
+      "popularityTier": "Muy alta",
+      "connections": [],
+      "coords": {
+        "lat": 19.43351,
+        "lon": -99.19103
+      }
+    },
+    {
+      "id": "metro-politecnico",
+      "name": "Politécnico",
+      "wikiTitle": "Politécnico (estación)",
+      "lines": [
+        "5"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1982,
+      "levels": [
+        "Superficial"
+      ],
+      "primaryLevel": "Superficial",
+      "depthRank": 2,
+      "boroughs": [
+        "Gustavo A. Madero"
+      ],
+      "annualRidership": 8871305,
+      "ridershipYear": 2025,
+      "ridershipRank": 45,
+      "popularityTier": "Alta",
+      "connections": [
+        "Trolebús",
+        "RTP",
+        "CETRAM"
+      ],
+      "coords": {
+        "lat": 19.50082,
+        "lon": -99.14929
+      }
+    },
+    {
+      "id": "metro-popotla",
+      "name": "Popotla",
+      "wikiTitle": "Popotla (estación)",
+      "lines": [
+        "2"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1970,
+      "levels": [
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Miguel Hidalgo"
+      ],
+      "annualRidership": 2908368,
+      "ridershipYear": 2025,
+      "ridershipRank": 137,
+      "popularityTier": "Baja",
+      "connections": [
+        "RTP"
+      ],
+      "coords": {
+        "lat": 19.45215,
+        "lon": -99.1747
+      }
+    },
+    {
+      "id": "metro-portales",
+      "name": "Portales",
+      "wikiTitle": "Portales (estación del Metro de Ciudad de México)",
+      "lines": [
+        "2"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1970,
+      "levels": [
+        "Superficial"
+      ],
+      "primaryLevel": "Superficial",
+      "depthRank": 2,
+      "boroughs": [
+        "Benito Juárez"
+      ],
+      "annualRidership": 6302803,
+      "ridershipYear": 2025,
+      "ridershipRank": 72,
+      "popularityTier": "Alta",
+      "connections": [
+        "RTP"
+      ],
+      "coords": {
+        "lat": 19.3698,
+        "lon": -99.1416
+      }
+    },
+    {
+      "id": "metro-potrero",
+      "name": "Potrero",
+      "wikiTitle": "Potrero (estación)",
+      "lines": [
+        "3"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1979,
+      "levels": [
+        "Superficial"
+      ],
+      "primaryLevel": "Superficial",
+      "depthRank": 2,
+      "boroughs": [
+        "Gustavo A. Madero"
+      ],
+      "annualRidership": 4524829,
+      "ridershipYear": 2025,
+      "ridershipRank": 109,
+      "popularityTier": "Media",
+      "connections": [
+        "Metrobús",
+        "RTP",
+        "CETRAM"
+      ],
+      "coords": {
+        "lat": 19.47691,
+        "lon": -99.13217
+      }
+    },
+    {
+      "id": "metro-puebla",
+      "name": "Puebla",
+      "wikiTitle": "Puebla (estación)",
+      "lines": [
+        "9"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1987,
+      "levels": [
+        "Elevada"
+      ],
+      "primaryLevel": "Elevada",
+      "depthRank": 1,
+      "boroughs": [
+        "Venustiano Carranza",
+        "Iztacalco"
+      ],
+      "annualRidership": 9267334,
+      "ridershipYear": 2025,
+      "ridershipRank": 41,
+      "popularityTier": "Alta",
+      "connections": [
+        "Trolebús"
+      ],
+      "coords": {
+        "lat": 19.40714,
+        "lon": -99.08243
+      }
+    },
+    {
+      "id": "metro-refineria",
+      "name": "Refinería",
+      "wikiTitle": "Refinería (estación)",
+      "lines": [
+        "7"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1988,
+      "levels": [
+        "Túnel profundo"
+      ],
+      "primaryLevel": "Túnel profundo",
+      "depthRank": 4,
+      "boroughs": [
+        "Azcapotzalco",
+        "Miguel Hidalgo"
+      ],
+      "annualRidership": 3179860,
+      "ridershipYear": 2025,
+      "ridershipRank": 134,
+      "popularityTier": "Baja",
+      "connections": [
+        "RTP",
+        "CETRAM"
+      ],
+      "coords": {
+        "lat": 19.46995,
+        "lon": -99.19058
+      }
+    },
+    {
+      "id": "metro-revolucion",
+      "name": "Revolución",
+      "wikiTitle": "Revolución (estación)",
+      "lines": [
+        "2"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1970,
+      "levels": [
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Cuauhtémoc"
+      ],
+      "annualRidership": 9276915,
+      "ridershipYear": 2025,
+      "ridershipRank": 40,
+      "popularityTier": "Alta",
+      "connections": [
+        "Metrobús"
+      ],
+      "coords": {
+        "lat": 19.4392,
+        "lon": -99.15435
+      }
+    },
+    {
+      "id": "metro-ricardo-flores-magon",
+      "name": "Ricardo Flores Magón",
+      "wikiTitle": "Ricardo Flores Magón (estación)",
+      "lines": [
+        "B"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1999,
+      "levels": [
+        "Elevada"
+      ],
+      "primaryLevel": "Elevada",
+      "depthRank": 1,
+      "boroughs": [
+        "Venustiano Carranza"
+      ],
+      "annualRidership": 2075484,
+      "ridershipYear": 2025,
+      "ridershipRank": 153,
+      "popularityTier": "Baja",
+      "connections": [],
+      "coords": {
+        "lat": 19.43657,
+        "lon": -99.10367
+      }
+    },
+    {
+      "id": "metro-rio-de-los-remedios",
+      "name": "Río de los Remedios",
+      "wikiTitle": "Río de los Remedios (estación)",
+      "lines": [
+        "B"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 2000,
+      "levels": [
+        "Superficial"
+      ],
+      "primaryLevel": "Superficial",
+      "depthRank": 2,
+      "boroughs": [
+        "Nezahualcóyotl",
+        "Ecatepec de Morelos"
+      ],
+      "annualRidership": 5434828,
+      "ridershipYear": 2025,
+      "ridershipRank": 88,
+      "popularityTier": "Media",
+      "connections": [],
+      "coords": {
+        "lat": 19.49091,
+        "lon": -99.0466
+      }
+    },
+    {
+      "id": "metro-romero-rubio",
+      "name": "Romero Rubio",
+      "wikiTitle": "Romero Rubio (estación)",
+      "lines": [
+        "B"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1999,
+      "levels": [
+        "Elevada"
+      ],
+      "primaryLevel": "Elevada",
+      "depthRank": 1,
+      "boroughs": [
+        "Venustiano Carranza"
+      ],
+      "annualRidership": 5092619,
+      "ridershipYear": 2025,
+      "ridershipRank": 96,
+      "popularityTier": "Media",
+      "connections": [],
+      "coords": {
+        "lat": 19.44074,
+        "lon": -99.09436
+      }
+    },
+    {
+      "id": "metro-salto-del-agua",
+      "name": "Salto del Agua",
+      "wikiTitle": "Salto del Agua (estación)",
+      "lines": [
+        "1",
+        "8"
+      ],
+      "isTransfer": true,
+      "lineCount": 2,
+      "year": 1969,
+      "levels": [
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Cuauhtémoc"
+      ],
+      "annualRidership": 8551304,
+      "ridershipYear": 2025,
+      "ridershipRank": 47,
+      "popularityTier": "Alta",
+      "connections": [
+        "Trolebús"
+      ],
+      "coords": {
+        "lat": 19.42681,
+        "lon": -99.14221
+      }
+    },
+    {
+      "id": "metro-san-andres-tomatlan",
+      "name": "San Andrés Tomatlán",
+      "wikiTitle": "San Andrés Tomatlán (estación)",
+      "lines": [
+        "12"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 2012,
+      "levels": [
+        "Elevada"
+      ],
+      "primaryLevel": "Elevada",
+      "depthRank": 1,
+      "boroughs": [
+        "Coyoacán"
+      ],
+      "annualRidership": 3406635,
+      "ridershipYear": 2025,
+      "ridershipRank": 132,
+      "popularityTier": "Baja",
+      "connections": [
+        "Trolebús"
+      ],
+      "coords": {
+        "lat": 19.3282,
+        "lon": -99.1044
+      }
+    },
+    {
+      "id": "metro-san-antonio",
+      "name": "San Antonio",
+      "wikiTitle": "San Antonio (estación del Metro de Ciudad de México)",
+      "lines": [
+        "7"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1985,
+      "levels": [
+        "Túnel profundo"
+      ],
+      "primaryLevel": "Túnel profundo",
+      "depthRank": 4,
+      "boroughs": [
+        "Benito Juárez"
+      ],
+      "annualRidership": 3979989,
+      "ridershipYear": 2025,
+      "ridershipRank": 120,
+      "popularityTier": "Media",
+      "connections": [
+        "RTP"
+      ],
+      "coords": {
+        "lat": 19.38476,
+        "lon": -99.18631
+      }
+    },
+    {
+      "id": "metro-san-antonio-abad",
+      "name": "San Antonio Abad",
+      "wikiTitle": "San Antonio Abad (estación)",
+      "lines": [
+        "2"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1970,
+      "levels": [
+        "Superficial"
+      ],
+      "primaryLevel": "Superficial",
+      "depthRank": 2,
+      "boroughs": [
+        "Cuauhtémoc"
+      ],
+      "annualRidership": 5894246,
+      "ridershipYear": 2025,
+      "ridershipRank": 82,
+      "popularityTier": "Media",
+      "connections": [
+        "RTP"
+      ],
+      "coords": {
+        "lat": 19.41611,
+        "lon": -99.13417
+      }
+    },
+    {
+      "id": "metro-san-cosme",
+      "name": "San Cosme",
+      "wikiTitle": "San Cosme (estación)",
+      "lines": [
+        "2"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1970,
+      "levels": [
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Cuauhtémoc"
+      ],
+      "annualRidership": 6657306,
+      "ridershipYear": 2025,
+      "ridershipRank": 65,
+      "popularityTier": "Alta",
+      "connections": [
+        "RTP"
+      ],
+      "coords": {
+        "lat": 19.44171,
+        "lon": -99.1611
+      }
+    },
+    {
+      "id": "metro-san-joaquin",
+      "name": "San Joaquín",
+      "wikiTitle": "San Joaquín (estación del Metro de Ciudad de México)",
+      "lines": [
+        "7"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1984,
+      "levels": [
+        "Túnel profundo"
+      ],
+      "primaryLevel": "Túnel profundo",
+      "depthRank": 4,
+      "boroughs": [
+        "Miguel Hidalgo"
+      ],
+      "annualRidership": 8281027,
+      "ridershipYear": 2025,
+      "ridershipRank": 52,
+      "popularityTier": "Alta",
+      "connections": [],
+      "coords": {
+        "lat": 19.44579,
+        "lon": -99.19182
+      }
+    },
+    {
+      "id": "metro-san-juan-de-letran",
+      "name": "San Juan de Letrán",
+      "wikiTitle": "San Juan de Letrán (estación)",
+      "lines": [
+        "8"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1994,
+      "levels": [
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Cuauhtémoc"
+      ],
+      "annualRidership": 7997697,
+      "ridershipYear": 2025,
+      "ridershipRank": 53,
+      "popularityTier": "Alta",
+      "connections": [
+        "Metrobús",
+        "Trolebús"
+      ],
+      "coords": {
+        "lat": 19.4313,
+        "lon": -99.14157
+      }
+    },
+    {
+      "id": "metro-san-lazaro",
+      "name": "San Lázaro",
+      "wikiTitle": "San Lázaro (estación del Metro de la Ciudad de México)",
+      "lines": [
+        "1",
+        "B"
+      ],
+      "isTransfer": true,
+      "lineCount": 2,
+      "year": 1969,
+      "levels": [
+        "Elevada",
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Venustiano Carranza"
+      ],
+      "annualRidership": 12080438,
+      "ridershipYear": 2025,
+      "ridershipRank": 24,
+      "popularityTier": "Muy alta",
+      "connections": [
+        "Metrobús",
+        "CETRAM"
+      ],
+      "coords": {
+        "lat": 19.43021,
+        "lon": -99.11483
+      }
+    },
+    {
+      "id": "metro-san-pedro-de-los-pinos",
+      "name": "San Pedro de los Pinos",
+      "wikiTitle": "San Pedro de los Pinos (estación)",
+      "lines": [
+        "7"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1985,
+      "levels": [
+        "Túnel profundo"
+      ],
+      "primaryLevel": "Túnel profundo",
+      "depthRank": 4,
+      "boroughs": [
+        "Benito Juárez"
+      ],
+      "annualRidership": 3748381,
+      "ridershipYear": 2025,
+      "ridershipRank": 125,
+      "popularityTier": "Baja",
+      "connections": [
+        "RTP"
+      ],
+      "coords": {
+        "lat": 19.39128,
+        "lon": -99.18605
+      }
+    },
+    {
+      "id": "metro-santa-anita",
+      "name": "Santa Anita",
+      "wikiTitle": "Santa Anita (estación)",
+      "lines": [
+        "4",
+        "8"
+      ],
+      "isTransfer": true,
+      "lineCount": 2,
+      "year": 1982,
+      "levels": [
+        "Elevada",
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Iztacalco"
+      ],
+      "annualRidership": 2116163,
+      "ridershipYear": 2025,
+      "ridershipRank": 152,
+      "popularityTier": "Baja",
+      "connections": [
+        "RTP"
+      ],
+      "coords": {
+        "lat": 19.40273,
+        "lon": -99.1217
+      }
+    },
+    {
+      "id": "metro-santa-marta",
+      "name": "Santa Marta",
+      "wikiTitle": "Santa Marta (estación)",
+      "lines": [
+        "A"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1991,
+      "levels": [
+        "Superficial"
+      ],
+      "primaryLevel": "Superficial",
+      "depthRank": 2,
+      "boroughs": [
+        "Iztapalapa"
+      ],
+      "annualRidership": 12748407,
+      "ridershipYear": 2025,
+      "ridershipRank": 21,
+      "popularityTier": "Muy alta",
+      "connections": [
+        "Cablebús",
+        "Trolebús",
+        "RTP",
+        "CETRAM"
+      ],
+      "coords": {
+        "lat": 19.36,
+        "lon": -98.99486
+      }
+    },
+    {
+      "id": "metro-sevilla",
+      "name": "Sevilla",
+      "wikiTitle": "Sevilla (estación del Metro de Ciudad de México)",
+      "lines": [
+        "1"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1969,
+      "levels": [
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Cuauhtémoc"
+      ],
+      "annualRidership": 4567865,
+      "ridershipYear": 2025,
+      "ridershipRank": 107,
+      "popularityTier": "Media",
+      "connections": [
+        "RTP"
+      ],
+      "coords": {
+        "lat": 19.42192,
+        "lon": -99.17058
+      }
+    },
+    {
+      "id": "metro-tacuba",
+      "name": "Tacuba",
+      "wikiTitle": "Tacuba (estación)",
+      "lines": [
+        "2",
+        "7"
+      ],
+      "isTransfer": true,
+      "lineCount": 2,
+      "year": 1970,
+      "levels": [
+        "Subterránea",
+        "Túnel profundo"
+      ],
+      "primaryLevel": "Túnel profundo",
+      "depthRank": 4,
+      "boroughs": [
+        "Miguel Hidalgo"
+      ],
+      "annualRidership": 13174827,
+      "ridershipYear": 2025,
+      "ridershipRank": 19,
+      "popularityTier": "Muy alta",
+      "connections": [
+        "RTP",
+        "CETRAM"
+      ],
+      "coords": {
+        "lat": 19.45935,
+        "lon": -99.1892
+      }
+    },
+    {
+      "id": "metro-tacubaya",
+      "name": "Tacubaya",
+      "wikiTitle": "Tacubaya (estación)",
+      "lines": [
+        "1",
+        "7",
+        "9"
+      ],
+      "isTransfer": true,
+      "lineCount": 3,
+      "year": 1970,
+      "levels": [
+        "Túnel profundo"
+      ],
+      "primaryLevel": "Túnel profundo",
+      "depthRank": 4,
+      "boroughs": [
+        "Miguel Hidalgo"
+      ],
+      "annualRidership": 24468717,
+      "ridershipYear": 2025,
+      "ridershipRank": 5,
+      "popularityTier": "Muy alta",
+      "connections": [
+        "Metrobús",
+        "RTP",
+        "CETRAM"
+      ],
+      "coords": {
+        "lat": 19.40344,
+        "lon": -99.1871
+      }
+    },
+    {
+      "id": "metro-talisman",
+      "name": "Talismán",
+      "wikiTitle": "Talismán (estación)",
+      "lines": [
+        "4"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1981,
+      "levels": [
+        "Elevada"
+      ],
+      "primaryLevel": "Elevada",
+      "depthRank": 1,
+      "boroughs": [
+        "Gustavo A. Madero"
+      ],
+      "annualRidership": 1090897,
+      "ridershipYear": 2025,
+      "ridershipRank": 162,
+      "popularityTier": "Baja",
+      "connections": [
+        "RTP"
+      ],
+      "coords": {
+        "lat": 19.47428,
+        "lon": -99.10801
+      }
+    },
+    {
+      "id": "metro-tasquena",
+      "name": "Tasqueña",
+      "wikiTitle": "Tasqueña (estación del Metro de Ciudad de México)",
+      "lines": [
+        "2"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1970,
+      "levels": [
+        "Superficial"
+      ],
+      "primaryLevel": "Superficial",
+      "depthRank": 2,
+      "boroughs": [
+        "Coyoacán"
+      ],
+      "annualRidership": 19382368,
+      "ridershipYear": 2025,
+      "ridershipRank": 7,
+      "popularityTier": "Muy alta",
+      "connections": [
+        "Trolebús",
+        "Tren Ligero",
+        "RTP",
+        "CETRAM"
+      ],
+      "coords": {
+        "lat": 19.34417,
+        "lon": -99.14268
+      }
+    },
+    {
+      "id": "metro-tepalcates",
+      "name": "Tepalcates",
+      "wikiTitle": "Tepalcates (estación)",
+      "lines": [
+        "A"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1991,
+      "levels": [
+        "Superficial"
+      ],
+      "primaryLevel": "Superficial",
+      "depthRank": 2,
+      "boroughs": [
+        "Iztapalapa"
+      ],
+      "annualRidership": 8386963,
+      "ridershipYear": 2025,
+      "ridershipRank": 49,
+      "popularityTier": "Alta",
+      "connections": [
+        "Metrobús",
+        "Trolebús",
+        "RTP",
+        "CETRAM"
+      ],
+      "coords": {
+        "lat": 19.39134,
+        "lon": -99.04638
+      }
+    },
+    {
+      "id": "metro-tepito",
+      "name": "Tepito",
+      "wikiTitle": "Tepito (estación)",
+      "lines": [
+        "B"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1999,
+      "levels": [
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Cuauhtémoc"
+      ],
+      "annualRidership": 6829050,
+      "ridershipYear": 2025,
+      "ridershipRank": 63,
+      "popularityTier": "Alta",
+      "connections": [
+        "RTP"
+      ],
+      "coords": {
+        "lat": 19.4425,
+        "lon": -99.12333
+      }
+    },
+    {
+      "id": "metro-terminal-aerea",
+      "name": "Terminal Aérea",
+      "wikiTitle": "Terminal Aérea (estación)",
+      "lines": [
+        "5"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1981,
+      "levels": [
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Venustiano Carranza"
+      ],
+      "annualRidership": 5310560,
+      "ridershipYear": 2025,
+      "ridershipRank": 92,
+      "popularityTier": "Media",
+      "connections": [
+        "Metrobús",
+        "Trolebús",
+        "RTP"
+      ],
+      "coords": {
+        "lat": 19.43373,
+        "lon": -99.08767
+      }
+    },
+    {
+      "id": "metro-tezonco",
+      "name": "Tezonco",
+      "wikiTitle": "Tezonco (estación)",
+      "lines": [
+        "12"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 2012,
+      "levels": [
+        "Elevada"
+      ],
+      "primaryLevel": "Elevada",
+      "depthRank": 1,
+      "boroughs": [
+        "Iztapalapa"
+      ],
+      "annualRidership": 7404210,
+      "ridershipYear": 2025,
+      "ridershipRank": 59,
+      "popularityTier": "Alta",
+      "connections": [
+        "RTP"
+      ],
+      "coords": {
+        "lat": 19.30611,
+        "lon": -99.065
+      }
+    },
+    {
+      "id": "metro-tezozomoc",
+      "name": "Tezozómoc",
+      "wikiTitle": "Tezozómoc (estación)",
+      "lines": [
+        "6"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1983,
+      "levels": [
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Azcapotzalco"
+      ],
+      "annualRidership": 1846251,
+      "ridershipYear": 2025,
+      "ridershipRank": 156,
+      "popularityTier": "Baja",
+      "connections": [],
+      "coords": {
+        "lat": 19.49512,
+        "lon": -99.19629
+      }
+    },
+    {
+      "id": "metro-tlahuac",
+      "name": "Tláhuac",
+      "wikiTitle": "Tláhuac (estación)",
+      "lines": [
+        "12"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 2012,
+      "levels": [
+        "Superficial"
+      ],
+      "primaryLevel": "Superficial",
+      "depthRank": 2,
+      "boroughs": [
+        "Tláhuac"
+      ],
+      "annualRidership": 19273158,
+      "ridershipYear": 2025,
+      "ridershipRank": 8,
+      "popularityTier": "Muy alta",
+      "connections": [
+        "RTP",
+        "CETRAM"
+      ],
+      "coords": {
+        "lat": 19.28597,
+        "lon": -99.01419
+      }
+    },
+    {
+      "id": "metro-tlaltenco",
+      "name": "Tlaltenco",
+      "wikiTitle": "Tlaltenco (estación)",
+      "lines": [
+        "12"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 2012,
+      "levels": [
+        "Superficial"
+      ],
+      "primaryLevel": "Superficial",
+      "depthRank": 2,
+      "boroughs": [
+        "Tláhuac"
+      ],
+      "annualRidership": 1674428,
+      "ridershipYear": 2025,
+      "ridershipRank": 158,
+      "popularityTier": "Baja",
+      "connections": [],
+      "coords": {
+        "lat": 19.29417,
+        "lon": -99.02389
+      }
+    },
+    {
+      "id": "metro-tlatelolco",
+      "name": "Tlatelolco",
+      "wikiTitle": "Tlatelolco (estación)",
+      "lines": [
+        "3"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1970,
+      "levels": [
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Cuauhtémoc"
+      ],
+      "annualRidership": 5254493,
+      "ridershipYear": 2025,
+      "ridershipRank": 95,
+      "popularityTier": "Media",
+      "connections": [
+        "Metrobús"
+      ],
+      "coords": {
+        "lat": 19.45498,
+        "lon": -99.14281
+      }
+    },
+    {
+      "id": "metro-uam-azcapotzalco",
+      "name": "UAM-Azcapotzalco",
+      "wikiTitle": "UAM-Azcapotzalco (estación)",
+      "lines": [
+        "6"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1983,
+      "levels": [
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Azcapotzalco"
+      ],
+      "annualRidership": 2442376,
+      "ridershipYear": 2025,
+      "ridershipRank": 144,
+      "popularityTier": "Baja",
+      "connections": [],
+      "coords": {
+        "lat": 19.49089,
+        "lon": -99.18629
+      }
+    },
+    {
+      "id": "metro-uam-i",
+      "name": "UAM-I",
+      "wikiTitle": "UAM-I (estación)",
+      "lines": [
+        "8"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1994,
+      "levels": [
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Iztapalapa"
+      ],
+      "annualRidership": 7589526,
+      "ridershipYear": 2025,
+      "ridershipRank": 58,
+      "popularityTier": "Alta",
+      "connections": [
+        "Trolebús",
+        "RTP"
+      ],
+      "coords": {
+        "lat": 19.35123,
+        "lon": -99.07471
+      }
+    },
+    {
+      "id": "metro-universidad",
+      "name": "Universidad",
+      "wikiTitle": "Universidad (estación del Metro de Ciudad de México)",
+      "lines": [
+        "3"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1983,
+      "levels": [
+        "Superficial"
+      ],
+      "primaryLevel": "Superficial",
+      "depthRank": 2,
+      "boroughs": [
+        "Coyoacán"
+      ],
+      "annualRidership": 18716988,
+      "ridershipYear": 2025,
+      "ridershipRank": 9,
+      "popularityTier": "Muy alta",
+      "connections": [
+        "Trolebús",
+        "RTP",
+        "CETRAM"
+      ],
+      "coords": {
+        "lat": 19.32443,
+        "lon": -99.17397
+      }
+    },
+    {
+      "id": "metro-valle-gomez",
+      "name": "Valle Gómez",
+      "wikiTitle": "Valle Gómez (estación)",
+      "lines": [
+        "5"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1982,
+      "levels": [
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Gustavo A. Madero",
+        "Venustiano Carranza"
+      ],
+      "annualRidership": 1414821,
+      "ridershipYear": 2025,
+      "ridershipRank": 160,
+      "popularityTier": "Baja",
+      "connections": [
+        "RTP"
+      ],
+      "coords": {
+        "lat": 19.45874,
+        "lon": -99.1193
+      }
+    },
+    {
+      "id": "metro-vallejo",
+      "name": "Vallejo",
+      "wikiTitle": "Vallejo (estación)",
+      "lines": [
+        "6"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1983,
+      "levels": [
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Azcapotzalco"
+      ],
+      "annualRidership": 2402503,
+      "ridershipYear": 2025,
+      "ridershipRank": 146,
+      "popularityTier": "Baja",
+      "connections": [
+        "Metrobús"
+      ],
+      "coords": {
+        "lat": 19.48977,
+        "lon": -99.15612
+      }
+    },
+    {
+      "id": "metro-velodromo",
+      "name": "Velódromo",
+      "wikiTitle": "Velódromo (estación)",
+      "lines": [
+        "9"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1987,
+      "levels": [
+        "Elevada"
+      ],
+      "primaryLevel": "Elevada",
+      "depthRank": 1,
+      "boroughs": [
+        "Venustiano Carranza",
+        "Iztacalco"
+      ],
+      "annualRidership": 2872354,
+      "ridershipYear": 2025,
+      "ridershipRank": 138,
+      "popularityTier": "Baja",
+      "connections": [
+        "Trolebús"
+      ],
+      "coords": {
+        "lat": 19.40848,
+        "lon": -99.10307
+      }
+    },
+    {
+      "id": "metro-viaducto",
+      "name": "Viaducto",
+      "wikiTitle": "Viaducto (estación)",
+      "lines": [
+        "2"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1970,
+      "levels": [
+        "Superficial"
+      ],
+      "primaryLevel": "Superficial",
+      "depthRank": 2,
+      "boroughs": [
+        "Benito Juárez",
+        "Iztacalco"
+      ],
+      "annualRidership": 5380141,
+      "ridershipYear": 2025,
+      "ridershipRank": 90,
+      "popularityTier": "Media",
+      "connections": [
+        "RTP"
+      ],
+      "coords": {
+        "lat": 19.40081,
+        "lon": -99.13689
+      }
+    },
+    {
+      "id": "metro-villa-de-aragon",
+      "name": "Villa de Aragón",
+      "wikiTitle": "Villa de Aragón (estación)",
+      "lines": [
+        "B"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1999,
+      "levels": [
+        "Superficial"
+      ],
+      "primaryLevel": "Superficial",
+      "depthRank": 2,
+      "boroughs": [
+        "Gustavo A. Madero"
+      ],
+      "annualRidership": 4604715,
+      "ridershipYear": 2025,
+      "ridershipRank": 106,
+      "popularityTier": "Media",
+      "connections": [],
+      "coords": {
+        "lat": 19.46166,
+        "lon": -99.0617
+      }
+    },
+    {
+      "id": "metro-villa-de-cortes",
+      "name": "Villa de Cortés",
+      "wikiTitle": "Villa de Cortés (estación)",
+      "lines": [
+        "2"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1970,
+      "levels": [
+        "Superficial"
+      ],
+      "primaryLevel": "Superficial",
+      "depthRank": 2,
+      "boroughs": [
+        "Benito Juárez"
+      ],
+      "annualRidership": 5438996,
+      "ridershipYear": 2025,
+      "ridershipRank": 87,
+      "popularityTier": "Media",
+      "connections": [
+        "Trolebús",
+        "RTP"
+      ],
+      "coords": {
+        "lat": 19.38753,
+        "lon": -99.13899
+      }
+    },
+    {
+      "id": "metro-viveros-derechos-humanos",
+      "name": "Viveros-Derechos Humanos",
+      "wikiTitle": "Viveros-Derechos Humanos (estación)",
+      "lines": [
+        "3"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1983,
+      "levels": [
+        "Túnel profundo"
+      ],
+      "primaryLevel": "Túnel profundo",
+      "depthRank": 4,
+      "boroughs": [
+        "Álvaro Obregón",
+        "Coyoacán"
+      ],
+      "annualRidership": 6227564,
+      "ridershipYear": 2025,
+      "ridershipRank": 76,
+      "popularityTier": "Media",
+      "connections": [
+        "RTP"
+      ],
+      "coords": {
+        "lat": 19.35642,
+        "lon": -99.17325
+      }
+    },
+    {
+      "id": "metro-xola",
+      "name": "Xola",
+      "wikiTitle": "Xola (estación)",
+      "lines": [
+        "2"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1970,
+      "levels": [
+        "Superficial"
+      ],
+      "primaryLevel": "Superficial",
+      "depthRank": 2,
+      "boroughs": [
+        "Benito Juárez"
+      ],
+      "annualRidership": 6274810,
+      "ridershipYear": 2025,
+      "ridershipRank": 74,
+      "popularityTier": "Media",
+      "connections": [
+        "Metrobús",
+        "RTP"
+      ],
+      "coords": {
+        "lat": 19.3952,
+        "lon": -99.1377
+      }
+    },
+    {
+      "id": "metro-zapata",
+      "name": "Zapata",
+      "wikiTitle": "Zapata (estación)",
+      "lines": [
+        "3",
+        "12"
+      ],
+      "isTransfer": true,
+      "lineCount": 2,
+      "year": 1980,
+      "levels": [
+        "Subterránea",
+        "Túnel profundo"
+      ],
+      "primaryLevel": "Túnel profundo",
+      "depthRank": 4,
+      "boroughs": [
+        "Benito Juárez"
+      ],
+      "annualRidership": 10100992,
+      "ridershipYear": 2025,
+      "ridershipRank": 36,
+      "popularityTier": "Alta",
+      "connections": [
+        "Trolebús",
+        "RTP",
+        "CETRAM"
+      ],
+      "coords": {
+        "lat": 19.37095,
+        "lon": -99.16494
+      }
+    },
+    {
+      "id": "metro-zapotitlan",
+      "name": "Zapotitlán",
+      "wikiTitle": "Zapotitlán (estación)",
+      "lines": [
+        "12"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 2012,
+      "levels": [
+        "Elevada"
+      ],
+      "primaryLevel": "Elevada",
+      "depthRank": 1,
+      "boroughs": [
+        "Tláhuac"
+      ],
+      "annualRidership": 4272482,
+      "ridershipYear": 2025,
+      "ridershipRank": 112,
+      "popularityTier": "Media",
+      "connections": [
+        "RTP"
+      ],
+      "coords": {
+        "lat": 19.29667,
+        "lon": -99.03444
+      }
+    },
+    {
+      "id": "metro-zaragoza",
+      "name": "Zaragoza",
+      "wikiTitle": "Zaragoza (estación del Metro de la Ciudad de México)",
+      "lines": [
+        "1"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1969,
+      "levels": [
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Venustiano Carranza"
+      ],
+      "annualRidership": 8295365,
+      "ridershipYear": 2025,
+      "ridershipRank": 50,
+      "popularityTier": "Alta",
+      "connections": [
+        "RTP",
+        "CETRAM"
+      ],
+      "coords": {
+        "lat": 19.41234,
+        "lon": -99.08241
+      }
+    },
+    {
+      "id": "metro-zocalo-tenochtitlan",
+      "name": "Zócalo-Tenochtitlan",
+      "wikiTitle": "Zócalo/Tenochtitlan (estación)",
+      "lines": [
+        "2"
+      ],
+      "isTransfer": false,
+      "lineCount": 1,
+      "year": 1970,
+      "levels": [
+        "Subterránea"
+      ],
+      "primaryLevel": "Subterránea",
+      "depthRank": 3,
+      "boroughs": [
+        "Cuauhtémoc"
+      ],
+      "annualRidership": 13363036,
+      "ridershipYear": 2025,
+      "ridershipRank": 18,
+      "popularityTier": "Muy alta",
+      "connections": [
+        "Metrobús"
+      ],
+      "coords": {
+        "lat": 19.43325,
+        "lon": -99.1329
+      }
+    }
+  ]
+}

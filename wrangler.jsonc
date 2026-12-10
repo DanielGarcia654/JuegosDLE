@@ -2,6 +2,7 @@
   "name": "juegosdle",
   "compatibility_date": "2026-12-09",
   "assets": {
-    "directory": "./Motor/dist"
+    "directory": "./Motor/dist",
+    "html_handling": "drop-trailing-slash"
   }
 }

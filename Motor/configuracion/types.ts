@@ -80,3 +80,45 @@ export interface GameConfig {
   disclaimer: string;
   shareDomain: string;
 }
+
+export interface MetroLineMeta {
+  id: string;
+  name: string;
+  color: string;
+  textColor: string;
+}
+
+export type MetroLevel = 'Elevada' | 'Superficial' | 'Subterránea' | 'Túnel profundo';
+export type MetroPopularityTier = 'Muy alta' | 'Alta' | 'Media' | 'Baja';
+
+export interface MetroStation {
+  id: string;
+  name: string;
+  lines: string[];
+  isTransfer: boolean;
+  lineCount: number;
+  year: number;
+  levels: MetroLevel[];
+  primaryLevel: MetroLevel;
+  depthRank: number; // 1=Elevada, 2=Superficial, 3=Subterránea, 4=Túnel profundo
+  boroughs: string[];
+  annualRidership: number;
+  ridershipYear: number | null;
+  ridershipRank: number;
+  popularityTier: MetroPopularityTier;
+  connections: string[];
+  coords: {
+    lat: number;
+    lon: number;
+  };
+}
+
+export interface MetroCatalog {
+  schemaVersion: string;
+  gameId: string;
+  systemName: string;
+  generatedAt: string;
+  totalStations: number;
+  lineMeta: Record<string, MetroLineMeta>;
+  stations: MetroStation[];
+}

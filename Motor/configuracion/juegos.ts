@@ -57,11 +57,12 @@ export const JUEGOS: Record<string, GameConfig> = {
     name: 'Metrodle',
     shortName: 'METRODLE',
     tagline:
-      'Adivina la estación diaria del Metro CDMX por línea, profundidad, alcaldía y afluencia. Próximamente.',
+      'Adivina la estación diaria del Metro CDMX por línea, profundidad, alcaldía, año y afluencia.',
     engine: 'attribute-dle',
-    status: 'coming-soon',
+    status: 'active',
     emoji: '🚇',
-    disclaimer: 'Próximamente.',
+    disclaimer:
+      'Juego fan-made de entretenimiento, sin afiliación oficial con el Sistema de Transporte Colectivo (STC) Metro CDMX. Datos públicos de referencia.',
     shareDomain: 'juegosdle.app/metrodle',
   },
   medicdle: {

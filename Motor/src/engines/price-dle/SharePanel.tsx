@@ -6,6 +6,10 @@ interface SharePanelProps {
   shareDomain: string;
   timezone?: string;
   buttonColor?: string;
+  nextMessage?: string;
+  countdownColor?: string;
+  boxClassName?: string;
+  titleColor?: string;
 }
 
 function getTimeUntilMidnightTz(timezone: string): string {
@@ -40,6 +44,10 @@ export const SharePanel: React.FC<SharePanelProps> = ({
   shareDomain,
   timezone = 'America/Mexico_City',
   buttonColor = '#0095DA',
+  nextMessage = 'Vuelve mañana para conocer el siguiente producto',
+  countdownColor = '#0095DA',
+  boxClassName = 'bg-sky-50/80 border border-sky-200/80',
+  titleColor = '#173F7A',
 }) => {
   const [open, setOpen] = useState(false);
   const [impression, setImpression] = useState('');
@@ -148,7 +156,8 @@ export const SharePanel: React.FC<SharePanelProps> = ({
               {/* Título centrado y limpio */}
               <h3
                 id="share-modal-title"
-                className="font-display text-lg font-bold uppercase text-[#173F7A] text-center"
+                className="font-display text-lg font-bold uppercase text-center"
+                style={{ color: titleColor }}
               >
                 Comparte tu resultado
               </h3>
@@ -241,13 +250,16 @@ export const SharePanel: React.FC<SharePanelProps> = ({
   return (
     <div className="flex flex-col gap-2.5">
       {/* Mensaje de regreso diario */}
-      <div className="bg-sky-50/80 border border-sky-200/80 rounded-lg px-3 py-2 text-center">
-        <p className="text-xs font-bold text-[#173F7A]">
-          Vuelve mañana para conocer el siguiente producto
+      <div className={`${boxClassName} rounded-lg px-3 py-2 text-center`}>
+        <p className="text-xs font-bold" style={{ color: titleColor }}>
+          {nextMessage}
         </p>
         {countdown && (
           <p className="font-mono text-[11px] text-slate-500 mt-0.5">
-            Siguiente reto en <span className="font-bold text-[#0095DA]">{countdown}</span>
+            Siguiente reto en{' '}
+            <span className="font-bold" style={{ color: countdownColor }}>
+              {countdown}
+            </span>
           </p>
         )}
       </div>

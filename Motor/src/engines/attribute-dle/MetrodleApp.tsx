@@ -1,0 +1,926 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import type { GameConfig, MetroCatalog, MetroStation } from '../../../configuracion/types';
+import { getDayNumber, getTodayDateStr } from '../price-dle/gameLogic';
+import { SharePanel } from '../price-dle/SharePanel';
+import { playCashRegisterWin, playCloseBeep, playMissBeep, playRegisterBeep } from '../price-dle/sound';
+import {
+  buildMetroShareText,
+  evaluateMetroGuess,
+  expireStreaks,
+  formatMillions,
+  getDefaultMetroStats,
+  METRO_CLASSIC_MAX_GUESSES,
+  METRO_LAUNCH_DATE,
+  METRO_RADAR_MAX_GUESSES,
+  METRO_TIMEZONE,
+  pickDailyMetroStation,
+  type MatchStatus,
+  type MetroGameMode,
+  type MetroGuessEval,
+  type MetroPlayerStats,
+  type MetroSavedDayState,
+} from './metroLogic';
+import { LinePill, MetroLogo } from './MetroLogo';
+import { StationSearchInput } from './StationSearchInput';
+
+type HelpScope = 'both' | MetroGameMode;
+
+const HELP_SESSION_TTL_MS = 30 * 60 * 1000;
+
+interface MetrodleAppProps {
+  config: GameConfig;
+  catalog: MetroCatalog;
+}
+
+function cellBg(status: MatchStatus): string {
+  if (status === 'exact') return 'bg-emerald-500 text-white border-emerald-600';
+  if (status === 'partial') return 'bg-amber-400 text-stone-900 border-amber-500';
+  return 'bg-rose-500 text-white border-rose-600';
+}
+
+export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog }) => {
+  const todayStr = useMemo(() => getTodayDateStr(METRO_TIMEZONE), []);
+  const dayNumber = useMemo(() => getDayNumber(todayStr, METRO_LAUNCH_DATE), [todayStr]);
+
+  const stationById = useMemo(() => {
+    const m = new Map<string, MetroStation>();
+    for (const s of catalog.stations) m.set(s.id, s);
+    return m;
+  }, [catalog.stations]);
+
+  const [mode, setMode] = useState<MetroGameMode>('classic');
+  const [hasSelectedMode, setHasSelectedMode] = useState(false);
+  const [helpScope, setHelpScope] = useState<HelpScope>('both');
+  const [practiceSeed, setPracticeSeed] = useState<string | null>(null);
+  const [soundEnabled, setSoundEnabled] = useState(true);
+  const [showHelp, setShowHelp] = useState(false);
+  const [showStats, setShowStats] = useState(false);
+  const [lastGuessSeq, setLastGuessSeq] = useState(0);
+
+  const [dayState, setDayState] = useState<MetroSavedDayState>({
+    classic: { guessIds: [], status: 'playing' },
+    radar: { guessIds: [], status: 'playing' },
+  });
+  const [practiceClassicIds, setPracticeClassicIds] = useState<string[]>([]);
+  const [practiceRadarIds, setPracticeRadarIds] = useState<string[]>([]);
+  const [stats, setStats] = useState<MetroPlayerStats>(getDefaultMetroStats);
+  const [hydrated, setHydrated] = useState(false);
+
+  const dayStorageKey = `${config.id}:day:${todayStr}`;
+  const statsStorageKey = `${config.id}:stats:v1`;
+  const soundStorageKey = `${config.id}:sound:v1`;
+  const helpSessionKey = `${config.id}:help-session:v1`;
+
+  const touchHelpSession = () => {
+    try {
+      localStorage.setItem(helpSessionKey, String(Date.now()));
+    } catch {
+      // ignore
+    }
+  };
+
+  const dismissHelp = () => {
+    setShowHelp(false);
+    touchHelpSession();
+  };
+
+  useEffect(() => {
+    try {
+      let parsedDay: MetroSavedDayState | null = null;
+      const savedDay = localStorage.getItem(dayStorageKey);
+      if (savedDay) {
+        parsedDay = JSON.parse(savedDay);
+        if (parsedDay) setDayState(parsedDay);
+      }
+      const savedStats = localStorage.getItem(statsStorageKey);
+      if (savedStats) {
+        setStats(
+          expireStreaks({ ...getDefaultMetroStats(), ...JSON.parse(savedStats) }, todayStr)
+        );
+      }
+      const savedSound = localStorage.getItem(soundStorageKey);
+      if (savedSound !== null) setSoundEnabled(savedSound === '1');
+
+      const lastActive = Number(localStorage.getItem(helpSessionKey) || 0);
+      const sessionActive =
+        Number.isFinite(lastActive) && Date.now() - lastActive < HELP_SESSION_TTL_MS;
+      const hasActivityToday =
+        (parsedDay?.classic?.guessIds?.length ?? 0) > 0 ||
+        (parsedDay?.radar?.guessIds?.length ?? 0) > 0;
+
+      if (!sessionActive && !hasActivityToday) {
+        setShowHelp(true);
+      } else {
+        touchHelpSession();
+      }
+    } catch {
+      setShowHelp(true);
+    } finally {
+      setHydrated(true);
+    }
+  }, [dayStorageKey, statsStorageKey, soundStorageKey, helpSessionKey, todayStr]);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setShowHelp((wasOpen) => {
+          if (wasOpen) touchHelpSession();
+          return false;
+        });
+        setShowStats(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [helpSessionKey]);
+
+  const saveDayState = (next: MetroSavedDayState) => {
+    setDayState(next);
+    try {
+      localStorage.setItem(dayStorageKey, JSON.stringify(next));
+    } catch {
+      // ignore
+    }
+  };
+
+  const saveStats = (next: MetroPlayerStats) => {
+    setStats(next);
+    try {
+      localStorage.setItem(statsStorageKey, JSON.stringify(next));
+    } catch {
+      // ignore
+    }
+  };
+
+  const toggleSound = () => {
+    const next = !soundEnabled;
+    setSoundEnabled(next);
+    if (next) playRegisterBeep(true);
+    try {
+      localStorage.setItem(soundStorageKey, next ? '1' : '0');
+    } catch {
+      // ignore
+    }
+  };
+
+  const selectMode = (nextMode: MetroGameMode, closeModal = false) => {
+    playRegisterBeep(soundEnabled);
+    setMode(nextMode);
+    setHasSelectedMode(true);
+    setHelpScope(nextMode);
+    if (closeModal) dismissHelp();
+  };
+
+  const openHelpButton = () => {
+    setHelpScope(hasSelectedMode ? mode : 'both');
+    setShowHelp(true);
+  };
+
+  const isPractice = practiceSeed !== null;
+  const activeSeed = practiceSeed ?? todayStr;
+
+  const classicTarget = useMemo(
+    () => pickDailyMetroStation(catalog.stations, 'classic', activeSeed),
+    [catalog.stations, activeSeed]
+  );
+
+  const radarTarget = useMemo(
+    () => pickDailyMetroStation(catalog.stations, 'radar', activeSeed, classicTarget.id),
+    [catalog.stations, activeSeed, classicTarget.id]
+  );
+
+  const target = mode === 'classic' ? classicTarget : radarTarget;
+  const maxGuesses = mode === 'classic' ? METRO_CLASSIC_MAX_GUESSES : METRO_RADAR_MAX_GUESSES;
+
+  const activeGuessIds = isPractice
+    ? mode === 'classic'
+      ? practiceClassicIds
+      : practiceRadarIds
+    : mode === 'classic'
+      ? (dayState.classic?.guessIds ?? [])
+      : (dayState.radar?.guessIds ?? []);
+
+  const evaluated: MetroGuessEval[] = useMemo(
+    () =>
+      activeGuessIds
+        .map((id) => stationById.get(id))
+        .filter((s): s is MetroStation => Boolean(s))
+        .map((s) => evaluateMetroGuess(s, target)),
+    [activeGuessIds, stationById, target]
+  );
+
+  const guessedSet = useMemo(() => new Set(activeGuessIds), [activeGuessIds]);
+  const won = evaluated.some((e) => e.isWin);
+  const lost = !won && evaluated.length >= maxGuesses;
+  const isFinished = won || lost;
+
+  const startPractice = () => {
+    playRegisterBeep(soundEnabled);
+    touchHelpSession();
+    setPracticeSeed(`practice-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`);
+    setPracticeClassicIds([]);
+    setPracticeRadarIds([]);
+  };
+
+  const backToDaily = () => {
+    playRegisterBeep(soundEnabled);
+    setPracticeSeed(null);
+  };
+
+  const handleGuess = (station: MetroStation) => {
+    if (isFinished || guessedSet.has(station.id)) return;
+    setHasSelectedMode(true);
+    touchHelpSession();
+    setLastGuessSeq((s) => s + 1);
+
+    const res = evaluateMetroGuess(station, target);
+    const nextIds = [...activeGuessIds, station.id];
+    const nextStatus: 'playing' | 'won' | 'lost' = res.isWin
+      ? 'won'
+      : nextIds.length >= maxGuesses
+        ? 'lost'
+        : 'playing';
+
+    if (res.isWin) {
+      playCashRegisterWin(soundEnabled);
+    } else if (res.lines !== 'miss' || res.distanceKm <= 3) {
+      playCloseBeep(soundEnabled);
+    } else {
+      playMissBeep(soundEnabled);
+    }
+
+    if (isPractice) {
+      if (mode === 'classic') setPracticeClassicIds(nextIds);
+      else setPracticeRadarIds(nextIds);
+      return;
+    }
+
+    const nextDay: MetroSavedDayState = {
+      ...dayState,
+      [mode]: { guessIds: nextIds, status: nextStatus },
+    };
+    saveDayState(nextDay);
+
+    if (nextStatus !== 'playing') {
+      if (mode === 'classic') {
+        const nextStreak = nextStatus === 'won' ? stats.classicStreak + 1 : 0;
+        saveStats({
+          ...stats,
+          classicPlayed: stats.classicPlayed + 1,
+          classicWon: stats.classicWon + (nextStatus === 'won' ? 1 : 0),
+          classicStreak: nextStreak,
+          lastClassicWinDate: nextStatus === 'won' ? todayStr : stats.lastClassicWinDate,
+          classicMaxStreak: Math.max(stats.classicMaxStreak, nextStreak),
+          guessDistribution: {
+            ...stats.guessDistribution,
+            ...(nextStatus === 'won'
+              ? { [nextIds.length]: (stats.guessDistribution[nextIds.length] || 0) + 1 }
+              : {}),
+          },
+        });
+      } else {
+        saveStats({
+          ...stats,
+          radarPlayed: stats.radarPlayed + 1,
+          radarWon: stats.radarWon + (nextStatus === 'won' ? 1 : 0),
+          radarStreak: nextStatus === 'won' ? stats.radarStreak + 1 : 0,
+          lastRadarWinDate: nextStatus === 'won' ? todayStr : stats.lastRadarWinDate,
+        });
+      }
+    }
+  };
+
+  const dailyClassicDone = dayState.classic?.status && dayState.classic.status !== 'playing';
+  const dailyRadarDone = dayState.radar?.status && dayState.radar.status !== 'playing';
+
+  const baseShareText = buildMetroShareText({
+    mode,
+    dayNumber,
+    won,
+    evals: evaluated,
+    maxGuesses,
+    streak: mode === 'classic' ? stats.classicStreak : stats.radarStreak,
+    domain: config.shareDomain,
+  });
+
+  // Mostrar el último intento arriba para que en móvil no haya que scrollear hacia abajo
+  const reversedEvals = useMemo(() => [...evaluated].reverse(), [evaluated]);
+
+  return (
+    <div className="w-full max-w-2xl mx-auto px-4 pt-3 pb-10">
+      {/* Header minimalista con personalidad Metro CDMX */}
+      <header>
+        <div className="flex items-center justify-between border-b border-stone-300 pb-2">
+          <div className="flex items-center gap-1 w-20">
+            <button
+              type="button"
+              onClick={openHelpButton}
+              aria-label="Cómo jugar"
+              title="Cómo jugar"
+              className="w-8 h-8 rounded-md text-stone-700 hover:bg-orange-100/80 font-bold text-base cursor-pointer flex items-center justify-center transition-colors"
+            >
+              ?
+            </button>
+            <button
+              type="button"
+              onClick={isPractice ? backToDaily : startPractice}
+              aria-label={isPractice ? 'Volver al reto diario' : 'Modo práctica'}
+              title={isPractice ? 'Volver al reto de hoy' : 'Práctica aleatoria'}
+              className={`w-8 h-8 rounded-md text-sm cursor-pointer flex items-center justify-center transition-colors ${
+                isPractice
+                  ? 'bg-orange-200 text-orange-950'
+                  : 'text-stone-700 hover:bg-orange-100/80'
+              }`}
+            >
+              {isPractice ? '📅' : '🎲'}
+            </button>
+          </div>
+
+          <div className="flex items-center gap-2 select-none">
+            <MetroLogo className="w-7 h-7 shrink-0" />
+            <h1 className="font-display font-bold text-2xl sm:text-3xl tracking-wide leading-none uppercase">
+              <span className="text-stone-900">METRO</span>
+              <span className="text-[#FF6A00]">DLE</span>
+            </h1>
+          </div>
+
+          <div className="flex items-center justify-end gap-1 w-20">
+            <button
+              type="button"
+              onClick={toggleSound}
+              aria-label={soundEnabled ? 'Silenciar' : 'Activar sonido'}
+              title={soundEnabled ? 'Sonido activado' : 'Sonido desactivado'}
+              className="w-8 h-8 rounded-md text-stone-700 hover:bg-orange-100/80 text-sm cursor-pointer flex items-center justify-center transition-colors"
+            >
+              {soundEnabled ? '🔊' : '🔇'}
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowStats(true)}
+              aria-label="Estadísticas"
+              title="Estadísticas"
+              className="w-8 h-8 rounded-md text-stone-700 hover:bg-orange-100/80 text-sm cursor-pointer flex items-center justify-center transition-colors"
+            >
+              📊
+            </button>
+          </div>
+        </div>
+
+        {/* Pestañas: CLÁSICO primero, RADAR segundo */}
+        <nav className="flex justify-center gap-8 pt-2 text-xs font-bold tracking-widest uppercase">
+          <button
+            type="button"
+            onClick={() => selectMode('classic')}
+            className={`pb-1 border-b-2 transition-colors cursor-pointer ${
+              mode === 'classic'
+                ? 'border-[#FF6A00] text-stone-900'
+                : 'border-transparent text-stone-400 hover:text-stone-700'
+            }`}
+          >
+            Clásico {!isPractice && dailyClassicDone ? '✓' : ''}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => selectMode('radar')}
+            className={`pb-1 border-b-2 transition-colors cursor-pointer ${
+              mode === 'radar'
+                ? 'border-[#FF6A00] text-stone-900'
+                : 'border-transparent text-stone-400 hover:text-stone-700'
+            }`}
+          >
+            Radar 🧭 {!isPractice && dailyRadarDone ? '✓' : ''}
+          </button>
+        </nav>
+      </header>
+
+      {isPractice && (
+        <div className="mt-3 text-center">
+          <span className="inline-flex items-center gap-2 bg-orange-100/90 border border-orange-300 text-orange-950 rounded-full px-3 py-0.5 text-[11px] font-semibold">
+            <span>🎲 Modo práctica</span>
+            <button
+              type="button"
+              onClick={backToDaily}
+              className="underline font-bold cursor-pointer"
+            >
+              Volver a hoy
+            </button>
+          </span>
+        </div>
+      )}
+
+      {/* Área principal de juego */}
+      <main className={`mt-5 space-y-4 ${hydrated ? 'opacity-100 transition-opacity' : 'opacity-95'}`}>
+        {!isFinished ? (
+          <div className="space-y-2">
+            <div className="max-w-md mx-auto flex items-center justify-between px-0.5 font-mono text-xs font-bold text-stone-700">
+              <span>
+                INTENTO {Math.min(evaluated.length + 1, maxGuesses)}/{maxGuesses}
+              </span>
+              <span className="font-sans font-normal text-[11px] text-stone-500">
+                {mode === 'classic' ? `${catalog.totalStations} estaciones del STC` : 'Guíate por distancia y brújula'}
+              </span>
+            </div>
+
+            <StationSearchInput
+              catalog={catalog}
+              guessedIds={guessedSet}
+              disabled={isFinished}
+              onSelectStation={handleGuess}
+            />
+          </div>
+        ) : (
+          /* Tarjeta de fin de partida */
+          <div
+            className={`max-w-md mx-auto bg-white rounded-xl border border-orange-200 shadow-sm p-4 text-center space-y-2.5 ${
+              won ? 'animate-guess-win' : 'animate-guess-far'
+            }`}
+          >
+            <div className="text-xs font-bold text-stone-500 uppercase">
+              {won ? `🎉 ¡Estación encontrada en ${evaluated.length}/${maxGuesses}!` : '🚇 La estación de hoy era'}
+            </div>
+
+            <div className="flex flex-col items-center gap-1.5">
+              <div className="font-display text-2xl sm:text-3xl font-bold text-stone-900">
+                {target.name}
+              </div>
+              <div className="flex items-center justify-center gap-1.5 flex-wrap">
+                {target.lines.map((l) => (
+                  <LinePill key={l} lineId={l} meta={catalog.lineMeta[l]} size="sm" />
+                ))}
+              </div>
+            </div>
+
+            <div className="text-[11px] text-stone-600 bg-stone-50 border border-stone-200/80 rounded-lg px-3 py-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+              <span>
+                <strong>{target.boroughs.join(' / ')}</strong>
+              </span>
+              <span>·</span>
+              <span>{target.levels.join(' / ')}</span>
+              <span>·</span>
+              <span>Inaugurada {target.year}</span>
+              <span>·</span>
+              <span>
+                #{target.ridershipRank} ({formatMillions(target.annualRidership)})
+              </span>
+            </div>
+
+            <div className="flex flex-col gap-2.5 pt-1">
+              {!isPractice && (
+                <SharePanel
+                  baseShareText={baseShareText}
+                  shareDomain={config.shareDomain}
+                  timezone={METRO_TIMEZONE}
+                  buttonColor="#FF6A00"
+                  nextMessage="Vuelve mañana para conocer la siguiente estación"
+                  countdownColor="#EA580C"
+                  boxClassName="bg-orange-50/80 border border-orange-200/80"
+                  titleColor="#9A3412"
+                />
+              )}
+
+              <button
+                type="button"
+                onClick={() => selectMode(mode === 'classic' ? 'radar' : 'classic')}
+                className="w-full py-2.5 px-3 rounded-lg text-xs font-bold uppercase tracking-wider text-white bg-stone-900 hover:bg-stone-800 cursor-pointer transition-colors shadow-2xs"
+              >
+                {mode === 'classic' ? 'Ir a Modo Radar 🧭 →' : 'Ir a Modo Clásico 🚇 →'}
+              </button>
+
+              <div className="pt-2.5 border-t border-stone-100 space-y-1.5">
+                {!isPractice && (
+                  <p className="text-[11px] font-medium text-stone-500">
+                    Mientras esperas, prueba otra estación de la red:
+                  </p>
+                )}
+                <button
+                  type="button"
+                  onClick={startPractice}
+                  className="w-full py-2.5 px-3 rounded-lg text-xs font-bold text-orange-950 bg-orange-50 border border-orange-300 hover:bg-orange-100/80 transition-colors cursor-pointer flex items-center justify-center gap-1.5 shadow-2xs"
+                >
+                  <span>🎲</span>
+                  <span>Probar otra estación al azar</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Tabla de pistas (Clásico) o Lista de Radar */}
+        {evaluated.length === 0 ? (
+          <div className="max-w-md mx-auto text-center py-6 text-xs text-stone-400">
+            {mode === 'classic'
+              ? 'Escribe cualquier estación del Metro CDMX para revelar tus primeras pistas.'
+              : 'Escribe una estación para ver a cuántos kilómetros y en qué dirección está el destino.'}
+          </div>
+        ) : mode === 'classic' ? (
+          <div className="overflow-x-auto pb-2">
+            <div className="min-w-[540px] space-y-1.5">
+              {/* Encabezados de columna */}
+              <div className="grid grid-cols-[1.25fr_0.95fr_1fr_1.05fr_0.75fr_0.95fr_0.8fr] gap-1.5 px-1 text-[10px] font-bold uppercase tracking-wider text-stone-500 text-center">
+                <div className="text-left pl-1">Estación</div>
+                <div>Línea(s)</div>
+                <div>Nivel</div>
+                <div>Alcaldía</div>
+                <div>Año</div>
+                <div>Afluencia</div>
+                <div>Rumbo</div>
+              </div>
+
+              {reversedEvals.map((ev, idx) => {
+                const isNewest = idx === 0 && lastGuessSeq > 0;
+                const levelArrow =
+                  ev.level.hint === 'exact' ? '' : ev.level.hint === 'higher' ? ' ⬇️' : ' ⬆️';
+                const yearArrow =
+                  ev.year.hint === 'exact' ? '' : ev.year.hint === 'higher' ? ' ⬆️' : ' ⬇️';
+                const popArrow =
+                  ev.popularity.hint === 'exact'
+                    ? ''
+                    : ev.popularity.hint === 'higher'
+                      ? ' ⬆️'
+                      : ' ⬇️';
+
+                return (
+                  <div
+                    key={`${ev.station.id}-${isNewest ? lastGuessSeq : 'old'}`}
+                    className={`grid grid-cols-[1.25fr_0.95fr_1fr_1.05fr_0.75fr_0.95fr_0.8fr] gap-1.5 items-stretch text-[11px] ${
+                      isNewest ? 'animate-card-swap' : ''
+                    }`}
+                  >
+                    {/* Estación */}
+                    <div className="rounded-lg bg-white border border-stone-200 px-2 py-2 flex items-center font-bold text-stone-800 leading-tight shadow-2xs">
+                      <span className="line-clamp-2">{ev.station.name}</span>
+                    </div>
+
+                    {/* Líneas */}
+                    <div
+                      className={`rounded-lg border px-1.5 py-2 flex flex-wrap items-center justify-center gap-1 shadow-2xs ${cellBg(ev.lines)}`}
+                    >
+                      {ev.station.lines.map((l) => (
+                        <LinePill key={l} lineId={l} meta={catalog.lineMeta[l]} />
+                      ))}
+                    </div>
+
+                    {/* Nivel / Profundidad */}
+                    <div
+                      className={`rounded-lg border px-1.5 py-2 flex flex-col items-center justify-center text-center font-bold leading-tight shadow-2xs ${cellBg(ev.level.status)}`}
+                    >
+                      <span>{ev.station.primaryLevel}</span>
+                      {levelArrow && (
+                        <span className="text-[9.5px] opacity-90 font-normal mt-0.5">
+                          {ev.level.hint === 'higher' ? '⬇️ Más honda' : '⬆️ Más arriba'}
+                        </span>
+                      )}
+                    </div>
+
+                    {/* Alcaldía */}
+                    <div
+                      className={`rounded-lg border px-1.5 py-2 flex items-center justify-center text-center font-bold leading-tight shadow-2xs ${cellBg(ev.boroughs)}`}
+                    >
+                      <span className="line-clamp-3">{ev.station.boroughs.join(' / ')}</span>
+                    </div>
+
+                    {/* Año */}
+                    <div
+                      className={`rounded-lg border px-1 py-2 flex flex-col items-center justify-center font-mono font-bold shadow-2xs ${cellBg(ev.year.status)}`}
+                    >
+                      <span>{ev.station.year}</span>
+                      {yearArrow && <span className="text-[10px] leading-none mt-0.5">{yearArrow}</span>}
+                    </div>
+
+                    {/* Popularidad / Afluencia */}
+                    <div
+                      className={`rounded-lg border px-1.5 py-2 flex flex-col items-center justify-center text-center font-bold leading-tight shadow-2xs ${cellBg(ev.popularity.status)}`}
+                    >
+                      <span>{ev.station.popularityTier}</span>
+                      <span className="font-mono text-[9.5px] opacity-90 mt-0.5">
+                        #{ev.station.ridershipRank}
+                        {popArrow}
+                      </span>
+                    </div>
+
+                    {/* Dirección y distancia */}
+                    <div
+                      className={`rounded-lg border px-1 py-2 flex flex-col items-center justify-center font-mono font-bold leading-tight shadow-2xs ${cellBg(ev.distanceStatus)}`}
+                    >
+                      <span className="text-sm leading-none">{ev.compassArrow}</span>
+                      <span className="text-[9.5px] mt-0.5">
+                        {ev.isWin ? 'AQUÍ' : `${ev.distanceKm}km ${ev.compassLabel}`}
+                      </span>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        ) : (
+          /* Modo Radar: compacto y súper limpio */
+          <div className="max-w-md mx-auto space-y-2">
+            {reversedEvals.map((ev, idx) => {
+              const isNewest = idx === 0 && lastGuessSeq > 0;
+              const distCls = ev.isWin
+                ? 'bg-emerald-500 text-white'
+                : ev.distanceKm <= 2
+                  ? 'bg-orange-500 text-white'
+                  : ev.distanceKm <= 5
+                    ? 'bg-amber-400 text-stone-900'
+                    : 'bg-rose-500 text-white';
+
+              return (
+                <div
+                  key={`${ev.station.id}-${isNewest ? lastGuessSeq : 'old'}`}
+                  className={`rounded-xl bg-white border border-stone-200 px-3.5 py-2.5 flex items-center justify-between gap-2 shadow-2xs ${
+                    isNewest ? (ev.isWin ? 'animate-guess-win' : 'animate-card-swap') : ''
+                  }`}
+                >
+                  <div className="min-w-0 flex items-center gap-2">
+                    <div className="flex items-center gap-1 shrink-0">
+                      {ev.station.lines.map((l) => (
+                        <LinePill key={l} lineId={l} meta={catalog.lineMeta[l]} />
+                      ))}
+                    </div>
+                    <span className="text-sm font-bold text-stone-800 truncate">
+                      {ev.station.name}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    {ev.lines !== 'miss' && !ev.isWin && (
+                      <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300">
+                        Misma línea
+                      </span>
+                    )}
+                    <span className={`font-mono text-xs font-bold px-2.5 py-1 rounded-lg ${distCls}`}>
+                      {ev.isWin ? '🎯 ¡AQUÍ!' : `${ev.compassArrow} ${ev.distanceKm} km ${ev.compassLabel}`}
+                    </span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </main>
+
+      {/* Modal de instrucciones (ambos modos al entrar -> personalizado al elegir modo) */}
+      {showHelp && (
+        <div
+          className="fixed inset-0 z-50 bg-stone-900/45 flex items-center justify-center p-4"
+          onClick={dismissHelp}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="metro-help-title"
+            className="bg-white rounded-xl border border-stone-200 shadow-xl max-w-sm w-full p-5 text-xs text-stone-700 relative animate-card-swap"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={dismissHelp}
+              aria-label="Cerrar instrucciones"
+              className="absolute top-3.5 right-3.5 w-7 h-7 rounded-full text-stone-400 hover:text-stone-800 hover:bg-stone-100 font-bold text-sm cursor-pointer flex items-center justify-center transition-colors"
+            >
+              ✕
+            </button>
+
+            <div className="flex items-center gap-2 mb-3">
+              <MetroLogo className="w-7 h-7 shrink-0" />
+              <h2
+                id="metro-help-title"
+                className="font-display text-lg font-bold uppercase text-stone-900"
+              >
+                {helpScope === 'both'
+                  ? '¿Cómo jugar Metrodle?'
+                  : helpScope === 'classic'
+                    ? 'Modo Clásico'
+                    : 'Modo Radar'}
+              </h2>
+            </div>
+
+            {helpScope === 'both' && (
+              <>
+                <p className="text-stone-600 leading-relaxed mb-3">
+                  Adivina la <strong>estación secreta del Metro CDMX</strong> ({catalog.totalStations} estaciones).
+                  Elige tu modo o tacha esta ventana para empezar:
+                </p>
+
+                <div className="space-y-2 mb-3.5">
+                  <button
+                    type="button"
+                    onClick={() => selectMode('classic', true)}
+                    className="w-full text-left p-2.5 rounded-lg border border-orange-200 bg-orange-50/50 hover:bg-orange-100/60 transition-colors cursor-pointer"
+                  >
+                    <div className="font-bold text-stone-900 flex items-center justify-between">
+                      <span>🚇 1. Clásico</span>
+                      <span className="text-[10px] text-[#EA580C] uppercase">8 intentos →</span>
+                    </div>
+                    <p className="text-stone-600 mt-0.5 leading-snug">
+                      Compara <strong>línea, profundidad, alcaldía, año, afluencia y rumbo</strong>{' '}
+                      en cada intento.
+                    </p>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => selectMode('radar', true)}
+                    className="w-full text-left p-2.5 rounded-lg border border-stone-200 hover:border-orange-200 hover:bg-stone-50 transition-colors cursor-pointer"
+                  >
+                    <div className="font-bold text-stone-900 flex items-center justify-between">
+                      <span>🧭 2. Radar</span>
+                      <span className="text-[10px] text-[#EA580C] uppercase">6 intentos →</span>
+                    </div>
+                    <p className="text-stone-600 mt-0.5 leading-snug">
+                      Sin tabla: guíate solo por la <strong>distancia en km</strong> y la{' '}
+                      <strong>brújula</strong> hacia la estación.
+                    </p>
+                  </button>
+                </div>
+
+                <div className="flex items-center justify-between gap-1.5 bg-stone-50 border border-stone-100 rounded-lg px-2.5 py-2 mb-3.5 text-[11px] font-bold">
+                  <span className="text-emerald-600">🟩 Exacto</span>
+                  <span className="text-amber-600">🟨 Parcial / Cerca</span>
+                  <span className="text-rose-600">🟥 Distinto</span>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={dismissHelp}
+                  className="w-full py-2 rounded-lg font-bold text-xs uppercase tracking-wider text-white bg-[#FF6A00] hover:bg-[#EA580C] cursor-pointer transition-colors"
+                >
+                  ¡A jugar!
+                </button>
+
+                <p className="mt-3 text-[10px] leading-snug text-stone-400 text-center">
+                  Datos públicos de referencia del STC Metro CDMX. Proyecto independiente no
+                  afiliado ·{' '}
+                  <a href="/aviso-legal" className="underline hover:text-[#FF6A00]">
+                    Aviso legal
+                  </a>
+                </p>
+              </>
+            )}
+
+            {helpScope === 'classic' && (
+              <>
+                <p className="text-stone-600 leading-relaxed mb-3">
+                  Tienes <strong>{METRO_CLASSIC_MAX_GUESSES} intentos</strong> para descubrir la
+                  estación del día usando 6 pistas por fila:
+                </p>
+                <ul className="space-y-1.5 mb-3.5 bg-stone-50 border border-stone-100 rounded-lg p-3 text-[11px] text-stone-700">
+                  <li>
+                    <strong>Línea(s):</strong> 🟩 exactas · 🟨 comparten línea de transbordo.
+                  </li>
+                  <li>
+                    <strong>Nivel:</strong> Elevada → Superficial → Subterránea → Túnel profundo
+                    (⬇️ más honda / ⬆️ más arriba).
+                  </li>
+                  <li>
+                    <strong>Año:</strong> 🟨 a ±5 años (⬆️ más nueva / ⬇️ más antigua).
+                  </li>
+                  <li>
+                    <strong>Afluencia:</strong> ranking #1–#{catalog.totalStations} (⬆️ más concurrida
+                    / ⬇️ menos). 🟩 mismo nivel o ±10 puestos · 🟨 ±35.
+                  </li>
+                  <li>
+                    <strong>Rumbo:</strong> brújula y distancia en km (🟨 a ≤3 km).
+                  </li>
+                </ul>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setHelpScope('both')}
+                    className="py-2 px-3 rounded-lg font-semibold text-xs text-stone-500 hover:bg-stone-100 cursor-pointer"
+                  >
+                    Ver ambos
+                  </button>
+                  <button
+                    type="button"
+                    onClick={dismissHelp}
+                    className="flex-1 py-2 rounded-lg font-bold text-xs uppercase tracking-wider text-white bg-[#FF6A00] hover:bg-[#EA580C] cursor-pointer"
+                  >
+                    Jugar Clásico
+                  </button>
+                </div>
+              </>
+            )}
+
+            {helpScope === 'radar' && (
+              <>
+                <p className="text-stone-600 leading-relaxed mb-3">
+                  Tienes <strong>{METRO_RADAR_MAX_GUESSES} intentos</strong> para triangular la
+                  estación usando solo tu mapa mental de la CDMX:
+                </p>
+                <div className="space-y-1.5 mb-3.5 bg-stone-50 border border-stone-100 rounded-lg p-3 text-[11px]">
+                  <div>🟧 <strong>≤ 2 km:</strong> ¡Estás a un par de estaciones!</div>
+                  <div>🟨 <strong>2 – 5 km:</strong> Zona cercana.</div>
+                  <div>🟥 <strong>&gt; 5 km:</strong> Sigue la flecha de la brújula 🧭.</div>
+                </div>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setHelpScope('both')}
+                    className="py-2 px-3 rounded-lg font-semibold text-xs text-stone-500 hover:bg-stone-100 cursor-pointer"
+                  >
+                    Ver ambos
+                  </button>
+                  <button
+                    type="button"
+                    onClick={dismissHelp}
+                    className="flex-1 py-2 rounded-lg font-bold text-xs uppercase tracking-wider text-white bg-[#FF6A00] hover:bg-[#EA580C] cursor-pointer"
+                  >
+                    Jugar Radar
+                  </button>
+                </div>
+              </>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* Modal de estadísticas */}
+      {showStats && (
+        <div
+          className="fixed inset-0 z-50 bg-stone-900/45 flex items-center justify-center p-4"
+          onClick={() => setShowStats(false)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            className="bg-white rounded-xl border border-stone-200 shadow-xl max-w-sm w-full p-5 text-xs text-stone-700 relative space-y-4 animate-card-swap"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setShowStats(false)}
+              aria-label="Cerrar estadísticas"
+              className="absolute top-3.5 right-3.5 w-7 h-7 rounded-full text-stone-400 hover:text-stone-800 hover:bg-stone-100 font-bold text-sm cursor-pointer flex items-center justify-center transition-colors"
+            >
+              ✕
+            </button>
+
+            <h3 className="font-display text-lg font-bold uppercase text-stone-900">
+              Estadísticas Metrodle
+            </h3>
+
+            <div className="grid grid-cols-4 gap-2 text-center">
+              <div className="bg-stone-50 rounded-lg p-2">
+                <div className="font-display text-xl font-bold text-stone-900">
+                  {stats.classicPlayed}
+                </div>
+                <div className="text-[10px] text-stone-500">Clásico</div>
+              </div>
+              <div className="bg-stone-50 rounded-lg p-2">
+                <div className="font-display text-xl font-bold text-stone-900">
+                  {stats.classicPlayed > 0
+                    ? Math.round((stats.classicWon / stats.classicPlayed) * 100)
+                    : 0}
+                  %
+                </div>
+                <div className="text-[10px] text-stone-500">Victoria</div>
+              </div>
+              <div className="bg-stone-50 rounded-lg p-2">
+                <div className="font-display text-xl font-bold text-[#FF6A00]">
+                  {stats.classicStreak}
+                </div>
+                <div className="text-[10px] text-stone-500">Racha</div>
+              </div>
+              <div className="bg-stone-50 rounded-lg p-2">
+                <div className="font-display text-xl font-bold text-emerald-600">
+                  {stats.radarWon}
+                </div>
+                <div className="text-[10px] text-stone-500">Radar ✓</div>
+              </div>
+            </div>
+
+            <div className="space-y-1.5">
+              <div className="text-[10px] font-bold text-stone-400 uppercase tracking-wider">
+                Intentos (Clásico)
+              </div>
+              {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => {
+                const count = stats.guessDistribution[n] || 0;
+                const maxVal = Math.max(1, ...Object.values(stats.guessDistribution));
+                const widthPct = Math.max(8, Math.round((count / maxVal) * 100));
+                return (
+                  <div key={n} className="flex items-center gap-2">
+                    <span className="w-3 font-mono font-bold text-stone-500">{n}</span>
+                    <div className="flex-1 bg-stone-100 rounded h-4 overflow-hidden">
+                      <div
+                        className="h-full px-1.5 flex items-center justify-end text-white font-bold text-[10px]"
+                        style={{
+                          width: `${widthPct}%`,
+                          backgroundColor: count > 0 ? '#FF6A00' : '#d6d3d1',
+                        }}
+                      >
+                        {count}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};

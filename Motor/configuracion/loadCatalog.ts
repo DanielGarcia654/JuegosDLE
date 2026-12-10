@@ -1,5 +1,6 @@
-import type { PriceCatalog, PriceItem } from './types';
+import type { MetroCatalog, MetroStation, PriceCatalog, PriceItem } from './types';
 import simidleRaw from '../../Simidle/data/simidle-catalog.json';
+import metrodleRaw from '../../Metrodle/data/metrodle-catalog.json';
 
 interface RawCatalogFile {
   schemaVersion: string;
@@ -46,4 +47,20 @@ export function loadPriceCatalog(gameId: string): PriceCatalog {
     throw new Error(`No hay cargador de catálogo configurado para: ${gameId}`);
   }
   return loader();
+}
+
+export function loadMetroCatalog(): MetroCatalog {
+  const raw = metrodleRaw as unknown as Omit<MetroCatalog, 'stations'> & {
+    stations: Array<MetroStation & { wikiTitle?: string }>;
+  };
+
+  return {
+    schemaVersion: raw.schemaVersion,
+    gameId: raw.gameId,
+    systemName: raw.systemName,
+    generatedAt: raw.generatedAt,
+    totalStations: raw.stations.length,
+    lineMeta: raw.lineMeta,
+    stations: raw.stations.map(({ wikiTitle: _ignore, ...rest }) => rest),
+  };
 }
