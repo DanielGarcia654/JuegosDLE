@@ -5,11 +5,12 @@ import { LISTA_JUEGOS } from '../../configuracion/juegos';
 interface Props {
   title: string;
   description: string;
-  activeGameId: string;
+  activeGameId?: string;
   bgColor?: string;
 }
 
-const { title, description, activeGameId } = Astro.props;
+const { title, description, activeGameId = '' } = Astro.props;
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
 
 <!doctype html>
@@ -56,7 +57,40 @@ const { title, description, activeGameId } = Astro.props;
             )
           )}
         </div>
-        <span class="text-slate-400">Juego fan-made · Precios MXN</span>
+        <nav class="flex items-center gap-3 text-slate-400" aria-label="Información legal y contacto">
+          <a
+            href="/acerca"
+            aria-current={currentPath === '/acerca' ? 'page' : undefined}
+            class:list={[
+              'hover:text-[#0095DA] transition-colors',
+              currentPath === '/acerca' ? 'font-bold text-[#173F7A]' : '',
+            ]}
+          >
+            Acerca
+          </a>
+          <span aria-hidden="true">·</span>
+          <a
+            href="/privacidad"
+            aria-current={currentPath === '/privacidad' ? 'page' : undefined}
+            class:list={[
+              'hover:text-[#0095DA] transition-colors',
+              currentPath === '/privacidad' ? 'font-bold text-[#173F7A]' : '',
+            ]}
+          >
+            Privacidad
+          </a>
+          <span aria-hidden="true">·</span>
+          <a
+            href="/aviso-legal"
+            aria-current={currentPath === '/aviso-legal' ? 'page' : undefined}
+            class:list={[
+              'hover:text-[#0095DA] transition-colors',
+              currentPath === '/aviso-legal' ? 'font-bold text-[#173F7A]' : '',
+            ]}
+          >
+            Aviso legal
+          </a>
+        </nav>
       </div>
     </footer>
   </body>

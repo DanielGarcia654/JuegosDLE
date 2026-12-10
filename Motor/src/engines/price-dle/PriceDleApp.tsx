@@ -483,6 +483,14 @@ export const PriceDleApp: React.FC<PriceDleAppProps> = ({ config, catalog }) => 
                 >
                   ¡A jugar!
                 </button>
+
+                <p className="mt-3 text-[10px] leading-snug text-slate-400 text-center">
+                  Precios referenciales en MXN (pueden variar por sucursal o promoción). Proyecto
+                  independiente no afiliado ·{' '}
+                  <a href="/aviso-legal" className="underline hover:text-[#0095DA]">
+                    Aviso legal
+                  </a>
+                </p>
               </>
             )}
 

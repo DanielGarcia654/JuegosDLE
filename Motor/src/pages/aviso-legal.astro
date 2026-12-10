@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITIO_INFO } from '../../configuracion/sitio';
+---
+
+<BaseLayout
+  title={`Aviso Legal y Deslinde — Simidle | ${SITIO_INFO.suiteName}`}
+  description="Aviso legal, no afiliación, precios referenciales y deslinde de responsabilidad de Simidle y JuegosDLE."
+>
+  <main class="w-full max-w-2xl mx-auto px-4 py-8">
+    <div class="mb-4">
+      <a
+        href="/"
+        class="inline-flex items-center gap-1.5 text-xs font-bold text-[#0095DA] hover:text-[#173F7A] transition-colors"
+      >
+        ← Volver a Simidle
+      </a>
+    </div>
+
+    <article class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6 text-sm text-slate-700 leading-relaxed">
+      <header class="border-b border-slate-100 pb-4">
+        <h1 class="font-display text-2xl sm:text-3xl font-bold uppercase text-[#173F7A]">
+          Aviso Legal y Deslinde
+        </h1>
+        <p class="text-xs text-slate-400 mt-1">
+          Última actualización: {SITIO_INFO.lastUpdated} · Autor: {SITIO_INFO.authorName}
+        </p>
+      </header>
+
+      <section class="space-y-2">
+        <h2 class="font-display text-base font-bold uppercase text-[#173F7A]">
+          1. Naturaleza del proyecto y no afiliación
+        </h2>
+        <p>
+          <strong>Simidle</strong> y la suite <strong>{SITIO_INFO.suiteName}</strong> forman parte de
+          un proyecto independiente de entretenimiento recreativo (<em>fan-made</em>) desarrollado en{' '}
+          {SITIO_INFO.country}. Este sitio <strong>no tiene afiliación, patrocinio, asociación ni relación comercial</strong>{' '}
+          con Farmacias Similares ni con ninguna otra cadena comercial, laboratorio o marca mostrada
+          en los retos.
+        </p>
+        <p>
+          Todos los nombres comerciales, marcas registradas, envases y fotografías de productos
+          mostrados pertenecen a sus respectivos propietarios y se utilizan únicamente con fines
+          informativos, paródicos y lúdicos dentro de la dinámica del juego.
+        </p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="font-display text-base font-bold uppercase text-[#173F7A]">
+          2. Precios referenciales, temporales y sin fines comerciales
+        </h2>
+        <p>
+          Este sitio <strong>no es una tienda en línea, no vende productos y no procesa pedidos</strong>.
+          Los precios mostrados en pesos mexicanos (MXN) son únicamente valores de referencia
+          recopilados de catálogos públicos en una fecha específica.
+        </p>
+        <p>
+          Dichos montos pueden corresponder a <strong>promociones o precios temporales</strong>,
+          presentar variaciones por sucursal, zona geográfica o estado de la República, o cambiar
+          sin previo aviso por parte de los establecimientos físicos o digitales. En ningún caso
+          constituyen una oferta comercial vinculante ni garantía de precio en tienda.
+        </p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="font-display text-base font-bold uppercase text-[#173F7A]">
+          3. Deslinde de salud y consumo
+        </h2>
+        <p>
+          La aparición de medicamentos de libre venta, suplementos alimenticios, vitaminas o
+          artículos de botiquín responde exclusivamente a fines de entretenimiento y trivia de
+          precios. Este sitio <strong>no ofrece consejo médico, diagnóstico, prescripción ni recomendación de consumo</strong>.
+          Ante cualquier síntoma o duda sobre un producto de salud, consulte siempre a su médico.
+        </p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="font-display text-base font-bold uppercase text-[#173F7A]">
+          4. Propiedad intelectual y retiro de contenido (Notice &amp; Takedown)
+        </h2>
+        <p>
+          Si eres titular de derechos de autor, marca registrada o representante legal de alguno de
+          los productos o imágenes mostradas y deseas solicitar su retiro, corrección o
+          actualización, por favor escribe a{' '}
+          <a
+            href={`mailto:${SITIO_INFO.contactEmail}`}
+            class="font-bold text-[#0095DA] underline hover:text-[#173F7A]"
+          >
+            {SITIO_INFO.contactEmail}
+          </a>{' '}
+          ({SITIO_INFO.authorName}, autor) y atenderemos la solicitud de inmediato.
+        </p>
+      </section>
+    </article>
+  </main>
+</BaseLayout>

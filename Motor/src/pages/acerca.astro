@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITIO_INFO } from '../../configuracion/sitio';
+---
+
+<BaseLayout
+  title={`Acerca y Contacto — Simidle | ${SITIO_INFO.suiteName}`}
+  description="Información sobre Simidle, la suite de juegos diarios JuegosDLE y contacto con el autor."
+>
+  <main class="w-full max-w-2xl mx-auto px-4 py-8">
+    <div class="mb-4">
+      <a
+        href="/"
+        class="inline-flex items-center gap-1.5 text-xs font-bold text-[#0095DA] hover:text-[#173F7A] transition-colors"
+      >
+        ← Volver a Simidle
+      </a>
+    </div>
+
+    <article class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6 text-sm text-slate-700 leading-relaxed">
+      <header class="border-b border-slate-100 pb-4">
+        <h1 class="font-display text-2xl sm:text-3xl font-bold uppercase text-[#173F7A]">
+          Acerca de {SITIO_INFO.suiteName} y Contacto
+        </h1>
+        <p class="text-xs text-slate-400 mt-1">
+          Juegos diarios tropicalizados para {SITIO_INFO.country} y Latinoamérica
+        </p>
+      </header>
+
+      <section class="space-y-2">
+        <h2 class="font-display text-base font-bold uppercase text-[#173F7A]">
+          ¿Qué es Simidle?
+        </h2>
+        <p>
+          <strong>Simidle</strong> es un juego diario gratuito estilo <em>-dle</em> donde pones a
+          prueba tu intuición tratando de adivinar cuánto cuestan en pesos mexicanos (MXN) distintos
+          productos cotidianos de farmacia, botiquín y souvenirs icónicos. Cada día a medianoche
+          (hora del Centro de México) se libera un nuevo reto igual para todos.
+        </p>
+        <p>
+          Forma parte de la suite <strong>{SITIO_INFO.suiteName}</strong>, pensada para reunir retos
+          rápidos y divertidos inspirados en la cultura cotidiana de México y LATAM.
+        </p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="font-display text-base font-bold uppercase text-[#173F7A]">
+          Sobre el catálogo y los precios
+        </h2>
+        <p>
+          Los precios mostrados se obtienen periódicamente de catálogos públicos con fines
+          exclusivamente recreativos y pueden cambiar con el tiempo, corresponder a promociones
+          temporales o variar según la sucursal. No vendemos ningún producto ni estamos afiliados a
+          las marcas exhibidas.
+        </p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="font-display text-base font-bold uppercase text-[#173F7A]">
+          Autor y contacto
+        </h2>
+        <p>
+          Proyecto creado y mantenido por <strong>{SITIO_INFO.authorName}</strong> (autor).
+        </p>
+        <p>
+          Para reportar un precio desactualizado, sugerir nuevos productos, proponer colaboraciones
+          o solicitar el retiro de algún contenido, escribe a:
+        </p>
+        <div class="bg-sky-50 border border-sky-200 rounded-lg px-4 py-3 text-xs">
+          <span class="text-slate-600">Correo de contacto: </span>
+          <a
+            href={`mailto:${SITIO_INFO.contactEmail}`}
+            class="font-mono font-bold text-[#173F7A] underline hover:text-[#0095DA]"
+          >
+            {SITIO_INFO.contactEmail}
+          </a>
+        </div>
+      </section>
+    </article>
+  </main>
+</BaseLayout>

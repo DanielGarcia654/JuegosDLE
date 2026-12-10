@@ -1,0 +1,125 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITIO_INFO } from '../../configuracion/sitio';
+---
+
+<BaseLayout
+  title={`Aviso de Privacidad — Simidle | ${SITIO_INFO.suiteName}`}
+  description="Aviso de Privacidad conforme a la LFPDPPP de México y políticas de cookies y publicidad de Simidle."
+>
+  <main class="w-full max-w-2xl mx-auto px-4 py-8">
+    <div class="mb-4">
+      <a
+        href="/"
+        class="inline-flex items-center gap-1.5 text-xs font-bold text-[#0095DA] hover:text-[#173F7A] transition-colors"
+      >
+        ← Volver a Simidle
+      </a>
+    </div>
+
+    <article class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6 text-sm text-slate-700 leading-relaxed">
+      <header class="border-b border-slate-100 pb-4">
+        <h1 class="font-display text-2xl sm:text-3xl font-bold uppercase text-[#173F7A]">
+          Aviso de Privacidad
+        </h1>
+        <p class="text-xs text-slate-400 mt-1">
+          Última actualización: {SITIO_INFO.lastUpdated} · {SITIO_INFO.country}
+        </p>
+      </header>
+
+      <section class="space-y-2">
+        <h2 class="font-display text-base font-bold uppercase text-[#173F7A]">
+          1. Responsable del proyecto
+        </h2>
+        <p>
+          En cumplimiento con la Ley Federal de Protección de Datos Personales en Posesión de los
+          Particulares (LFPDPPP) en {SITIO_INFO.country}, se informa que{' '}
+          <strong>{SITIO_INFO.authorName}</strong> (autor y responsable de{' '}
+          <strong>{SITIO_INFO.suiteName} / Simidle</strong>), con correo de contacto{' '}
+          <a
+            href={`mailto:${SITIO_INFO.contactEmail}`}
+            class="font-bold text-[#0095DA] underline hover:text-[#173F7A]"
+          >
+            {SITIO_INFO.contactEmail}
+          </a>, pone a disposición el presente Aviso de Privacidad.
+        </p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="font-display text-base font-bold uppercase text-[#173F7A]">
+          2. Datos almacenados localmente (localStorage)
+        </h2>
+        <p>
+          Para jugar no necesitas crear una cuenta, iniciar sesión ni proporcionar nombre, teléfono
+          o datos bancarios. Toda tu actividad dentro del juego —como tus intentos del día,
+          puntajes, racha y preferencia de sonido— se guarda exclusivamente en el{' '}
+          <strong>almacenamiento local (<code>localStorage</code>)</strong> de tu propio navegador.
+        </p>
+        <p>
+          No almacenamos tus partidas en bases de datos personales y puedes borrar esa información en
+          cualquier momento limpiando los datos de navegación de este sitio.
+        </p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="font-display text-base font-bold uppercase text-[#173F7A]">
+          3. Cookies, analítica y publicidad de terceros (Google AdSense)
+        </h2>
+        <p>
+          Este sitio utiliza o puede utilizar servicios de medición de audiencia y redes
+          publicitarias de terceros, incluyendo <strong>Google AdSense</strong>. Proveedores externos
+          como Google emplean cookies y tecnologías similares para mostrar anuncios basados en tus
+          visitas previas a este sitio web o a otros sitios en internet.
+        </p>
+        <p>
+          El uso de cookies publicitarias permite a Google y a sus socios mostrar anuncios relevantes
+          para los usuarios. Puedes administrar o desactivar la publicidad personalizada en{' '}
+          <a
+            href="https://adssettings.google.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-bold text-[#0095DA] underline hover:text-[#173F7A]"
+          >
+            Configuración de anuncios de Google
+          </a>{' '}
+          y consultar cómo usa Google la información en{' '}
+          <a
+            href="https://policies.google.com/technologies/ads"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-bold text-[#0095DA] underline hover:text-[#173F7A]"
+          >
+            Políticas de publicidad de Google
+          </a>.
+        </p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="font-display text-base font-bold uppercase text-[#173F7A]">
+          4. Enlaces a redes sociales y terceros
+        </h2>
+        <p>
+          Al utilizar los botones para compartir tus resultados en plataformas externas (como
+          WhatsApp, Messenger o Instagram), serás redirigido a dichos servicios, los cuales operan
+          bajo sus propios términos y políticas de privacidad.
+        </p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="font-display text-base font-bold uppercase text-[#173F7A]">
+          5. Derechos ARCO y contacto
+        </h2>
+        <p>
+          Si deseas ejercer tus derechos de Acceso, Rectificación, Cancelación u Oposición (ARCO) o
+          tienes cualquier duda sobre la privacidad del sitio, puedes escribirnos directamente a{' '}
+          <a
+            href={`mailto:${SITIO_INFO.contactEmail}`}
+            class="font-bold text-[#0095DA] underline hover:text-[#173F7A]"
+          >
+            {SITIO_INFO.contactEmail}
+          </a>.
+        </p>
+      </section>
+    </article>
+  </main>
+</BaseLayout>
