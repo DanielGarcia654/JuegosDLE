@@ -1,0 +1,61 @@
+{
+  "generatedAt": "2026-12-09T23:22:20.578Z",
+  "stats": {
+    "totalRaw": 1390,
+    "withValidPrice": 1390,
+    "withImage": 1390,
+    "available": 1386,
+    "requiresPrescription": 76,
+    "simidleCount": 776,
+    "medicdleCount": 659,
+    "excludedReasons": {
+      "noPrice": 0,
+      "noImage": 0,
+      "notAvailable": 4,
+      "duplicateName": 2
+    }
+  },
+  "simidlePriceStats": {
+    "min": 5,
+    "max": 969,
+    "median": 94,
+    "average": 133.75,
+    "buckets": {
+      "<= $20": 37,
+      "$21 - $50": 182,
+      "$51 - $100": 211,
+      "$101 - $200": 189,
+      "$201 - $500": 150,
+      "> $500": 7
+    }
+  },
+  "medicdlePriceStats": {
+    "min": 8,
+    "max": 3599,
+    "median": 110,
+    "average": 181.19,
+    "buckets": {
+      "<= $20": 22,
+      "$21 - $50": 129,
+      "$51 - $100": 169,
+      "$101 - $200": 158,
+      "$201 - $500": 145,
+      "> $500": 36
+    }
+  },
+  "simidleCategories": {
+    "Suplementos y multivitamínicos": 134,
+    "Higiene, curación y diagnóstico": 112,
+    "Aparato respiratorio": 94,
+    "Cuidado de la piel y belleza": 88,
+    "Analgesia": 80,
+    "Funcionamiento gastrointestinal": 74,
+    "Medicamentos": 51,
+    "Souvenirs": 47,
+    "Deportistas": 29,
+    "Bebés": 24,
+    "Salud sexual": 19,
+    "Rehidratantes": 15,
+    "Peso y metabolismo": 9
+  }
+}

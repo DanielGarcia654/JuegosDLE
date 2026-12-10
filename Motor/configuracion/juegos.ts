@@ -1,0 +1,96 @@
+import type { GameConfig } from './types';
+
+export const JUEGOS: Record<string, GameConfig> = {
+  simidle: {
+    id: 'simidle',
+    slug: 'simidle',
+    name: 'Simidle',
+    shortName: 'SIMIDLE',
+    tagline: 'Adivina el precio real en MXN de productos de farmacia, botiquín y souvenirs del Doc.',
+    engine: 'price-dle',
+    status: 'active',
+    emoji: '💊',
+    theme: {
+      logoParts: [
+        { text: 'SIMI', color: '#173F7A' },
+        { text: 'DLE', color: '#0095DA' },
+      ],
+      slogan: '"LO MISMO... ¡PERO EN JUEGO DIARIO!"',
+      promoStampTop: 'LUNES',
+      promoStampBottom: '-25%',
+      primary: '#173F7A',
+      bannerBg: '#0095DA',
+      secondary: '#E30613',
+      accent: '#F59E0B',
+      greenAccent: '#16A34A',
+      bgPage: '#F2F6FA',
+      bgCard: '#FFFFFF',
+      registerPrimary: '#0095DA',
+      registerAccent: '#E30613',
+      receiptTitle: 'FARMACIA SIMIDLE',
+      receiptSubtitle: 'LO MISMO PERO MAS BARATO',
+      showDoctorMascot: true,
+    },
+    rules: {
+      classicMaxGuesses: 6,
+      checkoutRounds: 5,
+      winTolerancePercent: 0.05,
+      winMinToleranceMxn: 2,
+      closeTolerancePercent: 0.2,
+      closeMinToleranceMxn: 10,
+      showMondayDiscount: true,
+      mondayDiscountLabel: 'Lunes de Descuento (−25%)',
+      launchDate: '2026-12-09',
+      timezone: 'America/Mexico_City',
+    },
+    disclaimer:
+      'Juego fan-made de entretenimiento, sin afiliación ni patrocinio oficial de Farmacias Similares. Precios públicos de referencia en MXN.',
+    shareDomain: 'simidle.mx',
+  },
+  medicdle: {
+    id: 'medicdle',
+    slug: 'medicdle',
+    name: 'Medicdle',
+    shortName: 'MEDICDLE',
+    tagline: 'Reto clínico de precios y fármacos para médicos, estudiantes y personal de salud.',
+    engine: 'price-dle',
+    status: 'coming-soon',
+    emoji: '🩺',
+    disclaimer: 'Próximamente.',
+    shareDomain: 'medicdle.mx',
+  },
+  '3bdle': {
+    id: '3bdle',
+    slug: '3bdle',
+    name: '3Bdle',
+    shortName: '3BDLE',
+    tagline: '¿Cuánto cuesta esa joyita de despensa? Próximamente.',
+    engine: 'price-dle',
+    status: 'coming-soon',
+    emoji: '🛒',
+    disclaimer: 'Próximamente.',
+    shareDomain: '3bdle.mx',
+  },
+  ben10dle: {
+    id: 'ben10dle',
+    slug: 'ben10dle',
+    name: 'Ben10dle',
+    shortName: 'BEN10DLE',
+    tagline: 'Adivina el alien por sus características en doblaje latino. Próximamente.',
+    engine: 'attribute-dle',
+    status: 'coming-soon',
+    emoji: '👽',
+    disclaimer: 'Próximamente.',
+    shareDomain: 'ben10dle.mx',
+  },
+};
+
+export const LISTA_JUEGOS: GameConfig[] = Object.values(JUEGOS);
+
+export function getGameConfig(gameId: string): GameConfig {
+  const cfg = JUEGOS[gameId];
+  if (!cfg) {
+    throw new Error(`Juego no registrado en configuracion/juegos.ts: ${gameId}`);
+  }
+  return cfg;
+}

@@ -1,0 +1,207 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Oswald", "Arial Narrow", sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #f4f6f9;
+    color: #0f172a;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.receipt-zig-top {
+  position: relative;
+}
+
+.receipt-zig-top::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background-image:
+    linear-gradient(-45deg, #ffffff 3px, transparent 0),
+    linear-gradient(45deg, #ffffff 3px, transparent 0);
+  background-size: 6px 6px;
+  background-repeat: repeat-x;
+}
+
+@keyframes receiptLineIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-receipt-line {
+  animation: receiptLineIn 0.22s ease-out both;
+}
+
+/* 🟥 Lejos: temblor horizontal clásico y nítido */
+@keyframes guessShakeFar {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  16% {
+    transform: translateX(-7px);
+  }
+  34% {
+    transform: translateX(6px);
+  }
+  52% {
+    transform: translateX(-4px);
+  }
+  70% {
+    transform: translateX(3px);
+  }
+  86% {
+    transform: translateX(-1.5px);
+  }
+}
+
+/* 🟨 Cerca: vibración corta de "¡casi!" con ligero pulso cálido */
+@keyframes guessTremorClose {
+  0% {
+    transform: scale(0.98) translateX(0);
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.45);
+  }
+  22% {
+    transform: scale(1.018) translateX(-3px) rotate(-0.4deg);
+  }
+  44% {
+    transform: scale(1.018) translateX(3px) rotate(0.4deg);
+  }
+  66% {
+    transform: scale(1.01) translateX(-2px);
+    box-shadow: 0 0 0 5px rgba(245, 158, 11, 0);
+  }
+  84% {
+    transform: scale(1.004) translateX(1px);
+  }
+  100% {
+    transform: scale(1) translateX(0);
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0);
+  }
+}
+
+/* 🟩 Acierto: pop elástico limpio con halo verde */
+@keyframes guessPopWin {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5);
+  }
+  45% {
+    transform: scale(1.035);
+  }
+  75% {
+    transform: scale(0.992);
+    box-shadow: 0 0 0 7px rgba(16, 185, 129, 0);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+}
+
+/* Sacudida corta cuando el input está vacío o inválido */
+@keyframes inputInvalidNudge {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  60% {
+    transform: translateX(5px);
+  }
+  85% {
+    transform: translateX(-2px);
+  }
+}
+
+/* Transición limpia entre productos del mostrador */
+@keyframes cardSwapIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Pop sutil para el badge de pista/puntos */
+@keyframes badgePopIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.84);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-guess-far {
+  animation: guessShakeFar 0.38s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.animate-guess-close {
+  animation: guessTremorClose 0.42s ease-out both;
+}
+
+.animate-guess-win {
+  animation: guessPopWin 0.44s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-input-invalid {
+  animation: inputInvalidNudge 0.26s ease-out both;
+}
+
+.animate-card-swap {
+  animation: cardSwapIn 0.22s ease-out both;
+}
+
+.animate-badge-pop {
+  animation: badgePopIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-guess-far,
+  .animate-guess-close,
+  .animate-guess-win,
+  .animate-input-invalid,
+  .animate-card-swap,
+  .animate-badge-pop,
+  .animate-receipt-line {
+    animation: none !important;
+  }
+}

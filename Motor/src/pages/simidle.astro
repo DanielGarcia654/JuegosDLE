@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getGameConfig } from '../../configuracion/juegos';
+import { loadPriceCatalog } from '../../configuracion/loadCatalog';
+import { PriceDleApp } from '../engines/price-dle/PriceDleApp';
+
+const config = getGameConfig('simidle');
+const catalog = loadPriceCatalog('simidle');
+---
+
+<BaseLayout
+  title={`${config.name} — Adivina el precio diario en MXN`}
+  description={config.tagline}
+  activeGameId={config.id}
+  bgColor={config.theme?.bgPage}
+>
+  <PriceDleApp client:load config={config} catalog={catalog} />
+</BaseLayout>
