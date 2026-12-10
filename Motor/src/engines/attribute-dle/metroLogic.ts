@@ -97,6 +97,15 @@ export function normalizeText(str: string): string {
     .trim();
 }
 
+/** Otras formas comunes de escribir una estación. */
+const NAME_ALIASES: Record<string, string[]> = {
+  Tasqueña: ['Taxqueña'],
+};
+
+export function searchNames(name: string): string[] {
+  return [name, ...(NAME_ALIASES[name] ?? [])].map(normalizeText);
+}
+
 function hashString(str: string): number {
   let h = 2166136261;
   for (let i = 0; i < str.length; i++) {
@@ -259,10 +268,10 @@ export function searchStations(
 
   for (const s of catalog.stations) {
     if (excludeIds.has(s.id)) continue;
-    const normName = normalizeText(s.name);
-    if (normName.startsWith(q)) {
+    const names = searchNames(s.name);
+    if (names.some((n) => n.startsWith(q))) {
       startsWith.push(s);
-    } else if (normName.includes(q)) {
+    } else if (names.some((n) => n.includes(q))) {
       contains.push(s);
     }
   }

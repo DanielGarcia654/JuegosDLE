@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import type { MetroCatalog, MetroLevel, MetroStation } from '../../../configuracion/types';
 import { HeatMap } from './HeatMap';
-import { formatMillions, normalizeText } from './metroLogic';
+import { LINE_IDS, LINE_ROUTES } from './lineRoutes';
+import { formatMillions, normalizeText, searchNames } from './metroLogic';
 import { LinePill } from './MetroLogo';
 
 const LEVEL_HELP: Record<MetroLevel, string> = {
@@ -51,13 +52,22 @@ export const StationGuide: React.FC<{ catalog: MetroCatalog }> = ({ catalog }) =
   const [query, setQuery] = useState('');
   const [line, setLine] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [openKey, setOpenKey] = useState<string | null>(null);
   const [showMap, setShowMap] = useState(false);
   const selected = catalog.stations.find((s) => s.id === selectedId);
 
   const q = normalizeText(query);
-  const results = catalog.stations.filter(
-    (s) => (!line || s.lines.includes(line)) && (!q || normalizeText(s.name).includes(q))
-  );
+  const byName = new Map(catalog.stations.map((s) => [s.name, s]));
+  // Estaciones agrupadas por línea, en el orden del recorrido
+  const groups = (line ? [line] : LINE_IDS)
+    .map((id) => ({
+      id,
+      stations: LINE_ROUTES[id]
+        .split(',')
+        .map((name) => byName.get(name))
+        .filter((s): s is MetroStation => Boolean(s) && searchNames(s!.name).some((n) => n.includes(q))),
+    }))
+    .filter((group) => group.stations.length > 0);
 
   return (
     <div className="max-w-md mx-auto">
@@ -96,9 +106,7 @@ export const StationGuide: React.FC<{ catalog: MetroCatalog }> = ({ catalog }) =
           />
 
           <div className="flex flex-wrap items-center gap-1" aria-label="Filtrar por línea">
-            {Object.keys(catalog.lineMeta)
-              .sort((a, b) => (Number(a) || 10) - (Number(b) || 10) || a.localeCompare(b))
-              .map((id) => (
+            {LINE_IDS.map((id) => (
                 <button
                   key={id}
                   type="button"
@@ -147,33 +155,51 @@ export const StationGuide: React.FC<{ catalog: MetroCatalog }> = ({ catalog }) =
             </div>
           )}
 
-          <ul hidden={showMap} className="max-h-72 overflow-y-auto divide-y divide-stone-100 border-t border-stone-100">
-            {results.length === 0 && (
-              <li className="py-3 text-center text-xs text-stone-400">Sin coincidencias</li>
+          <div hidden={showMap} className="max-h-72 overflow-y-auto border-t border-stone-100">
+            {groups.length === 0 && (
+              <p className="py-3 text-center text-xs text-stone-400">Sin coincidencias</p>
             )}
-            {results.map((s) => (
-              <li key={s.id}>
-                <button
-                  type="button"
-                  onClick={() => setSelectedId(selectedId === s.id ? null : s.id)}
-                  aria-expanded={selectedId === s.id}
-                  className="w-full flex items-center justify-between gap-2 py-1.5 px-1 text-left cursor-pointer hover:bg-stone-50"
-                >
-                  <span className="text-xs font-bold text-stone-800 truncate">{s.name}</span>
-                  <span className="flex gap-1 shrink-0">
-                    {s.lines.map((l) => (
-                      <LinePill key={l} lineId={l} meta={catalog.lineMeta[l]} />
-                    ))}
+            {groups.map((group) => (
+              <section key={group.id}>
+                <h3 className="sticky top-0 z-10 flex items-center gap-1.5 bg-stone-100 px-1.5 py-1 text-[10.5px] font-bold text-stone-600">
+                  <LinePill lineId={group.id} meta={catalog.lineMeta[group.id]} />
+                  <span className="truncate">
+                    {LINE_ROUTES[group.id].split(',')[0]} → {LINE_ROUTES[group.id].split(',').pop()}
                   </span>
-                </button>
-                {selectedId === s.id && (
-                  <div className="animate-reveal pb-2">
-                    <StationFacts station={s} catalog={catalog} />
-                  </div>
-                )}
-              </li>
+                </h3>
+                <ol className="divide-y divide-stone-100">
+                  {group.stations.map((s) => {
+                    const key = `${group.id}:${s.id}`;
+                    return (
+                      <li key={key}>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setOpenKey(openKey === key ? null : key);
+                            setSelectedId(s.id);
+                          }}
+                          aria-expanded={openKey === key}
+                          className="w-full flex items-center justify-between gap-2 py-1.5 px-1 text-left cursor-pointer hover:bg-stone-50"
+                        >
+                          <span className="text-xs font-bold text-stone-800 truncate">{s.name}</span>
+                          <span className="flex gap-1 shrink-0">
+                            {s.lines.map((l) => (
+                              <LinePill key={l} lineId={l} meta={catalog.lineMeta[l]} />
+                            ))}
+                          </span>
+                        </button>
+                        {openKey === key && (
+                          <div className="animate-reveal pb-2">
+                            <StationFacts station={s} catalog={catalog} />
+                          </div>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ol>
+              </section>
             ))}
-          </ul>
+          </div>
         </div>
       )}
     </div>
