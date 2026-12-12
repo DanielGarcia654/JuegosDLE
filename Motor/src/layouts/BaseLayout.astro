@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { LISTA_JUEGOS } from '../../configuracion/juegos';
 import { SITIO_INFO } from '../../configuracion/sitio';
+import MoreGames from '../components/MoreGames.astro';
 
 interface Props {
   title: string;
@@ -28,7 +29,7 @@ const adsenseClient = SITIO_INFO.adsenseClient;
 const defaultFaviconSvg =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230095DA' stroke='%23173F7A' stroke-width='4'/%3E%3Cpath d='M26 16h12v10h10v12H38v10H26V38H16V26h10z' fill='%23FFFFFF'/%3E%3C/svg%3E";
 const isMetro = activeGameId === 'metrodle';
-const isInfoPage = ['/acerca', '/privacidad', '/aviso-legal'].includes(currentPath);
+const isInfoPage = !activeGameId;
 const neutralFaviconSvg =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='14' fill='%2344403C'/%3E%3Cpath d='M18 18h28v8H18zm0 12h28v6H18zm0 10h18v6H18z' fill='%23FFFFFF'/%3E%3C/svg%3E";
 const faviconSvg = faviconHref ?? (isInfoPage ? neutralFaviconSvg : defaultFaviconSvg);
@@ -57,6 +58,8 @@ const activeGame = LISTA_JUEGOS.find((g) => g.id === activeGameId);
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_MX" />
+    <meta name="theme-color" content="#F2F7FB" />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:site_name" content={SITIO_INFO.suiteName} />
     <meta name="twitter:card" content="summary" />
@@ -92,10 +95,15 @@ const activeGame = LISTA_JUEGOS.find((g) => g.id === activeGameId);
       <slot />
     </div>
 
+    {activeGame && <MoreGames activeGameId={activeGameId} />}
+
     <!-- Barra inferior discreta estilo -dle minimalista -->
     <footer class="w-full border-t border-slate-300/70 py-2.5 px-4 text-[11px] text-slate-500">
       <div class="max-w-3xl mx-auto flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-3 flex-wrap">
+          <a href="/" class:list={[linkHover, currentPath === '/' ? activeInfoClass : 'font-semibold']}>
+            Inicio
+          </a>
           {LISTA_JUEGOS.map((g) =>
             g.status === 'active' ? (
               <a
@@ -128,6 +136,17 @@ const activeGame = LISTA_JUEGOS.find((g) => g.id === activeGameId);
             ]}
           >
             Acerca
+          </a>
+          <span aria-hidden="true">·</span>
+          <a
+            href="/contacto"
+            aria-current={currentPath === '/contacto' ? 'page' : undefined}
+            class:list={[
+              linkHover,
+              currentPath === '/contacto' ? activeInfoClass : '',
+            ]}
+          >
+            Contacto
           </a>
           <span aria-hidden="true">·</span>
           <a

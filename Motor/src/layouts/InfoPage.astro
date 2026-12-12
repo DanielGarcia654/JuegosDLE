@@ -1,0 +1,35 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  heading: string;
+  subtitle?: string;
+  canonicalPath?: string;
+}
+
+const { title, description, heading, subtitle, canonicalPath } = Astro.props;
+---
+
+<BaseLayout title={title} description={description} canonicalPath={canonicalPath}>
+  <main class="w-full max-w-2xl mx-auto px-4 py-8">
+    <div class="mb-4">
+      <a
+        data-back
+        href="/"
+        class="inline-flex items-center gap-1.5 text-xs font-bold text-stone-700 hover:text-stone-950 transition-colors"
+      >
+        ← Volver al inicio
+      </a>
+    </div>
+
+    <article class="animate-reveal bg-white rounded-xl border border-stone-200 shadow-sm p-6 sm:p-8 space-y-6 text-sm text-stone-700 leading-relaxed">
+      <header class="border-b border-stone-100 pb-4">
+        <h1 class="font-display text-2xl sm:text-3xl font-bold uppercase text-stone-900">{heading}</h1>
+        {subtitle && <p class="text-xs text-stone-400 mt-1">{subtitle}</p>}
+      </header>
+      <slot />
+    </article>
+  </main>
+</BaseLayout>

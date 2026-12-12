@@ -26,7 +26,7 @@ export const StationFacts: React.FC<{ station: MetroStation; catalog: MetroCatal
         ))}
       </span>,
     ],
-    ['Nivel', station.levels.join(' / ')],
+    ['Profundidad', station.levels.join(' / ')],
     ['Alcaldía / municipio', station.boroughs.join(' / ')],
     ['Inaugurada', station.year],
     [

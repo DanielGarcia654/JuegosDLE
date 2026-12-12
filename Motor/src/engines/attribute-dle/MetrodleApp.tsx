@@ -16,7 +16,6 @@ import {
   METRO_RADAR_MAX_GUESSES,
   METRO_TIMEZONE,
   pickDailyMetroStation,
-  pickIconStation,
   type MatchStatus,
   type MetroGameMode,
   type MetroGuessEval,
@@ -29,6 +28,9 @@ import { HeatMap } from './HeatMap';
 import { LinePill, MetroLogo } from './MetroLogo';
 import { StationFacts, StationGuide } from './StationGuide';
 import { StationSearchInput } from './StationSearchInput';
+import { NextGameCard } from '../shared/NextGameCard';
+import { NextGameModal, shouldSuggestNextGame } from '../shared/NextGameModal';
+import { freshSeed, loadRecent, pushRecent } from '../shared/randomSeed';
 
 type HelpScope = 'both' | MetroGameMode;
 
@@ -88,11 +90,18 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog }) => 
   const [practiceIds, setPracticeIds] = useState(NO_PRACTICE);
   const [stats, setStats] = useState<MetroPlayerStats>(getDefaultMetroStats);
   const [hydrated, setHydrated] = useState(false);
+  const [showNextGame, setShowNextGame] = useState(false);
+  // Semilla de esta visita: se sortea al azar y se fija al primer intento del día
+  const [session, setSession] = useState<{ seed: string; exclude: string[] }>({
+    seed: todayStr,
+    exclude: [],
+  });
 
   const dayStorageKey = `${config.id}:day:${todayStr}`;
   const statsStorageKey = `${config.id}:stats:v1`;
   const soundStorageKey = `${config.id}:sound:v1`;
   const helpSessionKey = `${config.id}:help-session:v1`;
+  const recentKey = `${config.id}:recent:v1`;
 
   const touchHelpSession = () => {
     try {
@@ -115,6 +124,15 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog }) => 
         parsedDay = JSON.parse(savedDay);
         if (parsedDay) setDayState(parsedDay);
       }
+      const hadProgress = (['classic', 'radar', 'heat', 'blur'] as const).some(
+        (m) => (parsedDay?.[m]?.guessIds?.length ?? 0) > 0
+      );
+      if (parsedDay?.seed) {
+        setSession({ seed: parsedDay.seed, exclude: parsedDay.exclude ?? [] });
+      } else if (!hadProgress) {
+        setSession({ seed: freshSeed(), exclude: loadRecent(recentKey) });
+      }
+      // Con progreso guardado antes de las semillas al azar se conserva el reto de ese día
       const savedStats = localStorage.getItem(statsStorageKey);
       if (savedStats) {
         setStats(
@@ -143,7 +161,7 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog }) => 
     } finally {
       setHydrated(true);
     }
-  }, [dayStorageKey, statsStorageKey, soundStorageKey, helpSessionKey, todayStr]);
+  }, [dayStorageKey, statsStorageKey, soundStorageKey, helpSessionKey, recentKey, todayStr]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -160,9 +178,14 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog }) => 
   }, [helpSessionKey]);
 
   const saveDayState = (next: MetroSavedDayState) => {
-    setDayState(next);
+    const withSeed: MetroSavedDayState = {
+      ...next,
+      seed: next.seed ?? session.seed,
+      exclude: next.exclude ?? session.exclude,
+    };
+    setDayState(withSeed);
     try {
-      localStorage.setItem(dayStorageKey, JSON.stringify(next));
+      localStorage.setItem(dayStorageKey, JSON.stringify(withSeed));
     } catch {
       // ignore
     }
@@ -202,34 +225,43 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog }) => 
   };
 
   const isPractice = practiceSeed !== null;
-  const activeSeed = practiceSeed ?? todayStr;
+  const activeSeed = practiceSeed ?? session.seed;
+
+  const recent = session.exclude;
 
   const classicTarget = useMemo(
-    () => pickDailyMetroStation(catalog.stations, 'classic', activeSeed),
-    [catalog.stations, activeSeed]
+    () => pickDailyMetroStation(catalog.stations, 'classic', activeSeed, [], recent),
+    [catalog.stations, activeSeed, recent]
   );
 
   const radarTarget = useMemo(
-    () => pickDailyMetroStation(catalog.stations, 'radar', activeSeed, [classicTarget.id]),
-    [catalog.stations, activeSeed, classicTarget.id]
+    () => pickDailyMetroStation(catalog.stations, 'radar', activeSeed, [classicTarget.id], recent),
+    [catalog.stations, activeSeed, classicTarget.id, recent]
   );
 
   const heatTarget = useMemo(
     () =>
-      pickDailyMetroStation(catalog.stations, 'heat', activeSeed, [
-        classicTarget.id,
-        radarTarget.id,
-      ]),
-    [catalog.stations, activeSeed, classicTarget.id, radarTarget.id]
+      pickDailyMetroStation(
+        catalog.stations,
+        'heat',
+        activeSeed,
+        [classicTarget.id, radarTarget.id],
+        recent
+      ),
+    [catalog.stations, activeSeed, classicTarget.id, radarTarget.id, recent]
   );
 
-  const blurTarget = useMemo(() => {
-    const pool = catalog.stations.filter((s) => ICONS[s.id]);
-    const others = [classicTarget.id, radarTarget.id, heatTarget.id];
-    return isPractice
-      ? pickDailyMetroStation(pool, 'blur', activeSeed, others)
-      : pickIconStation(pool, dayNumber, others);
-  }, [catalog.stations, isPractice, activeSeed, dayNumber, classicTarget.id, radarTarget.id, heatTarget.id]);
+  const blurTarget = useMemo(
+    () =>
+      pickDailyMetroStation(
+        catalog.stations.filter((s) => ICONS[s.id]),
+        'blur',
+        activeSeed,
+        [classicTarget.id, radarTarget.id, heatTarget.id],
+        recent
+      ),
+    [catalog.stations, activeSeed, classicTarget.id, radarTarget.id, heatTarget.id, recent]
+  );
 
   const target = {
     classic: classicTarget,
@@ -263,7 +295,7 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog }) => 
   const startPractice = () => {
     playRegisterBeep(soundEnabled);
     touchHelpSession();
-    setPracticeSeed(`practice-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`);
+    setPracticeSeed(`practice-${freshSeed()}`);
     setPracticeIds(NO_PRACTICE);
   };
 
@@ -303,9 +335,13 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog }) => 
       ...dayState,
       [mode]: { guessIds: nextIds, status: nextStatus },
     };
+    if (nextIds.length === 1) pushRecent(recentKey, [target.id]);
     saveDayState(nextDay);
 
     if (nextStatus !== 'playing') {
+      if (shouldSuggestNextGame(config.id, todayStr)) {
+        window.setTimeout(() => setShowNextGame(true), 1600);
+      }
       if (mode === 'classic') {
         const nextStreak = nextStatus === 'won' ? stats.classicStreak + 1 : 0;
         saveStats({
@@ -538,7 +574,7 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog }) => 
             }`}
           >
             <div className="text-xs font-bold text-stone-500 uppercase">
-              {won ? `🎉 ¡Estación encontrada en ${evaluated.length}/${maxGuesses}!` : '🚇 La estación de hoy era'}
+              {won ? `🎉 ¡Estación encontrada en ${evaluated.length}/${maxGuesses}!` : '🚇 La estación secreta era'}
             </div>
 
             <div className="flex flex-col items-center gap-1.5">
@@ -575,6 +611,8 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog }) => 
               >
                 Ir a {MODE_LABEL[nextMode]} →
               </button>
+
+              <NextGameCard currentGameId={config.id} />
 
               <div className="pt-2.5 border-t border-stone-100 space-y-1.5">
                 {!isPractice && (
@@ -646,6 +684,7 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog }) => 
 
         {mode === 'blur' && (
           <>
+            {hydrated ? (
             <IconReveal
               key={target.id}
               stationId={target.id}
@@ -653,6 +692,9 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog }) => 
               revealed={isFinished}
               borough={target.boroughs.join(' / ')}
             />
+            ) : (
+              <div className="max-w-[260px] mx-auto aspect-square rounded-full bg-stone-200 animate-pulse" aria-hidden="true" />
+            )}
             <ul className="max-w-md mx-auto space-y-1.5">
               {reversedEvals.map((ev) => (
                 <li
@@ -692,84 +734,92 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog }) => 
               : 'Escribe una estación para ver a cuántos kilómetros y en qué dirección está el destino.'}
           </div>
         ) : mode === 'classic' ? (
-          <div className="overflow-x-auto pb-2">
-            <div className="min-w-[540px] space-y-1.5">
-              {/* Encabezados de columna */}
-              <div className="grid grid-cols-[1.25fr_0.95fr_1fr_1.05fr_0.75fr_0.95fr_0.8fr] gap-1.5 px-1 text-[10px] font-bold uppercase tracking-wider text-stone-500 text-center">
-                <div className="text-left pl-1">Estación</div>
-                <div>Línea(s)</div>
-                <div>Nivel</div>
-                <div>Alcaldía</div>
-                <div>Año</div>
-                <div>Afluencia</div>
-                <div>Rumbo</div>
-              </div>
+          <div className="space-y-2.5">
+            {/* Encabezados: en celular cada casilla lleva su propia etiqueta */}
+            <div className="hidden sm:grid grid-cols-6 gap-1.5 px-0.5 text-[10px] font-bold uppercase tracking-wider text-stone-500 text-center">
+              <div>Línea(s)</div>
+              <div>Profundidad</div>
+              <div>Alcaldía</div>
+              <div>Año</div>
+              <div>Afluencia</div>
+              <div>Rumbo</div>
+            </div>
 
-              {reversedEvals.map((ev, idx) => {
-                const isNewest = idx === 0 && lastGuessSeq > 0;
-                const levelArrow =
-                  ev.level.hint === 'exact' ? '' : ev.level.hint === 'higher' ? ' ⬇️' : ' ⬆️';
-                const yearArrow =
-                  ev.year.hint === 'exact' ? '' : ev.year.hint === 'higher' ? ' ⬆️' : ' ⬇️';
-                const popArrow =
-                  ev.popularity.hint === 'exact'
-                    ? ''
-                    : ev.popularity.hint === 'higher'
-                      ? ' ⬆️'
-                      : ' ⬇️';
+            {reversedEvals.map((ev, idx) => {
+              const isNewest = idx === 0 && lastGuessSeq > 0;
+              const levelArrow =
+                ev.level.hint === 'exact' ? '' : ev.level.hint === 'higher' ? ' ⬇️' : ' ⬆️';
+              const yearArrow =
+                ev.year.hint === 'exact' ? '' : ev.year.hint === 'higher' ? ' ⬆️' : ' ⬇️';
+              const popArrow =
+                ev.popularity.hint === 'exact'
+                  ? ''
+                  : ev.popularity.hint === 'higher'
+                    ? ' ⬆️'
+                    : ' ⬇️';
+              const cell =
+                'rounded-lg border px-1.5 py-1 h-[4.5rem] sm:h-[4.25rem] flex flex-col items-center justify-center text-center font-bold leading-tight shadow-2xs overflow-hidden';
+              const label =
+                'sm:hidden mb-0.5 text-[8.5px] font-semibold uppercase tracking-wider opacity-75';
 
-                return (
+              return (
+                <div
+                  key={`${ev.station.id}-${isNewest ? lastGuessSeq : 'old'}`}
+                  className={`space-y-1 ${isNewest && !ev.isWin ? 'animate-card-swap' : ''}`}
+                >
                   <div
-                    key={`${ev.station.id}-${isNewest ? lastGuessSeq : 'old'}`}
-                    className={`grid grid-cols-[1.25fr_0.95fr_1fr_1.05fr_0.75fr_0.95fr_0.8fr] gap-1.5 items-stretch text-[11px] ${
-                      ev.isWin ? 'win-row' : isNewest ? 'animate-card-swap' : ''
+                    className={`rounded-lg bg-white border border-stone-200 px-3 py-1.5 flex items-center justify-between gap-2 shadow-2xs ${
+                      ev.isWin ? 'animate-cell-hop' : ''
                     }`}
                   >
-                    {/* Estación */}
-                    <div className="rounded-lg bg-white border border-stone-200 px-2 py-2 flex items-center font-bold text-stone-800 leading-tight shadow-2xs">
-                      <span className="line-clamp-2">{ev.station.name}</span>
-                    </div>
+                    <span className="min-w-0 truncate text-sm font-bold text-stone-800">
+                      {ev.station.name}
+                    </span>
+                    <span className="shrink-0 font-mono text-[10px] font-bold text-stone-400">
+                      #{evaluated.length - idx}
+                    </span>
+                  </div>
 
+                  <div
+                    className={`grid grid-cols-3 sm:grid-cols-6 gap-1.5 text-[11px] ${ev.isWin ? 'win-row' : ''}`}
+                  >
                     {/* Líneas */}
-                    <div
-                      className={`rounded-lg border px-1.5 py-2 flex flex-wrap items-center justify-center gap-1 shadow-2xs ${cellBg(ev.lines)}`}
-                    >
-                      {ev.station.lines.map((l) => (
-                        <LinePill key={l} lineId={l} meta={catalog.lineMeta[l]} />
-                      ))}
+                    <div className={`${cell} ${cellBg(ev.lines)}`}>
+                      <span className={label}>Línea(s)</span>
+                      <div className="flex flex-wrap items-center justify-center gap-1">
+                        {ev.station.lines.map((l) => (
+                          <LinePill key={l} lineId={l} meta={catalog.lineMeta[l]} />
+                        ))}
+                      </div>
                     </div>
 
-                    {/* Nivel / Profundidad */}
-                    <div
-                      className={`rounded-lg border px-1.5 py-2 flex flex-col items-center justify-center text-center font-bold leading-tight shadow-2xs ${cellBg(ev.level.status)}`}
-                    >
+                    {/* Profundidad */}
+                    <div className={`${cell} ${cellBg(ev.level.status)}`}>
+                      <span className={label}>Profundidad</span>
                       <span>{ev.station.primaryLevel}</span>
                       {levelArrow && (
                         <span className="text-[9.5px] opacity-90 font-normal mt-0.5">
-                          {ev.level.hint === 'higher' ? '⬇️ Más honda' : '⬆️ Más arriba'}
+                          {ev.level.hint === 'higher' ? '⬇️ Más profunda' : '⬆️ Más superficial'}
                         </span>
                       )}
                     </div>
 
                     {/* Alcaldía */}
-                    <div
-                      className={`rounded-lg border px-1.5 py-2 flex items-center justify-center text-center font-bold leading-tight shadow-2xs ${cellBg(ev.boroughs)}`}
-                    >
+                    <div className={`${cell} ${cellBg(ev.boroughs)}`}>
+                      <span className={label}>Alcaldía</span>
                       <span className="line-clamp-3">{ev.station.boroughs.join(' / ')}</span>
                     </div>
 
                     {/* Año */}
-                    <div
-                      className={`rounded-lg border px-1 py-2 flex flex-col items-center justify-center font-mono font-bold shadow-2xs ${cellBg(ev.year.status)}`}
-                    >
+                    <div className={`${cell} font-mono ${cellBg(ev.year.status)}`}>
+                      <span className={`${label} font-sans`}>Año</span>
                       <span>{ev.station.year}</span>
                       {yearArrow && <span className="text-[10px] leading-none mt-0.5">{yearArrow}</span>}
                     </div>
 
-                    {/* Popularidad / Afluencia */}
-                    <div
-                      className={`rounded-lg border px-1.5 py-2 flex flex-col items-center justify-center text-center font-bold leading-tight shadow-2xs ${cellBg(ev.popularity.status)}`}
-                    >
+                    {/* Afluencia */}
+                    <div className={`${cell} ${cellBg(ev.popularity.status)}`}>
+                      <span className={label}>Afluencia</span>
                       <span>{ev.station.popularityTier}</span>
                       <span className="font-mono text-[9.5px] opacity-90 mt-0.5">
                         #{ev.station.ridershipRank}
@@ -777,19 +827,18 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog }) => 
                       </span>
                     </div>
 
-                    {/* Dirección y distancia */}
-                    <div
-                      className={`rounded-lg border px-1 py-2 flex flex-col items-center justify-center font-mono font-bold leading-tight shadow-2xs ${cellBg(ev.distanceStatus)}`}
-                    >
+                    {/* Rumbo y distancia */}
+                    <div className={`${cell} font-mono ${cellBg(ev.distanceStatus)}`}>
+                      <span className={`${label} font-sans`}>Rumbo</span>
                       <span className="text-sm leading-none">{ev.compassArrow}</span>
                       <span className="text-[9.5px] mt-0.5">
                         {ev.isWin ? 'AQUÍ' : `${ev.distanceKm}km ${ev.compassLabel}`}
                       </span>
                     </div>
                   </div>
-                );
-              })}
-            </div>
+                </div>
+              );
+            })}
           </div>
         ) : (
           /* Modo Radar: compacto y súper limpio */
@@ -839,6 +888,10 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog }) => 
         )}
         </div>
       </main>
+
+      {showNextGame && (
+        <NextGameModal currentGameId={config.id} onClose={() => setShowNextGame(false)} />
+      )}
 
       {/* Modal de instrucciones (ambos modos al entrar -> personalizado al elegir modo) */}
       {showHelp && (
@@ -902,7 +955,7 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog }) => 
                   >
                     <div className="font-bold text-stone-900 flex items-center justify-between">
                       <span>🧭 2. Radar</span>
-                      <span className="text-[10px] text-[#EA580C] uppercase">6 intentos →</span>
+                      <span className="text-[10px] text-[#EA580C] uppercase">{METRO_RADAR_MAX_GUESSES} intentos →</span>
                     </div>
                     <p className="text-stone-600 mt-0.5 leading-snug">
                       Sin tabla: guíate solo por la <strong>distancia en km</strong> y la{' '}
@@ -972,15 +1025,15 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog }) => 
               <>
                 <p className="text-stone-600 leading-relaxed mb-3">
                   Tienes <strong>{METRO_CLASSIC_MAX_GUESSES} intentos</strong> para descubrir la
-                  estación del día usando 6 pistas por fila:
+                  estación secreta usando 6 pistas por fila:
                 </p>
                 <ul className="space-y-1.5 mb-3.5 bg-stone-50 border border-stone-100 rounded-lg p-3 text-[11px] text-stone-700">
                   <li>
                     <strong>Línea(s):</strong> 🟩 exactas · 🟨 comparten línea de transbordo.
                   </li>
                   <li>
-                    <strong>Nivel:</strong> Elevada → Superficial → Subterránea → Túnel profundo
-                    (⬇️ más honda / ⬆️ más arriba).
+                    <strong>Profundidad:</strong> Elevada → Superficial → Subterránea → Túnel
+                    profundo (⬇️ más profunda / ⬆️ más superficial).
                   </li>
                   <li>
                     <strong>Año:</strong> 🟨 a ±5 años (⬆️ más nueva / ⬇️ más antigua).

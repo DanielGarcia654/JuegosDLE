@@ -1,0 +1,109 @@
+---
+import InfoPage from '../layouts/InfoPage.astro';
+import { SITIO_INFO } from '../../configuracion/sitio';
+
+const mail = (subject: string) =>
+  `mailto:${SITIO_INFO.contactEmail}?subject=${encodeURIComponent(`[JuegosDLE] ${subject}`)}`;
+const topics = [
+  {
+    icon: '💊',
+    title: 'Reportar un precio o producto',
+    text: 'Un precio desactualizado, un producto repetido o con nombre incorrecto en Simidle.',
+    subject: 'Reporte de precio o producto (Simidle)',
+  },
+  {
+    icon: '🚇',
+    title: 'Corregir un dato del Metro',
+    text: 'Una estación con línea, año, alcaldía o afluencia equivocados en Metrodle.',
+    subject: 'Corrección de estación (Metrodle)',
+  },
+  {
+    icon: '🐞',
+    title: 'Avisar de un error del sitio',
+    text: 'Algo no carga o se ve mal. Indica tu celular o navegador para reproducirlo.',
+    subject: 'Error técnico',
+  },
+  {
+    icon: '💡',
+    title: 'Sugerir un juego o mejora',
+    text: 'Ideas de nuevos juegos, modos o temas para la suite.',
+    subject: 'Sugerencia',
+  },
+  {
+    icon: '🛡️',
+    title: 'Privacidad, derechos ARCO o retiro de contenido',
+    text: 'Solicitudes sobre tus datos o petición de retirar algún contenido.',
+    subject: 'Privacidad / retiro de contenido',
+  },
+];
+---
+
+<InfoPage
+  title={`Contacto | ${SITIO_INFO.suiteName}`}
+  description="Contacta al autor de JuegosDLE para reportar precios o datos del Metro, sugerir juegos, avisar de errores o solicitar el retiro de contenido."
+  heading="Contacto"
+  subtitle={`Escríbele directamente al autor de ${SITIO_INFO.suiteName}`}
+  canonicalPath="/contacto"
+>
+  <section class="space-y-3">
+    <p>
+      Leemos todos los mensajes. Elige el tema para abrir tu correo con el asunto ya escrito, o
+      escribe directamente a:
+    </p>
+    <div class="bg-stone-50 border border-stone-200 rounded-lg px-4 py-3 text-sm">
+      <span class="text-stone-600">Correo de contacto: </span>
+      <a
+        href={`mailto:${SITIO_INFO.contactEmail}`}
+        class="font-mono font-bold text-stone-900 underline break-all"
+      >
+        {SITIO_INFO.contactEmail}
+      </a>
+    </div>
+    <p class="text-xs text-stone-500">
+      Respondemos en un plazo aproximado de 3 a 5 días hábiles. Escribe en español o inglés.
+    </p>
+  </section>
+
+  <section class="space-y-2">
+    <h2 class="font-display text-base font-bold uppercase text-stone-900">¿Sobre qué quieres escribir?</h2>
+    <ul class="grid gap-2.5">
+      {
+        topics.map((t) => (
+          <li>
+            <a
+              href={mail(t.subject)}
+              class="flex items-start gap-3 rounded-lg border border-stone-200 bg-white p-3 hover:bg-stone-50 transition-colors"
+            >
+              <span class="text-xl" aria-hidden="true">{t.icon}</span>
+              <span>
+                <span class="block font-bold text-stone-900">{t.title}</span>
+                <span class="block text-xs text-stone-600">{t.text}</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="space-y-2">
+    <h2 class="font-display text-base font-bold uppercase text-stone-900">Qué incluir en tu mensaje</h2>
+    <ul class="list-disc pl-5 space-y-1">
+      <li>El nombre del producto o la estación, y qué dato crees que está mal.</li>
+      <li>Una fuente pública si la tienes (enlace o captura).</li>
+      <li>Si es un error del sitio: tu dispositivo, navegador y qué estabas haciendo.</li>
+    </ul>
+    <p class="text-xs text-stone-500">
+      Solo usamos tu correo para responderte. No lo compartimos ni lo agregamos a listas; consulta la{' '}
+      <a href="/privacidad" class="underline font-bold">Política de privacidad</a>.
+    </p>
+  </section>
+
+  <section class="space-y-1">
+    <h2 class="font-display text-base font-bold uppercase text-stone-900">Quién responde</h2>
+    <p>
+      {SITIO_INFO.authorName}, autor y responsable del sitio ({SITIO_INFO.country}). Conoce más
+      del proyecto en <a href="/acerca" class="underline font-bold">Acerca de</a>.
+    </p>
+  </section>
+</InfoPage>

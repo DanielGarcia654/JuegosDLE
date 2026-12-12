@@ -1,0 +1,106 @@
+---
+import InfoPage from '../layouts/InfoPage.astro';
+import { SITIO_INFO } from '../../configuracion/sitio';
+import { loadPriceCatalog } from '../../configuracion/loadCatalog';
+import { formatMxn } from '../engines/price-dle/gameLogic';
+
+const catalog = loadPriceCatalog('simidle');
+const h2 = 'font-display text-base font-bold uppercase text-stone-900';
+const groups = new Map<string, number[]>();
+for (const item of catalog.items) {
+  groups.set(item.category, [...(groups.get(item.category) ?? []), item.price]);
+}
+const rows = [...groups.entries()]
+  .map(([name, prices]) => ({
+    name,
+    count: prices.length,
+    min: Math.min(...prices),
+    max: Math.max(...prices),
+    avg: prices.reduce((a, b) => a + b, 0) / prices.length,
+  }))
+  .sort((a, b) => b.count - a.count);
+const prices = catalog.items.map((i) => i.price).sort((a, b) => a - b);
+const median = prices[Math.floor(prices.length / 2)];
+const under50 = prices.filter((p) => p <= 50).length;
+const over300 = prices.filter((p) => p > 300).length;
+---
+
+<InfoPage
+  title={`Guía de precios de farmacia en México: rangos por categoría | ${SITIO_INFO.suiteName}`}
+  description={`Rangos de precios en MXN de ${catalog.totalItems} productos cotidianos de farmacia y cuidado personal, y consejos para adivinar el precio en Simidle.`}
+  heading="Guía de precios para Simidle"
+  subtitle={`Rangos reales del catálogo · Actualizado el ${SITIO_INFO.lastUpdated}`}
+  canonicalPath="/guia-precios"
+>
+  <section class="space-y-2">
+    <p>
+      En <a href="/simidle" class="underline font-bold">Simidle</a> adivinas el precio en pesos
+      mexicanos de productos cotidianos. Esta guía resume el catálogo de{' '}
+      <strong>{catalog.totalItems} productos</strong> para que tengas una idea de qué rango esperar
+      en cada categoría. La mitad de los productos cuesta menos de <strong>{formatMxn(median)}</strong>;{' '}
+      {under50} cuestan 50 pesos o menos y {over300} superan los 300 pesos.
+    </p>
+  </section>
+
+  <section class="space-y-2">
+    <h2 class={h2}>Precios por categoría</h2>
+    <div class="overflow-x-auto">
+      <table class="w-full text-xs border-collapse">
+        <thead>
+          <tr class="text-left text-stone-500 border-b border-stone-200">
+            <th class="py-1.5 pr-2">Categoría</th>
+            <th class="py-1.5 pr-2 text-right">Productos</th>
+            <th class="py-1.5 pr-2 text-right">Mínimo</th>
+            <th class="py-1.5 pr-2 text-right">Promedio</th>
+            <th class="py-1.5 text-right">Máximo</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            rows.map((r) => (
+              <tr class="border-b border-stone-100">
+                <td class="py-1.5 pr-2 font-semibold">{r.name}</td>
+                <td class="py-1.5 pr-2 text-right font-mono">{r.count}</td>
+                <td class="py-1.5 pr-2 text-right font-mono">{formatMxn(r.min)}</td>
+                <td class="py-1.5 pr-2 text-right font-mono">{formatMxn(Math.round(r.avg))}</td>
+                <td class="py-1.5 text-right font-mono">{formatMxn(r.max)}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="space-y-2">
+    <h2 class={h2}>Cómo adivinar mejor</h2>
+    <ul class="list-disc pl-5 space-y-1.5">
+      <li>
+        <strong>Fíjate en el contenido.</strong> Una presentación de 100 tabletas casi siempre cuesta
+        más que una de 10, pero no proporcionalmente: los envases grandes salen más baratos por pieza.
+      </li>
+      <li>
+        <strong>Ubica la categoría.</strong> Los rehidratantes rondan precios bajos; los suplementos
+        y productos para deportistas tienen los rangos más amplios.
+      </li>
+      <li>
+        <strong>Usa las flechas.</strong> Tras cada intento sabes si el precio real es mayor o menor:
+        parte del promedio de la categoría y acércate por mitades.
+      </li>
+      <li>
+        <strong>Recuerda el Lunes.</strong> En Modo Mostrador también se muestra el precio con el
+        descuento de lunes, así practicas calcular el ahorro.
+      </li>
+    </ul>
+  </section>
+
+  <section class="space-y-1 text-xs text-stone-500">
+    <h2 class="font-bold uppercase text-stone-600">Sobre estos precios</h2>
+    <p>
+      Son valores de referencia tomados de catálogos públicos en MXN y pueden variar por sucursal,
+      región o promoción. Este sitio no vende productos y no tiene afiliación con ninguna cadena.
+      Consulta el <a href="/aviso-legal" class="underline font-bold">Aviso legal</a> o reporta un
+      precio en <a href="/contacto" class="underline font-bold">Contacto</a>.
+    </p>
+  </section>
+</InfoPage>

@@ -1,0 +1,71 @@
+# CONTEXT — JuegosDLE
+
+Estado y arquitectura del proyecto, para retomarlo sin releer todo. Última actualización: 2026-12-12.
+
+## Qué es
+Suite de juegos de adivinanza estilo Wordle ("-dle"), en español, hechos en México. Sitio estático en **juegosdle.app**, gratis, sin cuentas; el progreso vive en `localStorage`. Se monetiza con **Google AdSense** (cuenta `ca-pub-3926981460438591`, **en revisión** desde dic 2026).
+Autor: Daniel García. Contacto público: ver `Motor/configuracion/sitio.ts`.
+
+| Juego | Ruta | Motor | Estado |
+|---|---|---|---|
+| Simidle (precio en MXN de productos de farmacia) | `/simidle` | `price-dle` | activo |
+| Metrodle (estaciones del Metro CDMX) | `/metrodle` | `attribute-dle` | activo |
+| Medicdle, 3Bdle | — | — | `coming-soon` (solo en config) |
+
+## Estructura
+```
+Motor/                  App Astro 5 + React 19 + Tailwind 4 (se despliega desde Motor/dist)
+  configuracion/        juegos.ts (registro de juegos), sitio.ts (dominio, email, AdSense, fechas),
+                        types.ts, loadCatalog.ts (carga catálogos JSON)
+  src/layouts/          BaseLayout (head, footer, bloque "Más juegos"), InfoPage (páginas de texto)
+  src/pages/            index (portal), simidle, metrodle, acerca, contacto, guia-metro,
+                        guia-precios, privacidad, aviso-legal, 404
+  src/components/       AdSlot, MoreGames, SeoSection de cada juego (texto + FAQ + JSON-LD)
+  src/engines/
+    price-dle/          Simidle: PriceDleApp, ClassicMode, CheckoutMode, gameLogic.ts
+    attribute-dle/      Metrodle: MetrodleApp (1 archivo grande), metroLogic.ts, IconReveal,
+                        HeatMap, StationGuide, stationIcons.js (dibujos propios)
+    shared/             randomSeed.ts, NextGameModal, NextGameCard
+  public/               ads.txt, robots.txt, sitemap.xml (a mano), verificación de Google
+Simidle/ Metrodle/ Medicdle/   data/ (catálogos JSON) + scripts/ de ingesta
+Promo/                  carteles/QR/hojas B/N para stickers
+wrangler.jsonc          Cloudflare, sirve ./Motor/dist
+```
+
+## Comandos
+Estando en `Motor/`. **No usar `npx astro`** (la carpeta raíz se llama `-dles`, el guion rompe npx):
+- `node node_modules/astro/astro.js build` · `... preview --port 4399`
+- `node node_modules/typescript/bin/tsc --noEmit -p .` (typecheck)
+
+## Reglas de juego (Metrodle)
+Modos y intentos: Clásico 6, Radar 6, Papa caliente 6, Difuso 5 (constantes `METRO_*_MAX_GUESSES` en `metroLogic.ts`).
+- Clásico: 6 pistas por intento (línea, profundidad, alcaldía, año, afluencia, rumbo). Tabla = tarjeta con nombre + 6 casillas iguales (3×2 en celular, 6×1 desde `sm`).
+- Difuso: dibujo pixelado; color de la línea desde el 4.º intento (`COLOR_FROM_MISSES` en `IconReveal.tsx`), nítido solo en el 5.º, alcaldía como pista final.
+- Texto: usar "profundidad" / "más profunda", nunca "honda".
+- Simidle: Clásico 6 intentos (`configuracion/juegos.ts`), Mostrador 5 rondas.
+
+## Aleatoriedad (decisión importante)
+**Ya no hay reto diario compartido.** Cada visita sortea una semilla con `crypto.getRandomValues` (`shared/randomSeed.ts`).
+- Sin progreso del día → recargar cambia la respuesta.
+- En el primer intento se guarda `seed` + `exclude` en el estado del día (`<juego>:day:<fecha>`), así recargar a media partida conserva la respuesta.
+- `exclude` = snapshot de las últimas 40 respuestas vistas (`<juego>:recent:v1`), exclusión "suave" (se ignora si el pool queda < 20).
+- Progreso guardado antes de este cambio (sin `seed`) usa la fecha como semilla.
+- Estadísticas y rachas siguen contándose por día (zona `America/Mexico_City`).
+- Antes de hidratar, la semilla inicial es la fecha (para que SSR coincida); el Difuso muestra un placeholder hasta hidratar.
+
+## Navegación / monetización
+- Fin de partida: `NextGameCard` (botón grande al otro juego) y `NextGameModal` (una vez por juego y día, ~1.6 s después de terminar).
+- `BaseLayout` agrega `MoreGames` en páginas de juego; el footer enlaza Inicio, juegos, Acerca, Contacto, Privacidad, Aviso legal.
+- `/` es un portal (ya no duplica Simidle). Las guías se generan en build con los datos de los catálogos.
+- Anuncios: `AdSlot` al final de cada juego (slots en `sitio.ts`). No hay anuncios en portal ni páginas informativas.
+
+## Contenido y políticas (AdSense)
+Familiar: sin contenido adulto, violencia ni odio; el catálogo de Simidle ya excluye salud sexual y no tiene productos con receta. Datos de Metro: Wikipedia es (CC BY-SA 4.0). Sin afiliación con Farmacias Similares ni el STC (Aviso legal). Dibujos del Difuso son propios.
+
+## Pendiente / ideas
+- Esperar resultado de AdSense; si piden más contenido, sumar artículos (ahora solo 2 guías).
+- Añadir `og:image`; medir PageSpeed con el sitio publicado.
+- Mantener `sitemap.xml` y `lastUpdated` / `lastUpdatedIso` en `sitio.ts` al publicar cambios.
+- Confirmar con el autor el plazo de respuesta mostrado en `/contacto` (3 a 5 días hábiles).
+- Medicdle y 3Bdle: solo placeholders.
+- Cambios de la sesión del 2026-12-12 sin commit al momento de escribir esto.

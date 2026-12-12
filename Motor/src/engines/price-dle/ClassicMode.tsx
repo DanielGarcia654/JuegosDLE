@@ -1,4 +1,5 @@
 import React, { useRef, useState } from 'react';
+import { NextGameCard } from '../shared/NextGameCard';
 import type { GameConfig, PriceItem } from '../../../configuracion/types';
 import {
   buildClassicShareText,
@@ -251,6 +252,8 @@ export const ClassicMode: React.FC<ClassicModeProps> = ({
             >
               Ir a Modo Mostrador (5) →
             </button>
+
+            <NextGameCard currentGameId={config.id} />
 
             <div className="pt-2.5 border-t border-slate-100 space-y-1.5">
               {!isPractice && (

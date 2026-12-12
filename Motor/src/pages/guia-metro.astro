@@ -1,0 +1,174 @@
+---
+import InfoPage from '../layouts/InfoPage.astro';
+import { SITIO_INFO } from '../../configuracion/sitio';
+import { loadMetroCatalog } from '../../configuracion/loadCatalog';
+
+const catalog = loadMetroCatalog();
+const stations = catalog.stations;
+const fmt = (n: number) => n.toLocaleString('es-MX');
+const h2 = 'font-display text-base font-bold uppercase text-stone-900';
+
+const lines = Object.values(catalog.lineMeta).map((meta) => {
+  const own = stations.filter((s) => s.lines.includes(meta.id));
+  return {
+    meta,
+    count: own.length,
+    opened: Math.min(...own.map((s) => s.year)),
+    transfers: own.filter((s) => s.isTransfer).length,
+  };
+});
+const busiest = [...stations].sort((a, b) => a.ridershipRank - b.ridershipRank).slice(0, 10);
+const levels = ['Elevada', 'Superficial', 'Subterránea', 'Túnel profundo'].map((name) => ({
+  name,
+  count: stations.filter((s) => s.primaryLevel === name).length,
+}));
+const levelHelp: Record<string, string> = {
+  Elevada: 'Va sobre un viaducto o puente, por encima de la calle.',
+  Superficial: 'Está al nivel del suelo, como parte del Metro que corre a cielo abierto.',
+  Subterránea: 'Está bajo la calle, a poca profundidad, y suele construirse abriendo zanja.',
+  'Túnel profundo': 'Está excavada muy abajo, con túneles que cruzan zonas difíciles o por debajo de otras líneas.',
+};
+const boroughs = new Map<string, number>();
+for (const s of stations) for (const b of s.boroughs) boroughs.set(b, (boroughs.get(b) ?? 0) + 1);
+const topBoroughs = [...boroughs.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5);
+const transfers = stations.filter((s) => s.isTransfer).length;
+---
+
+<InfoPage
+  title={`Guía del Metro CDMX: líneas, profundidad y estaciones más concurridas | ${SITIO_INFO.suiteName}`}
+  description={`Datos del Metro de la Ciudad de México: ${catalog.totalStations} estaciones, líneas, tipos de profundidad, estaciones más concurridas y consejos para ganar en Metrodle.`}
+  heading="Guía del Metro CDMX"
+  subtitle={`Datos que te ayudan a ganar en Metrodle · Actualizado el ${SITIO_INFO.lastUpdated}`}
+  canonicalPath="/guia-metro"
+>
+  <section class="space-y-2">
+    <p>
+      La red del Metro de la Ciudad de México que usamos en <a href="/metrodle" class="underline font-bold">Metrodle</a> tiene{' '}
+      <strong>{catalog.totalStations} estaciones físicas</strong> repartidas en 12 líneas, de las
+      cuales <strong>{transfers}</strong> son de transbordo. Esta guía resume los datos que más
+      sirven para deducir una estación: la línea, la profundidad, la alcaldía, el año de apertura y
+      la afluencia.
+    </p>
+  </section>
+
+  <section class="space-y-2">
+    <h2 class={h2}>Las 12 líneas</h2>
+    <div class="overflow-x-auto">
+      <table class="w-full text-xs border-collapse">
+        <thead>
+          <tr class="text-left text-stone-500 border-b border-stone-200">
+            <th class="py-1.5 pr-2">Línea</th>
+            <th class="py-1.5 pr-2 text-right">Estaciones</th>
+            <th class="py-1.5 pr-2 text-right">Transbordos</th>
+            <th class="py-1.5 text-right">Primera estación</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            lines.map(({ meta, count, opened, transfers: t }) => (
+              <tr class="border-b border-stone-100">
+                <td class="py-1.5 pr-2">
+                  <span
+                    class="inline-block rounded px-2 py-0.5 font-bold"
+                    style={`background-color:${meta.color};color:${meta.textColor}`}
+                  >
+                    {meta.name}
+                  </span>
+                </td>
+                <td class="py-1.5 pr-2 text-right font-mono">{count}</td>
+                <td class="py-1.5 pr-2 text-right font-mono">{t}</td>
+                <td class="py-1.5 text-right font-mono">{opened}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="text-xs text-stone-500">
+      Una estación de transbordo se cuenta en cada una de sus líneas, por eso la suma de la columna
+      es mayor que el total de estaciones físicas.
+    </p>
+  </section>
+
+  <section class="space-y-2">
+    <h2 class={h2}>Tipos de profundidad</h2>
+    <p>La pista «Profundidad» de Metrodle compara cuatro niveles, de arriba hacia abajo:</p>
+    <ul class="space-y-1.5">
+      {
+        levels.map((l) => (
+          <li class="rounded-lg border border-stone-200 bg-stone-50 p-2.5">
+            <strong>{l.name}</strong> · {l.count} estaciones
+            <span class="block text-xs text-stone-600">{levelHelp[l.name]}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="space-y-2">
+    <h2 class={h2}>Las 10 estaciones más concurridas</h2>
+    <p class="text-xs text-stone-500">Afluencia anual de pasajeros, según los datos del catálogo.</p>
+    <ol class="space-y-1">
+      {
+        busiest.map((s, i) => (
+          <li class="flex items-baseline justify-between gap-2 border-b border-stone-100 py-1">
+            <span>
+              <span class="font-mono text-xs text-stone-400 mr-1.5">{i + 1}.</span>
+              <strong>{s.name}</strong>
+              <span class="text-xs text-stone-500"> · Línea {s.lines.join(', ')}</span>
+            </span>
+            <span class="font-mono text-xs shrink-0">{fmt(s.annualRidership)}</span>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="space-y-2">
+    <h2 class={h2}>Alcaldías con más estaciones</h2>
+    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+      {
+        topBoroughs.map(([name, n]) => (
+          <li class="flex justify-between rounded-lg border border-stone-200 px-3 py-1.5">
+            <span>{name}</span>
+            <span class="font-mono text-xs">{n}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="space-y-2">
+    <h2 class={h2}>Consejos para ganar</h2>
+    <ul class="list-disc pl-5 space-y-1.5">
+      <li>
+        <strong>Empieza con una estación de transbordo.</strong> Muestra varias líneas a la vez y
+        descarta muchas opciones en un solo intento.
+      </li>
+      <li>
+        <strong>Usa la profundidad para filtrar.</strong> Si la pista dice «más superficial», baja
+        la lista de las estaciones profundas.
+      </li>
+      <li>
+        <strong>El año cuenta la historia de la red.</strong> Las estaciones de una misma línea
+        suelen abrir juntas, así que un año cercano apunta a la misma línea.
+      </li>
+      <li>
+        <strong>En Radar y Papa caliente piensa en el mapa.</strong> Compara la distancia entre tus
+        intentos y avanza en la dirección que te acerque.
+      </li>
+    </ul>
+    <p>
+      ¿Listo? <a href="/metrodle" class="underline font-bold">Juega Metrodle</a>.
+    </p>
+  </section>
+
+  <section class="space-y-1 text-xs text-stone-500">
+    <h2 class="font-bold uppercase text-stone-600">Fuente de los datos</h2>
+    <p>
+      Wikipedia en español (CC BY-SA 4.0), que cita cifras del Sistema de Transporte Colectivo.
+      Proyecto independiente, sin afiliación con el STC Metro CDMX. Si ves algún dato por corregir,
+      avísanos en <a href="/contacto" class="underline font-bold">Contacto</a>.
+    </p>
+  </section>
+</InfoPage>

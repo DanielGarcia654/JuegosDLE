@@ -1,4 +1,5 @@
 import React, { useRef, useState } from 'react';
+import { NextGameCard } from '../shared/NextGameCard';
 import type { GameConfig, PriceItem } from '../../../configuracion/types';
 import {
   buildCheckoutShareText,
@@ -351,6 +352,8 @@ export const CheckoutMode: React.FC<CheckoutModeProps> = ({
               >
                 Ir a Modo Clásico →
               </button>
+
+              <NextGameCard currentGameId={config.id} />
 
               <div className="pt-2.5 border-t border-slate-100 space-y-1.5">
                 {!isPractice && (

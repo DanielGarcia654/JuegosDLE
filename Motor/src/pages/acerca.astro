@@ -1,93 +1,124 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import InfoPage from '../layouts/InfoPage.astro';
 import { SITIO_INFO } from '../../configuracion/sitio';
+import { LISTA_JUEGOS } from '../../configuracion/juegos';
+import { loadMetroCatalog, loadPriceCatalog } from '../../configuracion/loadCatalog';
+
+const metro = loadMetroCatalog();
+const simi = loadPriceCatalog('simidle');
+const h2 = 'font-display text-base font-bold uppercase text-stone-900';
 ---
 
-<BaseLayout
-  title={`Acerca y Contacto | ${SITIO_INFO.suiteName}`}
-  description="Información sobre Simidle, Metrodle, la suite de juegos diarios JuegosDLE y contacto con el autor."
+<InfoPage
+  title={`Acerca de ${SITIO_INFO.suiteName} | Quiénes somos y cómo funcionan los juegos`}
+  description="Conoce JuegosDLE: juegos gratuitos de adivinanza hechos en México, cómo se crean, de dónde salen los datos y cuál es nuestra política de contenido."
+  heading={`Acerca de ${SITIO_INFO.suiteName}`}
+  subtitle={`Juegos de adivinanza gratuitos hechos en ${SITIO_INFO.country} · Actualizado el ${SITIO_INFO.lastUpdated}`}
+  canonicalPath="/acerca"
 >
-  <main class="w-full max-w-2xl mx-auto px-4 py-8">
-    <div class="mb-4">
-      <a
-        data-back
-        href="/"
-        class="inline-flex items-center gap-1.5 text-xs font-bold text-stone-700 hover:text-stone-950 transition-colors"
-      >
-        ← Volver al inicio
-      </a>
-    </div>
+  <section class="space-y-2">
+    <h2 class={h2}>Qué es JuegosDLE</h2>
+    <p>
+      <strong>{SITIO_INFO.suiteName}</strong> es una colección de juegos de adivinanza gratuitos, en
+      español, inspirados en el formato <em>-dle</em> (como Wordle): partidas cortas, pistas
+      después de cada intento y ganas de volver a jugar. Cada juego toma un tema de la vida cotidiana
+      en México y lo convierte en un reto para probar tu intuición.
+    </p>
+    <p>
+      No necesitas cuenta ni instalar nada: se juega desde el navegador del celular o la
+      computadora, y tu progreso se guarda en tu propio dispositivo.
+    </p>
+  </section>
 
-    <article class="animate-reveal bg-white rounded-xl border border-stone-200 shadow-sm p-6 sm:p-8 space-y-6 text-sm text-stone-700 leading-relaxed">
-      <header class="border-b border-stone-100 pb-4">
-        <h1 class="font-display text-2xl sm:text-3xl font-bold uppercase text-stone-900">
-          Acerca de {SITIO_INFO.suiteName} y Contacto
-        </h1>
-        <p class="text-xs text-stone-400 mt-1">
-          Juegos diarios tropicalizados para {SITIO_INFO.country} y Latinoamérica
-        </p>
-      </header>
+  <section class="space-y-3">
+    <h2 class={h2}>Nuestros juegos</h2>
+    <ul class="space-y-3">
+      {
+        LISTA_JUEGOS.filter((g) => g.status === 'active').map((g) => (
+          <li class="rounded-lg border border-stone-200 bg-stone-50 p-3">
+            <a href={`/${g.slug}`} class="font-bold underline text-stone-900">
+              {g.emoji} {g.name}
+            </a>
+            <p class="mt-1 text-xs">{g.tagline}</p>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="text-xs text-stone-500">
+      En desarrollo: {LISTA_JUEGOS.filter((g) => g.status !== 'active').map((g) => `${g.emoji} ${g.name}`).join(' · ')}.
+    </p>
+  </section>
 
-      <section class="space-y-2">
-        <h2 class="font-display text-base font-bold uppercase text-stone-900">
-          ¿Qué es Simidle?
-        </h2>
-        <p>
-          <strong>Simidle</strong> es un juego diario gratuito estilo <em>-dle</em> donde pones a
-          prueba tu intuición tratando de adivinar cuánto cuestan en pesos mexicanos (MXN) distintos
-          productos cotidianos de farmacia, botiquín y souvenirs icónicos. Cada día a medianoche
-          (hora del Centro de México) se libera un nuevo reto igual para todos.
-        </p>
-        <p>
-          Forma parte de la suite <strong>{SITIO_INFO.suiteName}</strong>, pensada para reunir retos
-          rápidos y divertidos inspirados en la cultura cotidiana de México y LATAM.
-        </p>
-      </section>
+  <section class="space-y-2">
+    <h2 class={h2}>Cómo se crean los retos</h2>
+    <p>
+      Cada vez que empiezas una partida, el juego sortea una respuesta al azar en tu dispositivo
+      (una estación del Metro o un producto del catálogo). Se evitan las respuestas que viste hace
+      poco para que no se repitan, y si ya hiciste un intento, recargar la página no cambia la
+      respuesta. Las estadísticas y rachas se cuentan por día en horario del Centro de México.
+    </p>
+    <ul class="list-disc pl-5 space-y-1">
+      <li>
+        <strong>Metrodle</strong> usa {metro.totalStations} estaciones físicas de las 12 líneas del
+        Metro de la Ciudad de México, con cuatro modos: Clásico, Radar, Papa caliente y Difuso.
+      </li>
+      <li>
+        <strong>Simidle</strong> usa un catálogo de {simi.totalItems} productos cotidianos con precio
+        en pesos mexicanos, con dos modos: Clásico y Mostrador.
+      </li>
+    </ul>
+  </section>
 
-      <section class="space-y-2">
-        <h2 class="font-display text-base font-bold uppercase text-stone-900">
-          ¿Qué es Metrodle?
-        </h2>
-        <p>
-          <a href="/metrodle" class="font-bold underline">Metrodle</a> es el reto diario para adivinar
-          una estación del Metro de la Ciudad de México, por sus características (modo Clásico) o por
-          distancia y rumbo (modo Radar). Los datos provienen de Wikipedia en español (CC BY-SA 4.0).
-        </p>
-      </section>
+  <section class="space-y-2">
+    <h2 class={h2}>De dónde salen los datos</h2>
+    <p>
+      Los datos del Metro (líneas, año de apertura, profundidad, alcaldía y afluencia anual)
+      provienen de Wikipedia en español, con licencia CC BY-SA 4.0, que a su vez cita cifras del
+      Sistema de Transporte Colectivo. Los precios de Simidle se toman de catálogos públicos y se
+      revisan periódicamente; son valores de referencia y pueden diferir de los de una sucursal.
+      Los dibujos del modo Difuso son ilustraciones propias, no los íconos oficiales.
+    </p>
+  </section>
 
-      <section class="space-y-2">
-        <h2 class="font-display text-base font-bold uppercase text-stone-900">
-          Simidle: catálogo y precios
-        </h2>
-        <p>
-          Los precios mostrados se obtienen periódicamente de catálogos públicos con fines
-          exclusivamente recreativos y pueden cambiar con el tiempo, corresponder a promociones
-          temporales o variar según la sucursal. No vendemos ningún producto ni estamos afiliados a
-          las marcas exhibidas.
-        </p>
-      </section>
+  <section class="space-y-2">
+    <h2 class={h2}>Política de contenido</h2>
+    <p>
+      Los juegos están pensados para todo público. No incluimos contenido para adultos, violencia,
+      discurso de odio ni productos restringidos; el catálogo de Simidle se limita a artículos
+      cotidianos de farmacia, cuidado personal y souvenirs. No vendemos nada ni pedimos datos
+      personales para jugar.
+    </p>
+  </section>
 
-      <section class="space-y-2">
-        <h2 class="font-display text-base font-bold uppercase text-stone-900">
-          Autor y contacto
-        </h2>
-        <p>
-          Proyecto creado y mantenido por <strong>{SITIO_INFO.authorName}</strong> (autor).
-        </p>
-        <p>
-          Para reportar un precio o dato desactualizado, sugerir nuevos productos, proponer colaboraciones
-          o solicitar el retiro de algún contenido, escribe a:
-        </p>
-        <div class="bg-stone-50 border border-stone-200 rounded-lg px-4 py-3 text-xs">
-          <span class="text-stone-600">Correo de contacto: </span>
-          <a
-            href={`mailto:${SITIO_INFO.contactEmail}`}
-            class="font-mono font-bold text-stone-900 underline hover:text-stone-950"
-          >
-            {SITIO_INFO.contactEmail}
-          </a>
-        </div>
-      </section>
-    </article>
-  </main>
-</BaseLayout>
+  <section class="space-y-2">
+    <h2 class={h2}>Independencia y no afiliación</h2>
+    <p>
+      JuegosDLE es un proyecto independiente de entretenimiento. No tiene relación, patrocinio ni
+      aval de Farmacias Similares, del STC Metro CDMX ni de ninguna marca mencionada. Los nombres se
+      usan solo para identificar el tema del juego. Más detalles en el{' '}
+      <a href="/aviso-legal" class="underline font-bold">Aviso legal</a>.
+    </p>
+  </section>
+
+  <section class="space-y-2">
+    <h2 class={h2}>Publicidad y financiamiento</h2>
+    <p>
+      El sitio es gratuito y se sostiene con anuncios de Google AdSense. Los anuncios se muestran
+      separados del juego y nunca interrumpen una partida. Cómo se usan las cookies y los datos está
+      explicado en la <a href="/privacidad" class="underline font-bold">Política de privacidad</a>.
+    </p>
+  </section>
+
+  <section class="space-y-2">
+    <h2 class={h2}>Quién está detrás</h2>
+    <p>
+      Creado y mantenido por <strong>{SITIO_INFO.authorName}</strong>, desde {SITIO_INFO.country}.
+      Corregimos datos, añadimos productos y estaciones, y publicamos mejoras de forma continua; la
+      fecha de la última revisión de esta página aparece arriba.
+    </p>
+    <p>
+      ¿Encontraste un error o tienes una idea?{' '}
+      <a href="/contacto" class="underline font-bold">Escríbenos desde la página de Contacto</a>.
+    </p>
+  </section>
+</InfoPage>

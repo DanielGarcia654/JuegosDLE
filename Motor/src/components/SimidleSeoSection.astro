@@ -15,7 +15,7 @@ const schemaData = {
   inLanguage: 'es-MX',
   isAccessibleForFree: true,
   description:
-    'Juego diario gratuito en español donde adivinas el precio real en pesos mexicanos (MXN) de productos cotidianos de farmacia, botiquín y souvenirs.',
+    'Juego gratuito en español donde adivinas el precio real en pesos mexicanos (MXN) de productos cotidianos de farmacia, botiquín y souvenirs.',
 };
 ---
 
@@ -32,8 +32,8 @@ const schemaData = {
         ¿Qué es Simidle?
       </h2>
       <p>
-        <strong>Simidle</strong> es el juego diario mexicano de precios en{' '}
-        <strong>pesos mexicanos (MXN)</strong> inspirado en los clásicos <em>-dle</em>. Cada día
+        <strong>Simidle</strong> es el juego mexicano de precios en{' '}
+        <strong>pesos mexicanos (MXN)</strong> inspirado en los clásicos <em>-dle</em>. En cada partida
         pones a prueba tu ojo de comprador adivinando cuánto cuesta realmente un artículo de
         nuestro catálogo curado de <strong>{totalProducts} productos cotidianos</strong> de
         farmacia, botiquín, vitaminas, cuidado personal y souvenirs.
@@ -67,13 +67,14 @@ const schemaData = {
 
       <details class="group border border-slate-200/80 rounded-lg bg-white/80 px-3 py-2">
         <summary class="font-bold text-slate-800 cursor-pointer list-none flex items-center justify-between">
-          <span>¿A qué hora cambia el reto diario?</span>
+          <span>¿El producto es el mismo para todos?</span>
           <span class="text-slate-400 group-open:rotate-180 transition-transform">▾</span>
         </summary>
         <p class="mt-2 text-slate-600">
-          El reto se actualiza automáticamente todos los días a las <strong>00:00 hrs</strong>{' '}
-          (hora del Centro de México, <code>America/Mexico_City</code>), y es el mismo producto
-          para todos los jugadores.
+          No. Cada vez que empiezas una partida nueva se sortea un producto al azar en tu
+          dispositivo, evitando los que viste hace poco. Si ya hiciste un intento, recargar la
+          página no cambia la respuesta. Tus estadísticas y rachas se cuentan por día en horario
+          del Centro de México (<code>America/Mexico_City</code>).
         </p>
       </details>
 
@@ -111,8 +112,8 @@ const schemaData = {
         </summary>
         <p class="mt-2 text-slate-600">
           Puedes escribir directamente al autor desde la sección de{' '}
-          <a href="/acerca" class="underline text-[#0095DA] hover:text-[#173F7A]">
-            Acerca y Contacto
+          <a href="/contacto" class="underline text-[#0095DA] hover:text-[#173F7A]">
+            la página de Contacto
           </a>{' '}
           para reportar precios, sugerir productos o proponer nuevos juegos para la suite{' '}
           <strong>JuegosDLE</strong>.

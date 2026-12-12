@@ -1,4 +1,5 @@
 import type { MetroCatalog, MetroStation } from '../../../configuracion/types';
+import { withoutRecent } from '../shared/randomSeed';
 
 export type MetroGameMode = 'classic' | 'radar' | 'heat' | 'blur';
 export type MatchStatus = 'exact' | 'partial' | 'miss';
@@ -28,6 +29,10 @@ export interface MetroGuessEval {
 }
 
 export interface MetroSavedDayState {
+  /** Semilla de la partida de hoy en este dispositivo. */
+  seed?: string;
+  /** Estaciones que se evitaron al sortear (vistas hace poco). */
+  exclude?: string[];
   classic?: {
     guessIds: string[];
     status: 'playing' | 'won' | 'lost';
@@ -71,7 +76,7 @@ export const METRO_LAUNCH_DATE = '2026-12-09';
 export const METRO_TIMEZONE = 'America/Mexico_City';
 export const METRO_CLASSIC_MAX_GUESSES = 6;
 export const METRO_RADAR_MAX_GUESSES = 6;
-export const METRO_HEAT_MAX_GUESSES = 5;
+export const METRO_HEAT_MAX_GUESSES = 6;
 export const METRO_BLUR_MAX_GUESSES = 5;
 
 /** Temperaturas del modo Papa caliente, de más cerca a más lejos. */
@@ -130,32 +135,15 @@ export function pickDailyMetroStation(
   stations: MetroStation[],
   mode: MetroGameMode,
   seedKey: string,
-  excludeIds: string[] = []
+  excludeIds: string[] = [],
+  recentIds: string[] = []
 ): MetroStation {
-  const pool = stations.filter((s) => !excludeIds.includes(s.id));
+  const pool = withoutRecent(
+    stations.filter((s) => !excludeIds.includes(s.id)),
+    recentIds
+  );
   const rng = createRng(hashString(`metrodle:${mode}:${seedKey}`));
   return pool[Math.floor(rng() * pool.length)];
-}
-
-/**
- * Reto de símbolos: recorre todos los dibujos disponibles antes de repetir alguno.
- * Si el del día coincide con la respuesta de otro modo, usa el de media vuelta después.
- */
-export function pickIconStation(
-  stations: MetroStation[],
-  dayNumber: number,
-  excludeIds: string[]
-): MetroStation {
-  const rng = createRng(hashString('metrodle:icons'));
-  const order = stations
-    .map((station) => ({ station, key: rng() }))
-    .sort((a, b) => a.key - b.key)
-    .map((entry) => entry.station);
-  const index = (dayNumber - 1) % order.length;
-  const pick = order[index];
-  return excludeIds.includes(pick.id)
-    ? order[(index + Math.floor(order.length / 2)) % order.length]
-    : pick;
 }
 
 function toRad(deg: number): number {

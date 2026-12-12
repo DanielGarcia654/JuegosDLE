@@ -1,4 +1,5 @@
 import type { PriceGameRules, PriceItem } from '../../../configuracion/types';
+import { withoutRecent } from '../shared/randomSeed';
 
 export type GameMode = 'checkout' | 'classic';
 export type GuessTier = 'exact' | 'win' | 'very-close' | 'close' | 'far';
@@ -23,6 +24,10 @@ export interface CheckoutRoundResult {
 }
 
 export interface SavedDayState {
+  /** Semilla de la partida de hoy en este dispositivo. */
+  seed?: string;
+  /** Productos que se evitaron al sortear (vistos hace poco). */
+  exclude?: string[];
   classic?: {
     guesses: number[];
     status: 'playing' | 'won' | 'lost';
@@ -114,11 +119,12 @@ function createRng(seed: number): () => number {
 export function pickDailyClassicItem(
   items: PriceItem[],
   gameId: string,
-  seedKey: string
+  seedKey: string,
+  recentIds: string[] = []
 ): PriceItem {
   const rng = createRng(hashString(`${gameId}:classic:${seedKey}`));
-  const idx = Math.floor(rng() * items.length);
-  return items[idx];
+  const pool = withoutRecent(items, recentIds);
+  return pool[Math.floor(rng() * pool.length)];
 }
 
 export function pickDailyCheckoutItems(
@@ -126,10 +132,14 @@ export function pickDailyCheckoutItems(
   gameId: string,
   seedKey: string,
   count: number,
-  excludeId?: string
+  excludeId?: string,
+  recentIds: string[] = []
 ): PriceItem[] {
   const rng = createRng(hashString(`${gameId}:checkout:${seedKey}`));
-  const pool = items.filter((item) => item.id !== excludeId);
+  const pool = withoutRecent(
+    items.filter((item) => item.id !== excludeId),
+    recentIds
+  );
 
   // Intentamos armar un ticket variado (al menos 1 barato, 1 souvenir si hay, y variedad de categorías)
   const picked: PriceItem[] = [];

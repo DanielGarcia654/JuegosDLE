@@ -15,6 +15,8 @@ import { CheckoutMode } from './CheckoutMode';
 import { ClassicMode } from './ClassicMode';
 import { DoctorMascot } from './pharmacyUi';
 import { playRegisterBeep } from './sound';
+import { NextGameModal, shouldSuggestNextGame } from '../shared/NextGameModal';
+import { freshSeed, loadRecent, pushRecent } from '../shared/randomSeed';
 
 type HelpScope = 'both' | GameMode;
 
@@ -58,11 +60,18 @@ export const PriceDleApp: React.FC<PriceDleAppProps> = ({ config, catalog }) => 
 
   const [stats, setStats] = useState<PlayerStats>(getDefaultStats);
   const [hydrated, setHydrated] = useState(false);
+  const [showNextGame, setShowNextGame] = useState(false);
+  // Semilla de esta visita: se sortea al azar y se fija al primer intento del día
+  const [session, setSession] = useState<{ seed: string; exclude: string[] }>({
+    seed: getTodayDateStr(config.rules!.timezone),
+    exclude: [],
+  });
 
   const dayStorageKey = `${config.id}:day:${todayStr}`;
   const statsStorageKey = `${config.id}:stats:v1`;
   const soundStorageKey = `${config.id}:sound:v1`;
   const helpSessionKey = `${config.id}:help-session:v1`;
+  const recentKey = `${config.id}:recent:v1`;
 
   const touchHelpSession = () => {
     try {
@@ -85,6 +94,15 @@ export const PriceDleApp: React.FC<PriceDleAppProps> = ({ config, catalog }) => 
         parsedDay = JSON.parse(savedDay);
         if (parsedDay) setDayState(parsedDay);
       }
+      const hadProgress =
+        (parsedDay?.classic?.guesses?.length ?? 0) > 0 ||
+        (parsedDay?.checkout?.guesses?.length ?? 0) > 0;
+      if (parsedDay?.seed) {
+        setSession({ seed: parsedDay.seed, exclude: parsedDay.exclude ?? [] });
+      } else if (!hadProgress) {
+        setSession({ seed: freshSeed(), exclude: loadRecent(recentKey) });
+      }
+      // Con progreso guardado antes de las semillas al azar se conserva el reto de ese día
       const savedStats = localStorage.getItem(statsStorageKey);
       if (savedStats) setStats({ ...getDefaultStats(), ...JSON.parse(savedStats) });
       const savedSound = localStorage.getItem(soundStorageKey);
@@ -107,7 +125,7 @@ export const PriceDleApp: React.FC<PriceDleAppProps> = ({ config, catalog }) => 
     } finally {
       setHydrated(true);
     }
-  }, [dayStorageKey, statsStorageKey, soundStorageKey, helpSessionKey]);
+  }, [dayStorageKey, statsStorageKey, soundStorageKey, helpSessionKey, recentKey]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -137,9 +155,14 @@ export const PriceDleApp: React.FC<PriceDleAppProps> = ({ config, catalog }) => 
   };
 
   const saveDayState = (next: SavedDayState) => {
-    setDayState(next);
+    const withSeed: SavedDayState = {
+      ...next,
+      seed: next.seed ?? session.seed,
+      exclude: next.exclude ?? session.exclude,
+    };
+    setDayState(withSeed);
     try {
-      localStorage.setItem(dayStorageKey, JSON.stringify(next));
+      localStorage.setItem(dayStorageKey, JSON.stringify(withSeed));
     } catch {
       // ignore
     }
@@ -165,12 +188,12 @@ export const PriceDleApp: React.FC<PriceDleAppProps> = ({ config, catalog }) => 
     }
   };
 
-  const activeSeed = practiceSeed ?? todayStr;
+  const activeSeed = practiceSeed ?? session.seed;
   const isPractice = practiceSeed !== null;
 
   const classicItem = useMemo(
-    () => pickDailyClassicItem(catalog.items, config.id, activeSeed),
-    [catalog.items, config.id, activeSeed]
+    () => pickDailyClassicItem(catalog.items, config.id, activeSeed, session.exclude),
+    [catalog.items, config.id, activeSeed, session.exclude]
   );
 
   const checkoutItems = useMemo(
@@ -180,9 +203,10 @@ export const PriceDleApp: React.FC<PriceDleAppProps> = ({ config, catalog }) => 
         config.id,
         activeSeed,
         rules.checkoutRounds,
-        classicItem.id
+        classicItem.id,
+        session.exclude
       ),
-    [catalog.items, config.id, activeSeed, rules.checkoutRounds, classicItem.id]
+    [catalog.items, config.id, activeSeed, rules.checkoutRounds, classicItem.id, session.exclude]
   );
 
   const activeCheckoutGuesses = isPractice
@@ -192,7 +216,7 @@ export const PriceDleApp: React.FC<PriceDleAppProps> = ({ config, catalog }) => 
   const startPractice = () => {
     playRegisterBeep(soundEnabled);
     touchHelpSession();
-    setPracticeSeed(`practice-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`);
+    setPracticeSeed(`practice-${freshSeed()}`);
     setPracticeClassic({ guesses: [], status: 'playing' });
     setPracticeCheckoutGuesses([]);
   };
@@ -200,6 +224,11 @@ export const PriceDleApp: React.FC<PriceDleAppProps> = ({ config, catalog }) => 
   const backToDaily = () => {
     playRegisterBeep(soundEnabled);
     setPracticeSeed(null);
+  };
+
+  const suggestNextGame = () => {
+    if (isPractice || !shouldSuggestNextGame(config.id, todayStr)) return;
+    window.setTimeout(() => setShowNextGame(true), 1600);
   };
 
   const handleClassicGuess = (guess: number, result: GuessResult) => {
@@ -226,12 +255,14 @@ export const PriceDleApp: React.FC<PriceDleAppProps> = ({ config, catalog }) => 
         ? 'lost'
         : 'playing';
 
+    if (current.guesses.length === 0) pushRecent(recentKey, [classicItem.id]);
     saveDayState({
       ...dayState,
       classic: { guesses: nextGuesses, status: nextStatus },
     });
 
     if (nextStatus !== 'playing') {
+      suggestNextGame();
       const nextStats: PlayerStats = {
         ...stats,
         classicPlayed: stats.classicPlayed + 1,
@@ -274,12 +305,14 @@ export const PriceDleApp: React.FC<PriceDleAppProps> = ({ config, catalog }) => 
     const nextGuesses = [...current.guesses, guess];
     const nextStatus = isLastRound ? 'finished' : 'playing';
 
+    if (current.guesses.length === 0) pushRecent(recentKey, checkoutItems.map((i) => i.id));
     saveDayState({
       ...dayState,
       checkout: { guesses: nextGuesses, status: nextStatus },
     });
 
     if (isLastRound) {
+      suggestNextGame();
       const nextStats: PlayerStats = {
         ...stats,
         checkoutPlayed: stats.checkoutPlayed + 1,
@@ -431,6 +464,10 @@ export const PriceDleApp: React.FC<PriceDleAppProps> = ({ config, catalog }) => 
           />
         )}
       </main>
+
+      {showNextGame && (
+        <NextGameModal currentGameId={config.id} onClose={() => setShowNextGame(false)} />
+      )}
 
       {/* Modal de instrucciones: Ambos modos al entrar -> Personalizado al elegir modo */}
       {showHelp && (
