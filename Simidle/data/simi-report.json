@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-09T23:22:20.578Z",
+  "generatedAt": "2026-12-12T07:31:51.289Z",
   "stats": {
     "totalRaw": 1390,
     "withValidPrice": 1390,
     "withImage": 1390,
     "available": 1386,
     "requiresPrescription": 76,
-    "simidleCount": 776,
+    "simidleCount": 757,
     "medicdleCount": 659,
     "excludedReasons": {
       "noPrice": 0,
@@ -19,13 +19,13 @@
     "min": 5,
     "max": 969,
     "median": 94,
-    "average": 133.75,
+    "average": 134.75,
     "buckets": {
       "<= $20": 37,
-      "$21 - $50": 182,
-      "$51 - $100": 211,
-      "$101 - $200": 189,
-      "$201 - $500": 150,
+      "$21 - $50": 174,
+      "$51 - $100": 206,
+      "$101 - $200": 184,
+      "$201 - $500": 149,
       "> $500": 7
     }
   },
@@ -54,7 +54,6 @@
     "Souvenirs": 47,
     "Deportistas": 29,
     "Bebés": 24,
-    "Salud sexual": 19,
     "Rehidratantes": 15,
     "Peso y metabolismo": 9
   }

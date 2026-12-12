@@ -22,7 +22,6 @@ const SIMIDLE_EVERYDAY_CATEGORIES = new Set([
   'Funcionamiento gastrointestinal',
   'Deportistas',
   'Bebés',
-  'Salud sexual',
   'Rehidratantes',
   'Peso y metabolismo',
 ]);
