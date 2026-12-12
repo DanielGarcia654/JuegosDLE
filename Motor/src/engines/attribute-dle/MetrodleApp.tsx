@@ -619,7 +619,7 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog }) => 
                 return (
                   <li
                     key={ev.station.id}
-                    className="animate-card-swap rounded-xl bg-white border border-stone-200 px-3 py-2 flex items-center justify-between gap-2 shadow-2xs"
+                    className={`${ev.isWin ? 'animate-cell-hop' : 'animate-card-swap'} rounded-xl bg-white border border-stone-200 px-3 py-2 flex items-center justify-between gap-2 shadow-2xs`}
                   >
                     <span className="min-w-0 truncate text-sm font-bold text-stone-800">
                       {evaluated.length - idx}. {ev.station.name}
@@ -657,7 +657,7 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog }) => 
               {reversedEvals.map((ev) => (
                 <li
                   key={ev.station.id}
-                  className="animate-card-swap rounded-xl bg-white border border-stone-200 px-3 py-2 flex items-center justify-between gap-2 shadow-2xs"
+                  className={`${ev.isWin ? 'animate-cell-hop' : 'animate-card-swap'} rounded-xl bg-white border border-stone-200 px-3 py-2 flex items-center justify-between gap-2 shadow-2xs`}
                 >
                   <span className="min-w-0 flex items-center gap-2">
                     {ev.station.lines.map((l) => (
@@ -722,7 +722,7 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog }) => 
                   <div
                     key={`${ev.station.id}-${isNewest ? lastGuessSeq : 'old'}`}
                     className={`grid grid-cols-[1.25fr_0.95fr_1fr_1.05fr_0.75fr_0.95fr_0.8fr] gap-1.5 items-stretch text-[11px] ${
-                      isNewest ? 'animate-card-swap' : ''
+                      ev.isWin ? 'win-row' : isNewest ? 'animate-card-swap' : ''
                     }`}
                   >
                     {/* Estación */}
@@ -808,7 +808,7 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog }) => 
                 <div
                   key={`${ev.station.id}-${isNewest ? lastGuessSeq : 'old'}`}
                   className={`rounded-xl bg-white border border-stone-200 px-3.5 py-2.5 flex items-center justify-between gap-2 shadow-2xs ${
-                    isNewest ? (ev.isWin ? 'animate-guess-win' : 'animate-card-swap') : ''
+                    ev.isWin ? 'animate-cell-hop' : isNewest ? 'animate-card-swap' : ''
                   }`}
                 >
                   <div className="min-w-0 flex items-center gap-2">

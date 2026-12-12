@@ -5,6 +5,8 @@ import { ICONS, type IconOp } from './stationIcons';
 const FULL = 84;
 /** Resolución visible según los fallos: de muy pixelada a nítida. */
 const STEPS = [10, 15, 21, FULL, FULL];
+/** Dibujos de una o dos figuras (ej. una cruz) se reconocen aun muy pixelados: empiezan más difusos. */
+const SIMPLE_STEPS = [3, 6, 12, FULL, FULL];
 const LIGHT_LINES = ['#FFD100', '#6BBBAE', '#B1B3B3'];
 
 function insidePolygon(x: number, y: number, points: [number, number][]): boolean {
@@ -54,7 +56,7 @@ export const IconReveal: React.FC<IconRevealProps> = ({ stationId, misses, revea
   const icon = ICONS[stationId];
   const grid = useMemo(() => rasterize(icon.ops), [icon]);
 
-  const resolution = revealed ? FULL : STEPS[Math.min(misses, STEPS.length - 1)];
+  const resolution = revealed ? FULL : (icon.ops.length <= 2 ? SIMPLE_STEPS : STEPS)[Math.min(misses, STEPS.length - 1)];
   const colored = revealed || resolution === FULL;
   const background = colored ? icon.color : '#78716c';
   const foreground = colored && LIGHT_LINES.includes(icon.color) ? '#1c1917' : '#ffffff';

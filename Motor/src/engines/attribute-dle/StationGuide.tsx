@@ -48,8 +48,31 @@ export const StationFacts: React.FC<{ station: MetroStation; catalog: MetroCatal
   );
 };
 
+const HINTS_KEY = 'metrodle:guide-hints:v1';
+
 export const StationGuide: React.FC<{ catalog: MetroCatalog }> = ({ catalog }) => {
   const [open, setOpen] = useState(false);
+  // Pistas visuales de primera vez: anillo sobre la guía y sobre el botón de mapa
+  const [seen, setSeen] = useState<{ guide: boolean; map: boolean }>({ guide: true, map: true });
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(HINTS_KEY) || '{}');
+      setSeen({ guide: Boolean(saved.guide), map: Boolean(saved.map) });
+    } catch {
+      setSeen({ guide: false, map: false });
+    }
+  }, []);
+  const markSeen = (key: 'guide' | 'map') => {
+    setSeen((prev) => {
+      const next = { ...prev, [key]: true };
+      try {
+        localStorage.setItem(HINTS_KEY, JSON.stringify(next));
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+  };
   const [query, setQuery] = useState('');
   const [line, setLine] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -87,12 +110,25 @@ export const StationGuide: React.FC<{ catalog: MetroCatalog }> = ({ catalog }) =
     <div className="max-w-md mx-auto">
       <button
         type="button"
-        onClick={() => setOpen(true)}
+        onClick={() => {
+          setOpen(true);
+          markSeen('guide');
+        }}
         aria-haspopup="dialog"
-        className="w-full flex items-center justify-between rounded-lg border border-orange-200 bg-orange-50/70 hover:bg-orange-100/70 px-3 py-2 text-xs font-bold text-orange-950 cursor-pointer transition-colors"
+        className={`relative w-full flex items-center justify-between rounded-lg border border-orange-200 bg-orange-50/70 hover:bg-orange-100/70 px-3 py-2 text-xs font-bold text-orange-950 cursor-pointer transition-colors ${
+          seen.guide ? '' : 'animate-ring-pulse'
+        }`}
       >
         <span>📖 Guía de estaciones (no gasta intentos)</span>
         <span aria-hidden="true">›</span>
+        {!seen.guide && (
+          <span
+            aria-hidden="true"
+            className="animate-hint-bob pointer-events-none absolute -top-3 right-3 text-lg leading-none"
+          >
+            👇
+          </span>
+        )}
       </button>
 
       {open &&
@@ -159,18 +195,41 @@ export const StationGuide: React.FC<{ catalog: MetroCatalog }> = ({ catalog }) =
                   <LinePill lineId={id} meta={catalog.lineMeta[id]} size="sm" />
                 </button>
               ))}
-            <button
-              type="button"
-              onClick={() => setShowMap(!showMap)}
-              aria-pressed={showMap}
-              className={`h-[26px] rounded-md border px-2 text-[11px] font-bold cursor-pointer ${
-                showMap
-                  ? 'bg-stone-900 border-stone-900 text-white'
-                  : 'bg-white border-stone-300 text-stone-700 hover:bg-stone-50'
-              }`}
-            >
-              🗺️ Mapa
-            </button>
+            <span className="relative ml-auto">
+              <button
+                type="button"
+                onClick={() => {
+                  setShowMap(!showMap);
+                  markSeen('map');
+                }}
+                aria-pressed={showMap}
+                className={`h-[26px] rounded-md border px-2 text-[11px] font-bold cursor-pointer ${
+                  showMap
+                    ? 'bg-stone-900 border-stone-900 text-white'
+                    : 'bg-white border-stone-300 text-stone-700 hover:bg-stone-50'
+                } ${seen.map ? '' : 'animate-ring-pulse'}`}
+              >
+                🗺️ Mapa
+              </button>
+              {!seen.map && (
+                <button
+                  type="button"
+                  onClick={() => markSeen('map')}
+                  aria-label="Entendido"
+                  className="animate-reveal absolute right-0 top-full z-20 mt-2.5 w-max cursor-pointer rounded-lg border border-stone-300 bg-stone-200 px-2.5 py-1.5 text-stone-700 shadow-md"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="absolute -top-1.5 right-6 h-3 w-3 rotate-45 border-l border-t border-stone-300 bg-stone-200"
+                  />
+                  <span className="relative flex items-center gap-1.5 text-[11px] font-bold">
+                    <span className="rounded bg-white px-1.5 py-0.5">🗺️ Líneas</span>
+                    <span aria-hidden="true" className="animate-hint-bob text-stone-500">⇄</span>
+                    <span className="rounded bg-white px-1.5 py-0.5">📋 Nombres</span>
+                  </span>
+                </button>
+              )}
+            </span>
           </div>
 
           {showMap && (

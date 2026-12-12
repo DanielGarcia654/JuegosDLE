@@ -69,7 +69,7 @@ export interface MetroPlayerStats {
 
 export const METRO_LAUNCH_DATE = '2026-12-09';
 export const METRO_TIMEZONE = 'America/Mexico_City';
-export const METRO_CLASSIC_MAX_GUESSES = 10;
+export const METRO_CLASSIC_MAX_GUESSES = 6;
 export const METRO_RADAR_MAX_GUESSES = 6;
 export const METRO_HEAT_MAX_GUESSES = 5;
 export const METRO_BLUR_MAX_GUESSES = 5;
