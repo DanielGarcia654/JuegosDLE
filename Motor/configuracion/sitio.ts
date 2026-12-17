@@ -3,10 +3,10 @@ export const SITIO_INFO = {
   domain: 'juegosdle.app',
   siteUrl: 'https://juegosdle.app',
   authorName: 'Daniel García',
-  contactEmail: 'daniel654garcia@gmail.com',
+  contactEmail: 'juegosdle.app@gmail.com',
   country: 'México',
-  lastUpdated: '12 de diciembre de 2026',
-  lastUpdatedIso: '2026-12-12',
+  lastUpdated: '17 de diciembre de 2026',
+  lastUpdatedIso: '2026-12-17',
 
   // ID de editor de Google AdSense
   adsenseClient: 'ca-pub-3926981460438591',

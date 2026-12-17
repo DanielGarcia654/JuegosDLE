@@ -1,3 +1,4 @@
+import { trackGameEnd } from '../shared/track';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useModalFocus } from '../shared/useModalFocus';
 import type { GameConfig, PriceCatalog } from '../../../configuracion/types';
@@ -251,6 +252,15 @@ export const PriceDleApp: React.FC<PriceDleAppProps> = ({ config, catalog }) => 
           ? 'lost'
           : 'playing';
       setPracticeClassic({ guesses: nextGuesses, status: nextStatus });
+      if (nextStatus !== 'playing') {
+        trackGameEnd({
+          game: 'simidle',
+          mode: 'classic',
+          practice: true,
+          won: nextStatus === 'won',
+          attempts: nextGuesses.length,
+        });
+      }
       return;
     }
 
@@ -271,6 +281,13 @@ export const PriceDleApp: React.FC<PriceDleAppProps> = ({ config, catalog }) => 
     });
 
     if (nextStatus !== 'playing') {
+      trackGameEnd({
+        game: 'simidle',
+        mode: 'classic',
+        practice: false,
+        won: nextStatus === 'won',
+        attempts: nextGuesses.length,
+      });
       suggestNextGame();
       const nextStats: PlayerStats = {
         ...stats,
@@ -305,6 +322,9 @@ export const PriceDleApp: React.FC<PriceDleAppProps> = ({ config, catalog }) => 
     touchHelpSession();
     if (isPractice) {
       setPracticeCheckoutGuesses((prev) => [...prev, guess]);
+      if (isLastRound) {
+        trackGameEnd({ game: 'simidle', mode: 'checkout', practice: true, attempts: practiceCheckoutGuesses.length + 1, score: totalScore });
+      }
       return;
     }
 
@@ -321,6 +341,7 @@ export const PriceDleApp: React.FC<PriceDleAppProps> = ({ config, catalog }) => 
     });
 
     if (isLastRound) {
+      trackGameEnd({ game: 'simidle', mode: 'checkout', practice: false, attempts: nextGuesses.length, score: totalScore });
       suggestNextGame();
       const nextStats: PlayerStats = {
         ...stats,

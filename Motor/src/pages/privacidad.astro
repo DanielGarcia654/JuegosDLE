@@ -57,20 +57,44 @@ import { SITIO_INFO } from '../../configuracion/sitio';
           <strong>almacenamiento local (<code>localStorage</code>)</strong> de tu propio navegador.
         </p>
         <p>
-          No almacenamos tus partidas en bases de datos personales y puedes borrar esa información en
-          cualquier momento limpiando los datos de navegación de este sitio.
+          Tu historial personal (qué estaciones o productos adivinaste, tus rachas y tus intentos del
+          día) no se envía a nuestros servidores y puedes borrarlo en cualquier momento limpiando los
+          datos de navegación de este sitio.
         </p>
       </section>
 
       <section class="space-y-2">
         <h2 class="font-display text-base font-bold uppercase text-stone-900">
-          3. Cookies, analítica y publicidad de terceros (Google AdSense)
+          3. Estadísticas anónimas de partidas
+        </h2>
+        <p>
+          Para saber qué juegos y modos funcionan mejor, cuando terminas una partida el sitio envía a
+          nuestro servidor un registro <strong>anónimo y agregado</strong> con únicamente: el juego y
+          el modo, si fue el reto del día o el modo al azar, si ganaste o perdiste, el número de
+          intentos y, en el modo de cierre de caja, el puntaje. También se guarda la fecha en que se
+          recibió.
+        </p>
+        <p>
+          Este registro <strong>no incluye</strong> tu dirección IP, cookies, identificadores de
+          dispositivo o de persona, nombre, correo, ubicación ni tu historial. No se usa para
+          identificarte ni para elaborar perfiles; solo se consulta en conjunto, por ejemplo «cuántas
+          partidas hubo hoy» o «porcentaje de aciertos». Al no ser datos personales, no es posible
+          asociarlos contigo ni atender solicitudes ARCO sobre ellos. Se almacenan en Cloudflare
+          (servicio de base de datos D1), proveedor de infraestructura del sitio.
+        </p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="font-display text-base font-bold uppercase text-stone-900">
+          4. Cookies, analítica y publicidad de terceros (Google AdSense)
         </h2>
         <p>
           Este sitio utiliza o puede utilizar servicios de medición de audiencia y redes
           publicitarias de terceros, incluyendo <strong>Google AdSense</strong>. Proveedores externos
           como Google emplean cookies y tecnologías similares para mostrar anuncios basados en tus
-          visitas previas a este sitio web o a otros sitios en internet.
+          visitas previas a este sitio web o a otros sitios en internet. El sitio se aloja en
+          Cloudflare, que puede registrar datos técnicos de las visitas (como la dirección IP) por
+          razones de seguridad y funcionamiento de su red.
         </p>
         <p>
           El uso de cookies publicitarias permite a Google y a sus socios mostrar anuncios relevantes
@@ -97,7 +121,7 @@ import { SITIO_INFO } from '../../configuracion/sitio';
 
       <section class="space-y-2">
         <h2 class="font-display text-base font-bold uppercase text-stone-900">
-          4. Enlaces a redes sociales y terceros
+          5. Enlaces a redes sociales y terceros
         </h2>
         <p>
           Al utilizar los botones para compartir tus resultados en plataformas externas (como
@@ -108,7 +132,7 @@ import { SITIO_INFO } from '../../configuracion/sitio';
 
       <section class="space-y-2">
         <h2 class="font-display text-base font-bold uppercase text-stone-900">
-          5. Derechos ARCO y contacto
+          6. Derechos ARCO y contacto
         </h2>
         <p>
           Si deseas ejercer tus derechos de Acceso, Rectificación, Cancelación u Oposición (ARCO) o

@@ -1,3 +1,4 @@
+import { trackGameEnd } from '../shared/track';
 import React, { useEffect, useMemo, useState } from 'react';
 import type { GameConfig, MetroCatalog, MetroStation } from '../../../configuracion/types';
 import { getDayNumber, getTodayDateStr } from '../price-dle/gameLogic';
@@ -332,6 +333,16 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog }) => 
       playCloseBeep(soundEnabled);
     } else {
       playMissBeep(soundEnabled);
+    }
+
+    if (nextStatus !== 'playing') {
+      trackGameEnd({
+        game: 'metrodle',
+        mode,
+        practice: isPractice,
+        won: nextStatus === 'won',
+        attempts: nextIds.length,
+      });
     }
 
     if (isPractice) {

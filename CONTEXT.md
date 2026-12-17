@@ -69,3 +69,9 @@ Familiar: sin contenido adulto, violencia ni odio; el catálogo de Simidle ya ex
 - Confirmar con el autor el plazo de respuesta mostrado en `/contacto` (3 a 5 días hábiles).
 - Medicdle y 3Bdle: solo placeholders.
 - Cambios de la sesión del 2026-12-12 sin commit al momento de escribir esto.
+
+## Estadísticas anónimas (D1)
+- Cliente: `Motor/src/engines/shared/track.ts` (`trackGameEnd`) manda al terminar una partida: juego, modo, práctica, gano, intentos, puntos. Solo en juegosdle.app.
+- Servidor: `src/worker.js` → `POST /api/e` (valida origen y campos con lista permitida, 204 siempre, no guarda IP). Escribe en la tabla `partidas` de D1 (binding `DB`); si no hay binding, no hace nada.
+- Esquema y consultas listas: `db/schema.sql`, `db/consultas.sql`. Base: `juegosdle-stats`. El binding `d1_databases` se añade a `wrangler.jsonc` cuando exista el `database_id`.
+- Aviso de privacidad (sección 3) y aviso legal (sección 5) describen esta medición. Correo de contacto: juegosdle.app@gmail.com.

@@ -1,6 +1,7 @@
-// Worker: unifica el host canónico (https://juegosdle.app) y deja pasar el resto a los assets estáticos.
-// - http -> https y www -> sin www, en un solo salto 301, conservando ruta y parámetros.
-// También permite activar Observability / Logpush / Tail Workers.
+// Worker de JuegosDLE.
+// 1) Unifica el host canónico (https://juegosdle.app): http -> https y www -> sin www, un solo 301.
+// 2) POST /api/e: estadísticas anónimas de partidas en D1 (sin IP, sin cookies, sin identificadores).
+// 3) Todo lo demás pasa a los assets estáticos.
 const CANONICAL_HOST = 'juegosdle.app';
 
 export function canonicalRedirect(requestUrl) {
@@ -15,10 +16,72 @@ export function canonicalRedirect(requestUrl) {
   return url.toString();
 }
 
+const GAMES = { metrodle: ['classic', 'radar', 'heat', 'blur'], simidle: ['classic', 'checkout'] };
+const MAX_BODY = 512;
+
+/** Valida y normaliza un evento. Devuelve null si algo no cuadra (se descarta en silencio). */
+export function parseEvent(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  const { game, mode } = raw;
+  if (typeof game !== 'string' || !GAMES[game]?.includes(mode)) return null;
+  const attempts = raw.attempts;
+  if (!Number.isInteger(attempts) || attempts < 1 || attempts > 20) return null;
+  const practice = raw.practice === true || raw.practice === 1 ? 1 : 0;
+  let won = null;
+  if (mode !== 'checkout') {
+    if (raw.won !== true && raw.won !== false) return null;
+    won = raw.won ? 1 : 0;
+  }
+  let score = null;
+  if (mode === 'checkout') {
+    if (!Number.isInteger(raw.score) || raw.score < 0 || raw.score > 100000) return null;
+    score = raw.score;
+  }
+  return { game, mode, practice, won, attempts, score };
+}
+
+function mexicoDay(now = new Date()) {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Mexico_City' }).format(now);
+}
+
+function isAllowedOrigin(request) {
+  const origin = request.headers.get('Origin');
+  if (!origin) return false;
+  try {
+    const host = new URL(origin).hostname.toLowerCase();
+    return host === CANONICAL_HOST || host === `www.${CANONICAL_HOST}`;
+  } catch {
+    return false;
+  }
+}
+
+async function handleEvent(request, env) {
+  const noContent = new Response(null, { status: 204 });
+  if (request.method !== 'POST') return new Response(null, { status: 405, headers: { Allow: 'POST' } });
+  if (!isAllowedOrigin(request)) return noContent;
+  const len = Number(request.headers.get('Content-Length') ?? 0);
+  if (len > MAX_BODY) return noContent;
+  try {
+    const text = await request.text();
+    if (text.length > MAX_BODY) return noContent;
+    const ev = parseEvent(JSON.parse(text));
+    if (!ev || !env.DB) return noContent;
+    await env.DB.prepare(
+      'INSERT INTO partidas (ts, dia, juego, modo, practica, gano, intentos, puntos) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
+    )
+      .bind(Math.floor(Date.now() / 1000), mexicoDay(), ev.game, ev.mode, ev.practice, ev.won, ev.attempts, ev.score)
+      .run();
+  } catch {
+    // La medición nunca debe afectar al juego.
+  }
+  return noContent;
+}
+
 export default {
   async fetch(request, env) {
     const target = canonicalRedirect(request.url);
     if (target) return Response.redirect(target, 301);
+    if (new URL(request.url).pathname === '/api/e') return handleEvent(request, env);
     return env.ASSETS.fetch(request);
   },
 };
