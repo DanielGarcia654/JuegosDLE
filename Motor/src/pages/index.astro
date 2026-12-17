@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import BrandMark from '../components/BrandMark.astro';
 import { LISTA_JUEGOS } from '../../configuracion/juegos';
 import { SITIO_INFO } from '../../configuracion/sitio';
 import { loadMetroCatalog, loadPriceCatalog } from '../../configuracion/loadCatalog';
@@ -48,12 +49,13 @@ const schema = {
 >
   <main class="w-full max-w-2xl mx-auto px-4 pt-8 pb-8 space-y-8">
     <header class="text-center space-y-2">
-      <h1 class="font-display text-4xl sm:text-5xl font-bold uppercase tracking-wide leading-none">
-        <span class="text-[#1E1B4B]">JUEGOS</span><span class="text-[#D6246E]">DLE</span>
+      <h1 class="flex items-center justify-center gap-3 font-display text-4xl sm:text-5xl font-bold uppercase tracking-wide leading-none">
+        <BrandMark size={44} />
+        <span><span class="text-[#1E1B4B]">JUEGOS</span><span class="text-[#D6246E]">DLE</span></span>
       </h1>
+      <p class="font-display text-xl font-bold uppercase tracking-wide text-[#1E1B4B]">¿Qué tanto le atinas?</p>
       <p class="text-sm text-stone-600 max-w-md mx-auto leading-relaxed">
-        Juegos de adivinanza gratuitos, en español y hechos en México. Partidas cortas, pistas en cada
-        intento y sin registro.
+        Juegos de adivinanzas en español, hechos en México. Retos diarios, partidas cortas, gratis y sin registro.
       </p>
     </header>
 

@@ -1,0 +1,18 @@
+---
+// Isotipo de JuegosDLE: cuatro casillas, una en rosa inclinada (como una letra recién jugada).
+interface Props {
+  size?: number;
+  tone?: 'dark' | 'light';
+  class?: string;
+}
+const { size = 28, tone = 'dark', class: cls = '' } = Astro.props;
+const tile = tone === 'dark' ? '#1E1B4B' : '#FFFFFF';
+const rose = tone === 'dark' ? '#D6246E' : '#E8307F';
+---
+
+<svg viewBox="0 0 48 48" width={size} height={size} class={cls} aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <rect x="3" y="4" width="19" height="19" rx="5" fill={tile} />
+  <rect x="3" y="26" width="19" height="19" rx="5" fill={tile} />
+  <rect x="26" y="26" width="19" height="19" rx="5" fill={tile} />
+  <rect x="26" y="3" width="19" height="19" rx="5" fill={rose} transform="rotate(12 35.5 12.5)" />
+</svg>
