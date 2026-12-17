@@ -29,10 +29,18 @@ const {
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 const canonicalUrl = new URL(canonicalPath ?? Astro.url.pathname, SITIO_INFO.siteUrl).toString();
 const adsenseClient = SITIO_INFO.adsenseClient;
+const isHub = currentPath === '/';
+const defaultImage = isHub ? '/og/juegosdle-hub-v5.jpg' : '/og/juegosdle.png';
 const ogImage = new URL(
-  ['simidle', 'metrodle'].includes(activeGameId) ? `/og/${activeGameId}.png` : '/og/juegosdle.png',
+  ['simidle', 'metrodle'].includes(activeGameId) ? `/og/${activeGameId}.png` : defaultImage,
   SITIO_INFO.siteUrl
 ).toString();
+const hubImageAlt = 'JuegosDLE — Juegos de adivinanzas en español. ¿Qué tanto le atinas?';
+const hubSocialTitle = 'JuegosDLE — Juegos de adivinanzas en español';
+const socialTitle = isHub ? hubSocialTitle : title;
+const socialDescription = isHub
+  ? 'Elige un juego y descubre el reto de hoy. Partidas cortas, gratis y sin registro.'
+  : description;
 
 const defaultFaviconSvg =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230095DA' stroke='%23173F7A' stroke-width='4'/%3E%3Cpath d='M26 16h12v10h10v12H38v10H26V38H16V26h10z' fill='%23FFFFFF'/%3E%3C/svg%3E";
@@ -64,20 +72,23 @@ const activeGame = LISTA_JUEGOS.find((g) => g.id === activeGameId);
     {noindex && <meta name="robots" content="noindex, follow" />}
     <link rel="icon" type="image/svg+xml" href={faviconSvg} />
 
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    <meta property="og:title" content={socialTitle} />
+    <meta property="og:description" content={socialDescription} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_MX" />
     <meta name="theme-color" content="#F2F7FB" />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:site_name" content={SITIO_INFO.suiteName} />
     <meta property="og:image" content={ogImage} />
+    {isHub && <meta property="og:image:type" content="image/jpeg" />}
+    {isHub && <meta property="og:image:alt" content={hubImageAlt} />}
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={ogImage} />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
+    {isHub && <meta name="twitter:image:alt" content={hubImageAlt} />}
+    <meta name="twitter:title" content={socialTitle} />
+    <meta name="twitter:description" content={socialDescription} />
 
     {
       adsenseClient && (
