@@ -1036,7 +1036,7 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog }) => 
                     profundo (⬇️ más profunda / ⬆️ más superficial).
                   </li>
                   <li>
-                    <strong>Año:</strong> 🟨 a ±5 años (⬆️ más nueva / ⬇️ más antigua).
+                    <strong>Año de apertura de la estación:</strong> 🟨 a ±5 años (⬆️ más nueva / ⬇️ más antigua).
                   </li>
                   <li>
                     <strong>Afluencia:</strong> ranking #1–#{catalog.totalStations} (⬆️ más concurrida

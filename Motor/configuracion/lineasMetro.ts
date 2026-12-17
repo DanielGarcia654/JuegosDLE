@@ -28,8 +28,8 @@ export const LINE_EDITORIAL: Record<string, LineEditorial> = {
     summary:
       'La Línea 1, color rosa, es la línea con la que arrancó el Metro de la Ciudad de México y todavía hoy cruza la ciudad de poniente a oriente, pasando por el Centro Histórico.',
     history: [
-      'El Sistema de Transporte Colectivo se creó por decreto presidencial en 1967 y la obra comenzó ese mismo año. La Línea 1 se inauguró el 4 de septiembre de 1969 con un primer tramo entre Zaragoza y Chapultepec, de unos 12 kilómetros. Las fuentes consultadas no coinciden en el número exacto de estaciones de ese primer tramo, así que preferimos no darte una cifra que no podamos respaldar.',
-      'La línea creció hacia el poniente en 1970, con los tramos Chapultepec–Juanacatlán y Juanacatlán–Tacubaya, y llegó a Observatorio en 1972. Más tarde se amplió hacia el oriente hasta Pantitlán, donde hoy conecta con otras tres líneas.',
+      'El Sistema de Transporte Colectivo se creó por decreto presidencial en 1967 y la obra comenzó ese mismo año. La Línea 1 se inauguró el 4 de septiembre de 1969 con un primer tramo entre Zaragoza y Chapultepec de 12.66 kilómetros y 16 estaciones, según la cronología oficial del STC.',
+      'La línea creció hacia el poniente en 1970, con los tramos Chapultepec–Juanacatlán (11 de abril) y Juanacatlán–Tacubaya (20 de noviembre), y llegó a Observatorio el 10 de junio de 1972. El último tramo, de Zaragoza a Pantitlán, se inauguró el 22 de agosto de 1984; ahí hoy conecta con otras tres líneas.',
       'Por ser la más antigua, la Línea 1 ha pasado por varias renovaciones. La más reciente fue una modernización integral de vías y trenes que se dio a conocer como concluida en 2023.',
     ],
     tips: [
@@ -43,7 +43,7 @@ export const LINE_EDITORIAL: Record<string, LineEditorial> = {
     summary:
       'La Línea 12, color dorado, conecta el oriente-sur de la ciudad con el sur-poniente. Es la línea más reciente de la red principal y combina tramos subterráneos con un largo tramo elevado.',
     history: [
-      'Se inauguró el 30 de octubre de 2012 y tiene 20 estaciones entre las alcaldías Tláhuac, Iztapalapa, Coyoacán y Benito Juárez. Su construcción comenzó en 2008 por tramos.',
+      'Se inauguró el 30 de octubre de 2012 como un solo tramo Tláhuac–Mixcoac de unos 25 kilómetros (25.1 según la cronología oficial) y tiene 20 estaciones entre las alcaldías Tláhuac, Iztapalapa, Coyoacán y Benito Juárez. Su construcción comenzó en 2008 por tramos.',
       'En marzo de 2014 se suspendió el servicio entre Tláhuac y Atlalilco para reparar problemas en la vía. En mayo de 2021 ocurrió el colapso de una trabe del tramo elevado, entre Tezonco y Olivos, una tragedia con víctimas mortales y que cambió la discusión pública sobre el mantenimiento del Metro.',
       'Tras la reconstrucción, el servicio en las 20 estaciones se restableció por completo en enero de 2023. Existe además un proyecto para ampliar la línea hacia Observatorio; no hemos confirmado su estado actual, por lo que no lo damos por hecho.',
     ],

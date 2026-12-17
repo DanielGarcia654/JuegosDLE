@@ -57,6 +57,8 @@ Modos y intentos: Clásico 6, Radar 6, Papa caliente 6, Difuso 5 (constantes `ME
 - Fin de partida: `NextGameCard` (botón grande al otro juego) y `NextGameModal` (una vez por juego y día, ~1.6 s después de terminar).
 - `BaseLayout` agrega `MoreGames` en páginas de juego; el footer enlaza Inicio, juegos, Acerca, Contacto, Privacidad, Aviso legal.
 - `/` es un portal (ya no duplica Simidle). Las guías se generan en build con los datos de los catálogos.
+- **Simidle fuera de la monetización (dic 2026):** `noindex`, sin script ni `AdSlot` de AdSense, fuera del sitemap (igual que `/guia-precios`). Seguirá jugable y enlazado como puente; el catálogo usa fotos/textos de Farmacias Similares, así que quitar `noindex` solo después de que AdSense apruebe el sitio.
+- Fichas por línea: `/metro/linea-X` salen de `configuracion/lineasMetro.ts` (solo líneas con texto). Fechas de apertura verificadas contra https://www.metro.cdmx.gob.mx/cronologia-del-metro. La pista «Año» del juego = año de inauguración de la estación (primera apertura con cualquier línea), no el de la línea.
 - Anuncios: `AdSlot` al final de cada juego (slots en `sitio.ts`). No hay anuncios en portal ni páginas informativas.
 
 ## Contenido y políticas (AdSense)

@@ -31,12 +31,18 @@ const levels = [...new Set(own.map((s) => s.primaryLevel))];
   subtitle={`${ed.terminals} · Actualizado el ${SITIO_INFO.lastUpdated}`}
   canonicalPath={`/metro/linea-${id.toLowerCase()}`}
 >
-  <section class="space-y-2">
+  <section class="space-y-3">
+    <a
+      href="/metrodle"
+      class="block rounded-xl bg-[#FF6A00] px-4 py-3 text-center text-sm font-bold uppercase tracking-wider text-white shadow-sm active:scale-[0.99] transition-transform"
+    >
+      🚇 Jugar Metrodle →
+    </a>
     <p>{ed.summary}</p>
     <ul class="grid grid-cols-2 gap-1.5 text-xs">
       <li class="rounded-lg border border-stone-200 px-3 py-1.5"><strong>{own.length}</strong> estaciones</li>
       <li class="rounded-lg border border-stone-200 px-3 py-1.5"><strong>{transfers.length}</strong> transbordos</li>
-      <li class="rounded-lg border border-stone-200 px-3 py-1.5">Abrió en <strong>{LINE_OPENED[id]}</strong></li>
+      <li class="rounded-lg border border-stone-200 px-3 py-1.5">Línea abierta en <strong>{LINE_OPENED[id]}</strong></li>
       <li class="rounded-lg border border-stone-200 px-3 py-1.5">Más concurrida: <strong>{busiest.name}</strong></li>
     </ul>
   </section>
@@ -56,6 +62,13 @@ const levels = [...new Set(own.map((s) => s.primaryLevel))];
 
   <section class="space-y-2">
     <h2 class={h2}>Estaciones de la {meta.name}</h2>
+    <p class="text-xs text-stone-500">
+      La columna «Abrió» es el año en que la estación se inauguró por primera vez, con cualquier
+      línea. Es el mismo dato que usa la pista «Año» de Metrodle. En un transbordo puede ser anterior
+      a la llegada de la {meta.name}: una estación que ya funcionaba con otra línea conserva
+      su año original. La apertura de la línea completa
+      ({LINE_OPENED[id]}) es la fecha de su primer tramo, según la cronología oficial del STC.
+    </p>
     <div class="overflow-x-auto">
       <table class="w-full text-xs border-collapse">
         <thead>
@@ -63,7 +76,7 @@ const levels = [...new Set(own.map((s) => s.primaryLevel))];
             <th class="py-1.5 pr-2">Estación</th>
             <th class="py-1.5 pr-2">Nivel</th>
             <th class="py-1.5 pr-2">Alcaldía</th>
-            <th class="py-1.5 pr-2 text-right">Año</th>
+            <th class="py-1.5 pr-2 text-right">Abrió</th>
             <th class="py-1.5 text-right">Afluencia anual</th>
           </tr>
         </thead>
@@ -101,9 +114,8 @@ const levels = [...new Set(own.map((s) => s.primaryLevel))];
   <section class="space-y-1 text-xs text-stone-500">
     <h2 class="font-bold uppercase text-stone-600">Fuentes</h2>
     <p>
-      Datos de estaciones: Wikipedia en español (CC BY-SA 4.0), con cifras del STC. Texto histórico
-      contrastado con medios y fuentes públicas; las cifras en las que no coinciden las fuentes no
-      se incluyen. Proyecto independiente, sin afiliación con el STC Metro CDMX. ¿Ves un error?{' '}
+      Datos de estaciones: Wikipedia en español (CC BY-SA 4.0), con cifras del STC. Fechas y longitudes
+      de apertura: <a href="https://www.metro.cdmx.gob.mx/cronologia-del-metro" class="underline font-bold" rel="noopener noreferrer" target="_blank">cronología oficial del Metro CDMX</a>. Proyecto independiente, sin afiliación con el STC Metro CDMX. ¿Ves un error?{' '}
       <a href="/contacto" class="underline font-bold">Avísanos</a>.
     </p>
   </section>
