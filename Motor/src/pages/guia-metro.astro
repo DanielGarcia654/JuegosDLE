@@ -2,6 +2,7 @@
 import InfoPage from '../layouts/InfoPage.astro';
 import { SITIO_INFO } from '../../configuracion/sitio';
 import { loadMetroCatalog } from '../../configuracion/loadCatalog';
+import { LINE_EDITORIAL, LINE_OPENED } from '../../configuracion/lineasMetro';
 
 const catalog = loadMetroCatalog();
 const stations = catalog.stations;
@@ -13,7 +14,7 @@ const lines = Object.values(catalog.lineMeta).map((meta) => {
   return {
     meta,
     count: own.length,
-    opened: Math.min(...own.map((s) => s.year)),
+    opened: LINE_OPENED[meta.id],
     transfers: own.filter((s) => s.isTransfer).length,
   };
 });
@@ -60,7 +61,7 @@ const transfers = stations.filter((s) => s.isTransfer).length;
             <th class="py-1.5 pr-2">Línea</th>
             <th class="py-1.5 pr-2 text-right">Estaciones</th>
             <th class="py-1.5 pr-2 text-right">Transbordos</th>
-            <th class="py-1.5 text-right">Primera estación</th>
+            <th class="py-1.5 text-right">Apertura</th>
           </tr>
         </thead>
         <tbody>
@@ -74,6 +75,9 @@ const transfers = stations.filter((s) => s.isTransfer).length;
                   >
                     {meta.name}
                   </span>
+                  {LINE_EDITORIAL[meta.id] && (
+                    <a href={`/metro/linea-${meta.id.toLowerCase()}`} class="ml-2 underline font-bold">Ver línea</a>
+                  )}
                 </td>
                 <td class="py-1.5 pr-2 text-right font-mono">{count}</td>
                 <td class="py-1.5 pr-2 text-right font-mono">{t}</td>

@@ -1,0 +1,110 @@
+---
+import InfoPage from '../../layouts/InfoPage.astro';
+import { SITIO_INFO } from '../../../configuracion/sitio';
+import { loadMetroCatalog } from '../../../configuracion/loadCatalog';
+import { LINE_EDITORIAL, LINE_OPENED } from '../../../configuracion/lineasMetro';
+
+export function getStaticPaths() {
+  return Object.keys(LINE_EDITORIAL).map((id) => ({
+    params: { linea: `linea-${id.toLowerCase()}` },
+    props: { id },
+  }));
+}
+
+const { id } = Astro.props as { id: string };
+const catalog = loadMetroCatalog();
+const meta = catalog.lineMeta[id];
+const ed = LINE_EDITORIAL[id];
+const own = catalog.stations.filter((s) => s.lines.includes(id)).sort((a, b) => a.name.localeCompare(b.name, 'es'));
+const fmt = (n: number) => n.toLocaleString('es-MX');
+const h2 = 'font-display text-base font-bold uppercase text-stone-900';
+const transfers = own.filter((s) => s.isTransfer);
+const busiest = [...own].sort((a, b) => a.ridershipRank - b.ridershipRank)[0];
+const boroughs = [...new Set(own.flatMap((s) => s.boroughs))].sort((a, b) => a.localeCompare(b, 'es'));
+const levels = [...new Set(own.map((s) => s.primaryLevel))];
+---
+
+<InfoPage
+  title={`${meta.name} del Metro CDMX: historia, estaciones y datos | ${SITIO_INFO.suiteName}`}
+  description={`${meta.name} del Metro de la Ciudad de México (${ed.terminals}): historia, ${own.length} estaciones, transbordos y consejos para Metrodle.`}
+  heading={`${meta.name} del Metro CDMX`}
+  subtitle={`${ed.terminals} · Actualizado el ${SITIO_INFO.lastUpdated}`}
+  canonicalPath={`/metro/linea-${id.toLowerCase()}`}
+>
+  <section class="space-y-2">
+    <p>{ed.summary}</p>
+    <ul class="grid grid-cols-2 gap-1.5 text-xs">
+      <li class="rounded-lg border border-stone-200 px-3 py-1.5"><strong>{own.length}</strong> estaciones</li>
+      <li class="rounded-lg border border-stone-200 px-3 py-1.5"><strong>{transfers.length}</strong> transbordos</li>
+      <li class="rounded-lg border border-stone-200 px-3 py-1.5">Abrió en <strong>{LINE_OPENED[id]}</strong></li>
+      <li class="rounded-lg border border-stone-200 px-3 py-1.5">Más concurrida: <strong>{busiest.name}</strong></li>
+    </ul>
+  </section>
+
+  <section class="space-y-2">
+    <h2 class={h2}>Historia</h2>
+    {ed.history.map((p) => <p>{p}</p>)}
+  </section>
+
+  <section class="space-y-2">
+    <h2 class={h2}>Dónde pasa</h2>
+    <p>
+      Recorre {boroughs.length === 1 ? 'la alcaldía' : 'las alcaldías'} {boroughs.join(', ')}, con estaciones de tipo{' '}
+      {levels.join(', ').toLowerCase()}.
+    </p>
+  </section>
+
+  <section class="space-y-2">
+    <h2 class={h2}>Estaciones de la {meta.name}</h2>
+    <div class="overflow-x-auto">
+      <table class="w-full text-xs border-collapse">
+        <thead>
+          <tr class="text-left text-stone-500 border-b border-stone-200">
+            <th class="py-1.5 pr-2">Estación</th>
+            <th class="py-1.5 pr-2">Nivel</th>
+            <th class="py-1.5 pr-2">Alcaldía</th>
+            <th class="py-1.5 pr-2 text-right">Año</th>
+            <th class="py-1.5 text-right">Afluencia anual</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            own.map((s) => (
+              <tr class="border-b border-stone-100">
+                <td class="py-1.5 pr-2">
+                  <strong>{s.name}</strong>
+                  {s.isTransfer && <span class="text-stone-500"> · Transbordo {s.lines.filter((l) => l !== id).join(', ')}</span>}
+                </td>
+                <td class="py-1.5 pr-2">{s.primaryLevel}</td>
+                <td class="py-1.5 pr-2">{s.boroughs.join(', ')}</td>
+                <td class="py-1.5 pr-2 text-right font-mono">{s.year}</td>
+                <td class="py-1.5 text-right font-mono">{fmt(s.annualRidership)}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="space-y-2">
+    <h2 class={h2}>Consejos para Metrodle</h2>
+    <ul class="list-disc pl-5 space-y-1.5">
+      {ed.tips.map((t) => <li>{t}</li>)}
+    </ul>
+    <p>
+      ¿Listo? <a href="/metrodle" class="underline font-bold">Juega Metrodle</a> o consulta la{' '}
+      <a href="/guia-metro" class="underline font-bold">guía general del Metro</a>.
+    </p>
+  </section>
+
+  <section class="space-y-1 text-xs text-stone-500">
+    <h2 class="font-bold uppercase text-stone-600">Fuentes</h2>
+    <p>
+      Datos de estaciones: Wikipedia en español (CC BY-SA 4.0), con cifras del STC. Texto histórico
+      contrastado con medios y fuentes públicas; las cifras en las que no coinciden las fuentes no
+      se incluyen. Proyecto independiente, sin afiliación con el STC Metro CDMX. ¿Ves un error?{' '}
+      <a href="/contacto" class="underline font-bold">Avísanos</a>.
+    </p>
+  </section>
+</InfoPage>
