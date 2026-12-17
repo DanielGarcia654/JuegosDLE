@@ -28,7 +28,9 @@ const {
   noindex = false,
 } = Astro.props;
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
-const canonicalUrl = new URL(canonicalPath ?? Astro.url.pathname, SITIO_INFO.siteUrl).toString();
+// Canónica sin barra final (salvo la raíz): coincide con el sitemap y con lo que sirve Cloudflare.
+const rawPath = canonicalPath ?? Astro.url.pathname;
+const canonicalUrl = new URL(rawPath.length > 1 ? rawPath.replace(/\/+$/, '') : '/', SITIO_INFO.siteUrl).toString();
 const adsenseClient = SITIO_INFO.adsenseClient;
 const isHub = currentPath === '/';
 const defaultImage = '/og/juegosdle-hub-v5.jpg';
@@ -71,7 +73,18 @@ const activeGame = LISTA_JUEGOS.find((g) => g.id === activeGameId);
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
     {noindex && <meta name="robots" content="noindex, follow" />}
-    <link rel="icon" type="image/svg+xml" href={faviconSvg} />
+    {
+      faviconHref ? (
+        <link rel="icon" type="image/svg+xml" href={faviconSvg} />
+      ) : isInfoPage ? (
+        <>
+          <link rel="icon" href="/favicon.ico" sizes="any" />
+          <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        </>
+      ) : (
+        <link rel="icon" type="image/svg+xml" href={faviconSvg} />
+      )
+    }
 
     <meta property="og:title" content={socialTitle} />
     <meta property="og:description" content={socialDescription} />
