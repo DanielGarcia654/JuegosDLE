@@ -98,6 +98,20 @@ export const StationSearchInput: React.FC<StationSearchInputProps> = ({
             onKeyDown={handleKeyDown}
             className="flex-1 min-w-0 px-3 text-base font-semibold text-stone-900 placeholder:font-normal placeholder:text-stone-400 focus:outline-none bg-white disabled:bg-stone-50"
           />
+          {query !== '' && !disabled && (
+            <button
+              type="button"
+              onClick={() => {
+                setQuery('');
+                setIsOpen(false);
+                inputRef.current?.focus();
+              }}
+              aria-label="Borrar búsqueda"
+              className="shrink-0 w-9 flex items-center justify-center bg-white text-stone-500 hover:text-stone-900 text-lg leading-none cursor-pointer"
+            >
+              ✕
+            </button>
+          )}
           <button
             type="submit"
             disabled={disabled}
