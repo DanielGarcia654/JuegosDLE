@@ -22,7 +22,9 @@ const detail: Record<string, { color: string; soft: string; border: string; mode
     facts: `${metro.totalStations} estaciones`,
   },
 };
-const active = LISTA_JUEGOS.filter((g) => g.status === 'active');
+const active = LISTA_JUEGOS.filter((g) => g.status === 'active').sort(
+  (a, b) => Number(a.id === 'simidle') - Number(b.id === 'simidle')
+);
 const upcoming = LISTA_JUEGOS.filter((g) => g.status !== 'active');
 const schema = {
   '@context': 'https://schema.org',

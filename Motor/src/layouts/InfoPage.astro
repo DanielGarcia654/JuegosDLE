@@ -7,12 +7,13 @@ interface Props {
   heading: string;
   subtitle?: string;
   canonicalPath?: string;
+  noindex?: boolean;
 }
 
-const { title, description, heading, subtitle, canonicalPath } = Astro.props;
+const { title, description, heading, subtitle, canonicalPath, noindex } = Astro.props;
 ---
 
-<BaseLayout title={title} description={description} canonicalPath={canonicalPath}>
+<BaseLayout title={title} description={description} canonicalPath={canonicalPath} noindex={noindex}>
   <main class="w-full max-w-2xl mx-auto px-4 py-8">
     <div class="mb-4">
       <a

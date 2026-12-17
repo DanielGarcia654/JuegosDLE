@@ -12,6 +12,8 @@ interface Props {
   bodyClass?: string;
   faviconHref?: string;
   canonicalPath?: string;
+  noAds?: boolean;
+  noindex?: boolean;
 }
 
 const {
@@ -21,6 +23,8 @@ const {
   bodyClass: customBodyClass,
   faviconHref,
   canonicalPath,
+  noAds = false,
+  noindex = false,
 } = Astro.props;
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 const canonicalUrl = new URL(canonicalPath ?? Astro.url.pathname, SITIO_INFO.siteUrl).toString();
@@ -57,6 +61,7 @@ const activeGame = LISTA_JUEGOS.find((g) => g.id === activeGameId);
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
     <link rel="icon" type="image/svg+xml" href={faviconSvg} />
 
     <meta property="og:title" content={title} />
@@ -78,11 +83,13 @@ const activeGame = LISTA_JUEGOS.find((g) => g.id === activeGameId);
       adsenseClient && (
         <>
           <meta name="google-adsense-account" content={adsenseClient} />
-          <script
-            async
-            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClient}`}
-            crossorigin="anonymous"
-          />
+          {!noAds && !noindex && (
+            <script
+              async
+              src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClient}`}
+              crossorigin="anonymous"
+            />
+          )}
         </>
       )
     }

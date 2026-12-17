@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import AdSlot from '../components/AdSlot.astro';
 import SimidleSeoSection from '../components/SimidleSeoSection.astro';
 import { getGameConfig } from '../../configuracion/juegos';
 import { loadPriceCatalog } from '../../configuracion/loadCatalog';
@@ -17,8 +16,9 @@ const catalog = loadPriceCatalog('simidle');
   activeGameId={config.id}
   bgColor={config.theme?.bgPage}
   canonicalPath="/simidle"
+  noAds
+  noindex
 >
   <PriceDleApp client:load config={config} catalog={catalog} />
-  <AdSlot adSlot={SITIO_INFO.adsenseSlots.simidleBottom} />
   <SimidleSeoSection totalProducts={catalog.totalItems} />
 </BaseLayout>
