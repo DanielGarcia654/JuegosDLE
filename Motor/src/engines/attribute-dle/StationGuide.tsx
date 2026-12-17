@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import type { MetroCatalog, MetroLevel, MetroStation } from '../../../configuracion/types';
 import { HeatMap } from './HeatMap';
@@ -74,6 +74,7 @@ export const StationGuide: React.FC<{ catalog: MetroCatalog }> = ({ catalog }) =
     });
   };
   const [query, setQuery] = useState('');
+  const searchRef = useRef<HTMLInputElement>(null);
   const [line, setLine] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [openKey, setOpenKey] = useState<string | null>(null);
@@ -167,19 +168,35 @@ export const StationGuide: React.FC<{ catalog: MetroCatalog }> = ({ catalog }) =
             ))}
           </ul>
 
-          <input
-            type="text"
-            value={query}
-            onChange={(e) => {
-              setQuery(e.target.value);
-              setShowMap(false);
-              setLine(null);
-            }}
-            placeholder="Buscar estación..."
-            aria-label="Buscar en la guía"
-            autoComplete="off"
-            className="w-full h-9 rounded-lg border border-stone-300 px-3 text-base sm:text-xs focus:outline-none focus:border-[#FF6A00]"
-          />
+          <div className="relative">
+            <input
+              ref={searchRef}
+              type="text"
+              value={query}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                setShowMap(false);
+                setLine(null);
+              }}
+              placeholder="Buscar estación..."
+              aria-label="Buscar en la guía"
+              autoComplete="off"
+              className="w-full h-9 rounded-lg border border-stone-300 pl-3 pr-9 text-base sm:text-xs focus:outline-none focus:border-[#FF6A00]"
+            />
+            {query !== '' && (
+              <button
+                type="button"
+                onClick={() => {
+                  setQuery('');
+                  searchRef.current?.focus();
+                }}
+                aria-label="Borrar búsqueda"
+                className="absolute right-0 top-0 h-9 w-9 flex items-center justify-center text-stone-500 hover:text-stone-900 text-lg leading-none cursor-pointer"
+              >
+                ✕
+              </button>
+            )}
+          </div>
 
           <div className="flex flex-wrap items-center gap-1" aria-label="Filtrar por línea">
             {LINE_IDS.map((id) => (
