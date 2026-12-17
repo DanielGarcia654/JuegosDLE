@@ -1035,6 +1035,10 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog }) => 
                 </p>
                 <ul className="space-y-1.5 mb-3.5 bg-stone-50 border border-stone-100 rounded-lg p-3 text-[11px] text-stone-700">
                   <li>
+                    <strong>Colores:</strong> 🟩 verde = correcto · 🟨 amarillo = cerca ·{' '}
+                    <span className="font-bold text-rose-600">🟥 rojo = equivocado</span>.
+                  </li>
+                  <li>
                     <strong>Línea(s):</strong> 🟩 exactas · 🟨 comparten línea de transbordo.
                   </li>
                   <li>
