@@ -362,5 +362,5 @@ export function buildMetroShareText(params: {
   });
 
   const streakLine = streak > 0 ? `\n🔥 Racha: ${streak} ${streak === 1 ? 'día' : 'días'}` : '';
-  return `🚇 METRODLE #${dayNumber} — ${modeLabel} (${score})\n${rows.join(mode === 'heat' || mode === 'blur' ? '' : '\n')}${streakLine}\n${domain}`;
+  return `🚇 METRODLE #${dayNumber} — ${modeLabel} (${score})\n${rows.join(mode === 'heat' || mode === 'blur' ? '' : '\n')}${streakLine}\nJuega tu propio reto: ${domain}`;
 }

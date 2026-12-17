@@ -88,7 +88,7 @@ export const StationSearchInput: React.FC<StationSearchInputProps> = ({
             type="text"
             disabled={disabled}
             autoComplete="off"
-            placeholder="Escribe una estación (ej. Pantitlán)..."
+            placeholder="Escribe una estación..."
             value={query}
             onFocus={() => setIsOpen(true)}
             onChange={(e) => {
@@ -107,6 +107,22 @@ export const StationSearchInput: React.FC<StationSearchInputProps> = ({
           </button>
         </div>
       </form>
+      {query === '' && guessedIds.size === 0 && !disabled && (
+        <p className="mt-1.5 text-center text-[11px] text-stone-500">
+          ¿No sabes por dónde empezar?{' '}
+          <button
+            type="button"
+            onClick={() => {
+              setQuery('Pantitlán');
+              setIsOpen(true);
+              inputRef.current?.focus();
+            }}
+            className="font-bold text-[#C2410C] underline underline-offset-2 cursor-pointer"
+          >
+            Prueba con Pantitlán
+          </button>
+        </p>
+      )}
 
       {/* Lista de sugerencias */}
       {isOpen && query.trim().length > 0 && !disabled && (

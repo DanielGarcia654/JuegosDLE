@@ -1014,7 +1014,7 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog }) => 
                   onClick={dismissHelp}
                   className="w-full py-2 rounded-lg font-bold text-xs uppercase tracking-wider text-white bg-[#C2410C] hover:bg-[#9A3412] cursor-pointer transition-colors"
                 >
-                  ¡A jugar!
+                  Empezar en Clásico
                 </button>
 
                 <p className="mt-3 text-[10px] leading-snug text-stone-400 text-center">

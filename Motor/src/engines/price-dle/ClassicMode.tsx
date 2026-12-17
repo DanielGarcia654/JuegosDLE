@@ -1,4 +1,5 @@
 import React, { useRef, useState } from 'react';
+import { ProductImage } from './ProductImage';
 import { NextGameCard } from '../shared/NextGameCard';
 import type { GameConfig, PriceItem } from '../../../configuracion/types';
 import {
@@ -166,12 +167,7 @@ export const ClassicMode: React.FC<ClassicModeProps> = ({
         }`}
       >
         <div className="w-full h-56 bg-white rounded-lg flex items-center justify-center p-3">
-          <img
-            src={item.image}
-            alt={item.name}
-            className="max-h-full max-w-full object-contain"
-            loading="eager"
-          />
+          <ProductImage key={item.id} src={item.image} alt={item.name} />
         </div>
         <div className="pt-2.5 pb-0.5 text-center border-t border-slate-100">
           <h2 className="text-sm font-bold text-slate-800 leading-snug">{item.name}</h2>

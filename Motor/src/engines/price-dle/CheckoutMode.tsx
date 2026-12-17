@@ -1,4 +1,5 @@
 import React, { useRef, useState } from 'react';
+import { ProductImage } from './ProductImage';
 import { NextGameCard } from '../shared/NextGameCard';
 import type { GameConfig, PriceItem } from '../../../configuracion/types';
 import {
@@ -200,12 +201,7 @@ export const CheckoutMode: React.FC<CheckoutModeProps> = ({
               className="bg-white rounded-xl border border-sky-200/90 shadow-sm p-3.5 animate-card-swap"
             >
               <div className="w-full h-56 bg-white rounded-lg flex items-center justify-center p-3">
-                <img
-                  src={currentItem.image}
-                  alt={currentItem.name}
-                  className="max-h-full max-w-full object-contain"
-                  loading="eager"
-                />
+                <ProductImage key={currentItem.id} src={currentItem.image} alt={currentItem.name} />
               </div>
               <div className="pt-2.5 pb-0.5 text-center border-t border-slate-100">
                 <h2 className="text-sm font-bold text-slate-800 leading-snug">

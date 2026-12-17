@@ -298,7 +298,7 @@ export function buildClassicShareText(params: {
     return `${arrow}${color}`;
   });
   const streakLine = streak > 0 ? `\n🔥 Racha: ${streak} ${streak === 1 ? 'día' : 'días'}` : '';
-  return `${emoji} ${shortName} #${dayNumber} — Clásico (${scoreLabel})\n${rows.join(' ')}${streakLine}\n${domain}`;
+  return `${emoji} ${shortName} #${dayNumber} — Clásico (${scoreLabel})\n${rows.join(' ')}${streakLine}\nJuega tu propio reto: ${domain}`;
 }
 
 export function buildCheckoutShareText(params: {
@@ -321,5 +321,5 @@ export function buildCheckoutShareText(params: {
     })
     .join('');
 
-  return `${emoji} ${shortName} #${dayNumber} — Caja (${totalScore.toLocaleString('es-MX')}/${maxScore.toLocaleString('es-MX')} pts)\n${icons}\n🧾 Ticket real: ${formatMxnFixed(realTotal)}\n${domain}`;
+  return `${emoji} ${shortName} #${dayNumber} — Caja (${totalScore.toLocaleString('es-MX')}/${maxScore.toLocaleString('es-MX')} pts)\n${icons}\n🧾 Ticket real: ${formatMxnFixed(realTotal)}\nJuega tu propio reto: ${domain}`;
 }

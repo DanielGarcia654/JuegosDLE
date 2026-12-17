@@ -80,7 +80,7 @@ const schema = {
               class="block rounded-xl py-3.5 text-center text-sm font-bold uppercase tracking-wider text-white shadow-sm active:scale-[0.99] transition-transform"
               style={`background-color:${detail.metrodle.color}`}
             >
-              Jugar el reto de hoy →
+              <span data-cta="metrodle">Jugar el reto de hoy →</span>
             </a>
             <p class="text-[11px] text-stone-500 leading-snug">
               Tu reto de hoy se guarda en tu navegador: puedes seguirlo más tarde y practicar sin límite.
@@ -102,7 +102,7 @@ const schema = {
               <span class="block text-xs leading-snug text-stone-600">Adivina el precio real de productos de farmacia.</span>
             </span>
             <span class="shrink-0 rounded-lg px-3 py-2 text-[11px] font-bold uppercase tracking-wider text-white" style={`background-color:${detail.simidle.color}`}>
-              Jugar →
+              <span data-cta="simidle">Jugar →</span>
             </span>
           </a>
         )
@@ -191,4 +191,30 @@ const schema = {
     </section>
   </main>
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <script is:inline>
+    // Muestra «Continuar» si ya hay una partida de hoy en curso en este dispositivo
+    (() => {
+      try {
+        const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Mexico_City', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+        const g = (t) => parts.find((p) => p.type === t).value;
+        const today = g('year') + '-' + g('month') + '-' + g('day');
+        const labels = { metrodle: 'Continuar tu reto de hoy →', simidle: 'Continuar →' };
+        for (const id of ['metrodle', 'simidle']) {
+          const raw = localStorage.getItem(id + ':day:' + today);
+          if (!raw) continue;
+          const day = JSON.parse(raw);
+          const playing = ['classic', 'radar', 'heat', 'blur', 'checkout'].some((m) => {
+            const x = day[m];
+            const n = x && (x.guessIds || x.guesses || []).length;
+            return x && n > 0 && x.status === 'playing';
+          });
+          const el = document.querySelector('[data-cta="' + id + '"]');
+          if (playing && el) el.textContent = labels[id];
+        }
+      } catch {
+        // sin almacenamiento: se queda el texto por defecto
+      }
+    })();
+  </script>
+
 </BaseLayout>
