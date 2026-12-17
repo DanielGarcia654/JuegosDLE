@@ -43,6 +43,7 @@ export const PriceDleApp: React.FC<PriceDleAppProps> = ({ config, catalog }) => 
   const [hasSelectedMode, setHasSelectedMode] = useState(false);
   const [helpScope, setHelpScope] = useState<HelpScope>('both');
   const [practiceSeed, setPracticeSeed] = useState<string | null>(null);
+  const [practiceExclude, setPracticeExclude] = useState<string[]>([]);
   const [soundEnabled, setSoundEnabled] = useState(true);
   // Solo se abre al entrar si no hay sesión activa de los últimos 30 minutos ni actividad hoy
   const [showHelp, setShowHelp] = useState(false);
@@ -62,7 +63,7 @@ export const PriceDleApp: React.FC<PriceDleAppProps> = ({ config, catalog }) => 
   const [stats, setStats] = useState<PlayerStats>(getDefaultStats);
   const [hydrated, setHydrated] = useState(false);
   const [showNextGame, setShowNextGame] = useState(false);
-  // Semilla de esta visita: se sortea al azar y se fija al primer intento del día
+  // Semilla del reto del día: la fecha (zona de México), igual para todos los jugadores
   const [session, setSession] = useState<{ seed: string; exclude: string[] }>({
     seed: getTodayDateStr(config.rules!.timezone),
     exclude: [],
@@ -103,12 +104,11 @@ export const PriceDleApp: React.FC<PriceDleAppProps> = ({ config, catalog }) => 
       const hadProgress =
         (parsedDay?.classic?.guesses?.length ?? 0) > 0 ||
         (parsedDay?.checkout?.guesses?.length ?? 0) > 0;
-      if (parsedDay?.seed) {
+      // El reto del día es igual para todos (semilla = fecha). Solo se respeta una semilla guardada
+      // si ya hay una partida en curso con ella (progreso de antes de volver al reto diario).
+      if (parsedDay?.seed && hadProgress) {
         setSession({ seed: parsedDay.seed, exclude: parsedDay.exclude ?? [] });
-      } else if (!hadProgress) {
-        setSession({ seed: freshSeed(), exclude: loadRecent(recentKey) });
       }
-      // Con progreso guardado antes de las semillas al azar se conserva el reto de ese día
       const savedStats = localStorage.getItem(statsStorageKey);
       if (savedStats) setStats({ ...getDefaultStats(), ...JSON.parse(savedStats) });
       const savedSound = localStorage.getItem(soundStorageKey);
@@ -196,10 +196,12 @@ export const PriceDleApp: React.FC<PriceDleAppProps> = ({ config, catalog }) => 
 
   const activeSeed = practiceSeed ?? session.seed;
   const isPractice = practiceSeed !== null;
+  // En práctica (modo al azar) se evitan los productos vistos hace poco; el reto del día no excluye nada
+  const exclude = isPractice ? practiceExclude : session.exclude;
 
   const classicItem = useMemo(
-    () => pickDailyClassicItem(catalog.items, config.id, activeSeed, session.exclude),
-    [catalog.items, config.id, activeSeed, session.exclude]
+    () => pickDailyClassicItem(catalog.items, config.id, activeSeed, exclude),
+    [catalog.items, config.id, activeSeed, exclude]
   );
 
   const checkoutItems = useMemo(
@@ -210,9 +212,9 @@ export const PriceDleApp: React.FC<PriceDleAppProps> = ({ config, catalog }) => 
         activeSeed,
         rules.checkoutRounds,
         classicItem.id,
-        session.exclude
+        exclude
       ),
-    [catalog.items, config.id, activeSeed, rules.checkoutRounds, classicItem.id, session.exclude]
+    [catalog.items, config.id, activeSeed, rules.checkoutRounds, classicItem.id, exclude]
   );
 
   const activeCheckoutGuesses = isPractice
@@ -222,6 +224,7 @@ export const PriceDleApp: React.FC<PriceDleAppProps> = ({ config, catalog }) => 
   const startPractice = () => {
     playRegisterBeep(soundEnabled);
     touchHelpSession();
+    setPracticeExclude(loadRecent(recentKey));
     setPracticeSeed(`practice-${freshSeed()}`);
     setPracticeClassic({ guesses: [], status: 'playing' });
     setPracticeCheckoutGuesses([]);

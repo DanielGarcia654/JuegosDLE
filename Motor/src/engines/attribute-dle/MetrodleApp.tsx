@@ -77,6 +77,7 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog }) => 
   const [hasSelectedMode, setHasSelectedMode] = useState(false);
   const [helpScope, setHelpScope] = useState<HelpScope>('both');
   const [practiceSeed, setPracticeSeed] = useState<string | null>(null);
+  const [practiceExclude, setPracticeExclude] = useState<string[]>([]);
   const [soundEnabled, setSoundEnabled] = useState(true);
   const [showHelp, setShowHelp] = useState(false);
   const [showStats, setShowStats] = useState(false);
@@ -92,7 +93,7 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog }) => 
   const [stats, setStats] = useState<MetroPlayerStats>(getDefaultMetroStats);
   const [hydrated, setHydrated] = useState(false);
   const [showNextGame, setShowNextGame] = useState(false);
-  // Semilla de esta visita: se sortea al azar y se fija al primer intento del día
+  // Semilla del reto del día: la fecha (zona de México), igual para todos los jugadores
   const [session, setSession] = useState<{ seed: string; exclude: string[] }>({
     seed: todayStr,
     exclude: [],
@@ -133,12 +134,11 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog }) => 
       const hadProgress = (['classic', 'radar', 'heat', 'blur'] as const).some(
         (m) => (parsedDay?.[m]?.guessIds?.length ?? 0) > 0
       );
-      if (parsedDay?.seed) {
+      // El reto del día es igual para todos (semilla = fecha). Solo se respeta una semilla guardada
+      // si ya hay una partida en curso con ella (progreso de antes de volver al reto diario).
+      if (parsedDay?.seed && hadProgress) {
         setSession({ seed: parsedDay.seed, exclude: parsedDay.exclude ?? [] });
-      } else if (!hadProgress) {
-        setSession({ seed: freshSeed(), exclude: loadRecent(recentKey) });
       }
-      // Con progreso guardado antes de las semillas al azar se conserva el reto de ese día
       const savedStats = localStorage.getItem(statsStorageKey);
       if (savedStats) {
         setStats(
@@ -233,7 +233,8 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog }) => 
   const isPractice = practiceSeed !== null;
   const activeSeed = practiceSeed ?? session.seed;
 
-  const recent = session.exclude;
+  // En práctica (modo al azar) se evitan las estaciones vistas hace poco; el reto del día no excluye nada
+  const recent = isPractice ? practiceExclude : session.exclude;
 
   const classicTarget = useMemo(
     () => pickDailyMetroStation(catalog.stations, 'classic', activeSeed, [], recent),
@@ -301,6 +302,7 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog }) => 
   const startPractice = () => {
     playRegisterBeep(soundEnabled);
     touchHelpSession();
+    setPracticeExclude(loadRecent(recentKey));
     setPracticeSeed(`practice-${freshSeed()}`);
     setPracticeIds(NO_PRACTICE);
   };

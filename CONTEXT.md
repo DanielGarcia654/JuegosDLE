@@ -44,13 +44,11 @@ Modos y intentos: Clásico 6, Radar 6, Papa caliente 6, Difuso 5 (constantes `ME
 - Texto: usar "profundidad" / "más profunda", nunca "honda".
 - Simidle: Clásico 6 intentos (`configuracion/juegos.ts`), Mostrador 5 rondas.
 
-## Aleatoriedad (decisión importante)
-**Ya no hay reto diario compartido.** Cada visita sortea una semilla con `crypto.getRandomValues` (`shared/randomSeed.ts`).
-- Sin progreso del día → recargar cambia la respuesta.
-- En el primer intento se guarda `seed` + `exclude` en el estado del día (`<juego>:day:<fecha>`), así recargar a media partida conserva la respuesta.
-- `exclude` = snapshot de las últimas 40 respuestas vistas (`<juego>:recent:v1`), exclusión "suave" (se ignora si el pool queda < 20).
-- Progreso guardado antes de este cambio (sin `seed`) usa la fecha como semilla.
-- Estadísticas y rachas siguen contándose por día (zona `America/Mexico_City`).
+## Reto del día y modo al azar (decisión importante, 17-dic-2026)
+**Hay reto diario compartido otra vez**: la semilla del día es la fecha (`America/Mexico_City`), así que todos los jugadores ven la misma estación/producto durante 24 h y cambia a las 00:00. Recargar nunca cambia la respuesta.
+- El modo al azar (botón 🎲 / «Practicar») usa `freshSeed()` (`shared/randomSeed.ts`) y evita lo visto hace poco (`<juego>:recent:v1`, exclusión suave si el pool queda < 20).
+- Se respeta una semilla guardada del día solo si ya hay una partida en curso con ella (progreso de la etapa de semillas al azar por visita).
+- Estadísticas y rachas se cuentan por día (zona `America/Mexico_City`).
 - Antes de hidratar, la semilla inicial es la fecha (para que SSR coincida); el Difuso muestra un placeholder hasta hidratar.
 
 ## Navegación / monetización
