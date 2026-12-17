@@ -101,7 +101,7 @@ export const StationSearchInput: React.FC<StationSearchInputProps> = ({
           <button
             type="submit"
             disabled={disabled}
-            className="shrink-0 px-4 font-bold text-xs uppercase tracking-wider text-white bg-[#FF6A00] hover:bg-[#EA580C] disabled:opacity-50 cursor-pointer transition-colors"
+            className="shrink-0 px-4 font-bold text-xs uppercase tracking-wider text-white bg-[#C2410C] hover:bg-[#9A3412] disabled:opacity-50 cursor-pointer transition-colors"
           >
             Probar
           </button>

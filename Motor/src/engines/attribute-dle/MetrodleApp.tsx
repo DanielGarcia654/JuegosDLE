@@ -602,7 +602,7 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog }) => 
                   baseShareText={baseShareText}
                   shareDomain={config.shareDomain}
                   timezone={METRO_TIMEZONE}
-                  buttonColor="#FF6A00"
+                  buttonColor="#C2410C"
                   nextMessage="Vuelve mañana para conocer la siguiente estación"
                   countdownColor="#EA580C"
                   boxClassName="bg-orange-50/80 border border-orange-200/80"
@@ -1012,7 +1012,7 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog }) => 
                 <button
                   type="button"
                   onClick={dismissHelp}
-                  className="w-full py-2 rounded-lg font-bold text-xs uppercase tracking-wider text-white bg-[#FF6A00] hover:bg-[#EA580C] cursor-pointer transition-colors"
+                  className="w-full py-2 rounded-lg font-bold text-xs uppercase tracking-wider text-white bg-[#C2410C] hover:bg-[#9A3412] cursor-pointer transition-colors"
                 >
                   ¡A jugar!
                 </button>
@@ -1067,7 +1067,7 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog }) => 
                   <button
                     type="button"
                     onClick={dismissHelp}
-                    className="flex-1 py-2 rounded-lg font-bold text-xs uppercase tracking-wider text-white bg-[#FF6A00] hover:bg-[#EA580C] cursor-pointer"
+                    className="flex-1 py-2 rounded-lg font-bold text-xs uppercase tracking-wider text-white bg-[#C2410C] hover:bg-[#9A3412] cursor-pointer"
                   >
                     Jugar Clásico
                   </button>
@@ -1087,7 +1087,7 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog }) => 
                 <button
                   type="button"
                   onClick={dismissHelp}
-                  className="w-full py-2 rounded-lg font-bold text-xs uppercase tracking-wider text-white bg-[#FF6A00] hover:bg-[#EA580C] cursor-pointer"
+                  className="w-full py-2 rounded-lg font-bold text-xs uppercase tracking-wider text-white bg-[#C2410C] hover:bg-[#9A3412] cursor-pointer"
                 >
                   Jugar Papa caliente
                 </button>
@@ -1104,7 +1104,7 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog }) => 
                 <button
                   type="button"
                   onClick={dismissHelp}
-                  className="w-full py-2 rounded-lg font-bold text-xs uppercase tracking-wider text-white bg-[#FF6A00] hover:bg-[#EA580C] cursor-pointer"
+                  className="w-full py-2 rounded-lg font-bold text-xs uppercase tracking-wider text-white bg-[#C2410C] hover:bg-[#9A3412] cursor-pointer"
                 >
                   Jugar Difuso
                 </button>
@@ -1133,7 +1133,7 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog }) => 
                   <button
                     type="button"
                     onClick={dismissHelp}
-                    className="flex-1 py-2 rounded-lg font-bold text-xs uppercase tracking-wider text-white bg-[#FF6A00] hover:bg-[#EA580C] cursor-pointer"
+                    className="flex-1 py-2 rounded-lg font-bold text-xs uppercase tracking-wider text-white bg-[#C2410C] hover:bg-[#9A3412] cursor-pointer"
                   >
                     Jugar Radar
                   </button>

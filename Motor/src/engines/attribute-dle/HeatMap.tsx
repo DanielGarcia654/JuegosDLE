@@ -248,7 +248,7 @@ export const HeatMap: React.FC<HeatMapProps> = ({
             onPick(picked);
             setPicked(null);
           }}
-          className="animate-reveal w-full py-2 rounded-lg text-xs font-bold text-white bg-[#FF6A00] hover:bg-[#EA580C] cursor-pointer"
+          className="animate-reveal w-full py-2 rounded-lg text-xs font-bold text-white bg-[#C2410C] hover:bg-[#9A3412] cursor-pointer"
         >
           Probar {picked.name}
         </button>
