@@ -8,5 +8,12 @@
     "binding": "ASSETS",
     "run_worker_first": true
   },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "juegosdle-stats",
+      "database_id": "d7a200fa-8f8f-4de4-b56d-6ad72fcd53da"
+    }
+  ],
   "observability": { "enabled": true }
 }
