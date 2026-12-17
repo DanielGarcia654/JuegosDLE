@@ -31,6 +31,7 @@ import { StationSearchInput } from './StationSearchInput';
 import { NextGameCard } from '../shared/NextGameCard';
 import { NextGameModal, shouldSuggestNextGame } from '../shared/NextGameModal';
 import { freshSeed, loadRecent, pushRecent } from '../shared/randomSeed';
+import { useModalFocus } from '../shared/useModalFocus';
 
 type HelpScope = 'both' | MetroGameMode;
 
@@ -115,6 +116,11 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog }) => 
     setShowHelp(false);
     touchHelpSession();
   };
+
+  useModalFocus(
+    showNextGame ? 'next' : showHelp ? 'help' : showStats ? 'stats' : null,
+    () => (showNextGame ? setShowNextGame(false) : showHelp ? dismissHelp() : setShowStats(false))
+  );
 
   useEffect(() => {
     try {

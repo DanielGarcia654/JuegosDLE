@@ -8,14 +8,14 @@ const metro = loadMetroCatalog();
 const simi = loadPriceCatalog('simidle');
 const detail: Record<string, { color: string; soft: string; border: string; modes: string[]; facts: string }> = {
   simidle: {
-    color: '#0095DA',
+    color: '#0077B6',
     soft: '#EAF6FC',
     border: '#BFE3F6',
     modes: ['Clásico · 6 intentos', 'Mostrador · 5 rondas'],
     facts: `${simi.totalItems} productos`,
   },
   metrodle: {
-    color: '#FF6A00',
+    color: '#C2410C',
     soft: '#FFF4EA',
     border: '#FDD3AE',
     modes: ['Clásico', 'Radar', 'Papa caliente', 'Difuso'],
@@ -44,12 +44,12 @@ const schema = {
   title={`${SITIO_INFO.suiteName} — Juegos de adivinanza gratis en español: Metro CDMX y precios en MXN`}
   description="JuegosDLE reúne juegos gratuitos estilo Wordle hechos en México: Metrodle (estaciones del Metro CDMX) y Simidle (precios en pesos). Sin registro."
   canonicalPath="/"
-  bodyClass="bg-linear-to-b from-[#FFF7ED] via-[#F8FAFC] to-[#E6F3FB]"
+  bodyClass="bg-linear-to-b from-[#F3F1FB] via-[#F8FAFC] to-[#EEF2F9]"
 >
   <main class="w-full max-w-2xl mx-auto px-4 pt-8 pb-8 space-y-8">
     <header class="text-center space-y-2">
       <h1 class="font-display text-4xl sm:text-5xl font-bold uppercase tracking-wide leading-none">
-        <span class="text-stone-900">JUEGOS</span><span class="text-[#FF6A00]">DLE</span>
+        <span class="text-[#1E1B4B]">JUEGOS</span><span class="text-[#D6246E]">DLE</span>
       </h1>
       <p class="text-sm text-stone-600 max-w-md mx-auto leading-relaxed">
         Juegos de adivinanza gratuitos, en español y hechos en México. Partidas cortas, pistas en cada
@@ -66,7 +66,7 @@ const schema = {
             style={`background-color:${detail.metrodle.soft};border-color:${detail.metrodle.color}`}
           >
             <div class="flex items-center gap-3">
-              <span class="text-5xl" aria-hidden="true">{main.emoji}</span>
+              <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/80 text-3xl" aria-hidden="true">{main.emoji}</span>
               <div class="min-w-0">
                 <div class="font-display text-3xl font-bold uppercase leading-none text-stone-900">{main.name}</div>
                 <div class="text-[11px] font-bold uppercase tracking-wider mt-1" style={`color:${detail.metrodle.color}`}>
@@ -93,16 +93,13 @@ const schema = {
         second && (
           <a
             href="/simidle"
-            class="flex items-center gap-3 rounded-xl border p-3.5 transition-transform active:scale-[0.99]"
+            class="flex items-center gap-3 rounded-xl border p-3 transition-transform active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0077B6]"
             style={`background-color:${detail.simidle.soft};border-color:${detail.simidle.border}`}
           >
-            <span class="text-3xl shrink-0" aria-hidden="true">{second.emoji}</span>
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/80 text-2xl" aria-hidden="true">{second.emoji}</span>
             <span class="min-w-0 flex-1">
               <span class="block font-display text-lg font-bold uppercase leading-tight text-stone-900">{second.name}</span>
-              <span class="block text-[11px] leading-snug text-stone-600">{second.tagline}</span>
-              <span class="block text-[10px] font-bold uppercase tracking-wider mt-0.5" style={`color:${detail.simidle.color}`}>
-                {detail.simidle.facts} · {detail.simidle.modes.join(' · ')}
-              </span>
+              <span class="block text-xs leading-snug text-stone-600">Adivina el precio real de productos de farmacia.</span>
             </span>
             <span class="shrink-0 rounded-lg px-3 py-2 text-[11px] font-bold uppercase tracking-wider text-white" style={`background-color:${detail.simidle.color}`}>
               Jugar →
@@ -113,49 +110,76 @@ const schema = {
       {
         upcoming.length > 0 && (
           <p class="text-center text-xs text-stone-400">
-            Próximamente: {upcoming.map((g) => `${g.emoji} ${g.name}`).join(' · ')}
+            Próximamente: {upcoming.map((g) => g.name).join(' · ')}
           </p>
         )
       }
     </section>
 
-    <section class="rounded-xl bg-white/80 border border-stone-200 p-5 space-y-3 text-xs text-stone-600 leading-relaxed">
-      <h2 class="font-display text-base font-bold uppercase text-stone-900">Cómo funcionan</h2>
-      <p>
-        Cada juego esconde una respuesta (una estación del Metro o el precio de un producto). Haces un
-        intento, el juego te dice qué tan cerca estás y usas esas pistas para acercarte. Cuando
-        empiezas una partida nueva, la respuesta se sortea al azar en tu dispositivo, así que siempre
-        hay algo distinto que descubrir.
+    <section aria-labelledby="how-heading" class="space-y-3">
+      <h2 id="how-heading" class="font-display text-xl font-bold uppercase text-stone-900">Cómo funcionan</h2>
+      <ol class="grid gap-3 sm:grid-cols-3">
+        <li class="rounded-xl border border-stone-200 bg-white p-4">
+          <span class="font-display text-3xl font-bold text-[#D6246E] leading-none">1</span>
+          <p class="mt-1 text-sm font-bold text-stone-900">Haz un intento</p>
+          <p class="mt-1 text-xs text-stone-600 leading-snug">Elige una estación o un producto. La respuesta se sortea al azar en tu dispositivo.</p>
+        </li>
+        <li class="rounded-xl border border-stone-200 bg-white p-4">
+          <span class="font-display text-3xl font-bold text-[#D6246E] leading-none">2</span>
+          <p class="mt-1 text-sm font-bold text-stone-900">Lee las pistas</p>
+          <div class="mt-2 flex gap-1.5" aria-label="Ejemplo de colores de pistas: verde acierto, amarillo cerca, gris lejos">
+            <span class="flex h-8 w-8 items-center justify-center rounded-md bg-emerald-500 text-sm font-bold text-white" aria-hidden="true">✓</span>
+            <span class="flex h-8 w-8 items-center justify-center rounded-md bg-amber-400 text-sm font-bold text-stone-900" aria-hidden="true">=</span>
+            <span class="flex h-8 w-8 items-center justify-center rounded-md bg-stone-300 text-sm font-bold text-stone-700" aria-hidden="true">✕</span>
+            <span class="flex h-8 w-8 items-center justify-center rounded-md bg-stone-100 border border-stone-200 text-sm font-bold text-stone-700" aria-hidden="true">↑</span>
+          </div>
+          <p class="mt-1.5 text-xs text-stone-600 leading-snug">Verde es acierto, amarillo es cerca y la flecha te dice hacia dónde ir.</p>
+        </li>
+        <li class="rounded-xl border border-stone-200 bg-white p-4">
+          <span class="font-display text-3xl font-bold text-[#D6246E] leading-none">3</span>
+          <p class="mt-1 text-sm font-bold text-stone-900">Acércate y gana</p>
+          <p class="mt-1 text-xs text-stone-600 leading-snug">Usa cada pista para reducir opciones. Tus rachas se guardan solo en tu navegador.</p>
+        </li>
+      </ol>
+      <p class="text-xs text-stone-500">
+        Gratis, sin cuentas ni contraseñas, pensado para todo público y con datos públicos de referencia.
       </p>
-      <ul class="list-disc pl-5 space-y-1">
-        <li>Gratis, sin cuentas ni contraseñas.</li>
-        <li>Tus rachas y estadísticas se guardan solo en tu navegador.</li>
-        <li>Pensados para todo público, con datos públicos de referencia.</li>
-      </ul>
     </section>
 
-    <section class="space-y-2" aria-labelledby="guides-heading">
-      <h2 id="guides-heading" class="font-display text-base font-bold uppercase text-stone-900">
+    <section class="space-y-3" aria-labelledby="guides-heading">
+      <h2 id="guides-heading" class="font-display text-xl font-bold uppercase text-stone-900">
         Guías y datos curiosos
       </h2>
-      <div class="grid gap-2.5 sm:grid-cols-2">
-        <a href="/metro/linea-1" class="rounded-xl bg-white/80 border border-stone-200 p-3.5 hover:bg-white transition-colors">
-          <span class="block font-bold text-sm text-stone-900">🌸 Línea 1 del Metro</span>
-          <span class="block text-xs text-stone-600 mt-0.5">Observatorio – Pantitlán: historia, estaciones y consejos.</span>
-        </a>
-        <a href="/metro/linea-12" class="rounded-xl bg-white/80 border border-stone-200 p-3.5 hover:bg-white transition-colors">
-          <span class="block font-bold text-sm text-stone-900">🟡 Línea 12 del Metro</span>
-          <span class="block text-xs text-stone-600 mt-0.5">Tláhuac – Mixcoac: historia, estaciones y consejos.</span>
-        </a>
-        <a href="/guia-metro" class="rounded-xl bg-white/80 border border-stone-200 p-3.5 hover:bg-white transition-colors">
-          <span class="block font-bold text-sm text-stone-900">🚇 Guía del Metro CDMX</span>
-          <span class="block text-xs text-stone-600 mt-0.5">Líneas, profundidad, estaciones más concurridas y consejos para ganar.</span>
-        </a>
-        <a href="/guia-precios" class="rounded-xl bg-white/80 border border-stone-200 p-3.5 hover:bg-white transition-colors">
-          <span class="block font-bold text-sm text-stone-900">💊 Guía de precios</span>
-          <span class="block text-xs text-stone-600 mt-0.5">Rangos por categoría y trucos para adivinar el precio.</span>
-        </a>
-      </div>
+      <ul class="grid gap-2.5 sm:grid-cols-2">
+        {
+          [
+            { href: '/metro/linea-1', badge: '1', bg: '#F04E98', fg: '#FFFFFF', title: 'Línea 1', sub: 'Observatorio – Pantitlán: la línea con la que empezó todo.' },
+            { href: '/metro/linea-12', badge: '12', bg: '#B09A5B', fg: '#FFFFFF', title: 'Línea 12', sub: 'Tláhuac – Mixcoac: la línea dorada, de 2012.' },
+            { href: '/guia-metro', badge: '🚇', bg: '#C2410C', fg: '#FFFFFF', title: 'Guía del Metro CDMX', sub: 'Las 12 líneas, profundidad, estaciones más concurridas y consejos.' },
+            { href: '/guia-precios', badge: '💊', bg: '#0077B6', fg: '#FFFFFF', title: 'Guía de precios', sub: 'Rangos por categoría y trucos para adivinar el precio.' },
+          ].map((g) => (
+            <li>
+              <a
+                href={g.href}
+                class="group flex items-center gap-3 rounded-xl border border-stone-200 bg-white p-3 transition-all hover:-translate-y-0.5 hover:border-stone-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D6246E]"
+              >
+                <span
+                  class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full font-display text-xl font-bold"
+                  style={`background-color:${g.bg};color:${g.fg}`}
+                  aria-hidden="true"
+                >
+                  {g.badge}
+                </span>
+                <span class="min-w-0 flex-1">
+                  <span class="block text-sm font-bold text-stone-900">{g.title}</span>
+                  <span class="block text-xs text-stone-600 leading-snug">{g.sub}</span>
+                </span>
+                <span class="text-stone-300 transition-colors group-hover:text-stone-700" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
     </section>
 
     <section class="text-center text-xs text-stone-500 space-y-1">

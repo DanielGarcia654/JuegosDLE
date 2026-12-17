@@ -2,8 +2,8 @@ import React, { useEffect } from 'react';
 import { LISTA_JUEGOS } from '../../../configuracion/juegos';
 
 const ACCENT: Record<string, { bg: string; hover: string; soft: string; border: string }> = {
-  simidle: { bg: '#0095DA', hover: '#007DB8', soft: '#EAF6FC', border: '#BFE3F6' },
-  metrodle: { bg: '#FF6A00', hover: '#EA580C', soft: '#FFF4EA', border: '#FDD3AE' },
+  simidle: { bg: '#0077B6', hover: '#006399', soft: '#EAF6FC', border: '#BFE3F6' },
+  metrodle: { bg: '#C2410C', hover: '#9A3412', soft: '#FFF4EA', border: '#FDD3AE' },
 };
 const FALLBACK = { bg: '#44403C', hover: '#292524', soft: '#F5F5F4', border: '#D6D3D1' };
 

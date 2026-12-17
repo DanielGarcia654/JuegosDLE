@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { useModalFocus } from '../shared/useModalFocus';
 import type { GameConfig, PriceCatalog } from '../../../configuracion/types';
 import {
   getDayNumber,
@@ -85,6 +86,11 @@ export const PriceDleApp: React.FC<PriceDleAppProps> = ({ config, catalog }) => 
     setShowHelp(false);
     touchHelpSession();
   };
+
+  useModalFocus(
+    showNextGame ? 'next' : showHelp ? 'help' : showStats ? 'stats' : null,
+    () => (showNextGame ? setShowNextGame(false) : showHelp ? dismissHelp() : setShowStats(false))
+  );
 
   useEffect(() => {
     try {
