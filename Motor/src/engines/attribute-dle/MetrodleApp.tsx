@@ -733,6 +733,22 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog }) => 
         )}
 
         {/* Tabla de pistas (Clásico) o Lista de Radar */}
+        {mode === 'classic' && (
+          <ul
+            aria-label="Significado de los colores"
+            className="max-w-md mx-auto mb-2.5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] font-semibold text-stone-600"
+          >
+            <li className="flex items-center gap-1">
+              <span className="h-3 w-3 rounded-sm bg-emerald-500" aria-hidden="true" /> Verde: correcto
+            </li>
+            <li className="flex items-center gap-1">
+              <span className="h-3 w-3 rounded-sm bg-amber-400" aria-hidden="true" /> Amarillo: cerca
+            </li>
+            <li className="flex items-center gap-1">
+              <span className="h-3 w-3 rounded-sm bg-rose-500" aria-hidden="true" /> Rojo: equivocado
+            </li>
+          </ul>
+        )}
         {mode === 'heat' || mode === 'blur' ? null : evaluated.length === 0 ? (
           <div className="max-w-md mx-auto text-center py-6 text-xs text-stone-400">
             {mode === 'classic'
