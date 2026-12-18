@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BrandMark from '../components/BrandMark.astro';
+import { MetroLogo } from '../engines/attribute-dle/MetroLogo';
+import { DoctorMascot } from '../engines/price-dle/pharmacyUi';
 import { LISTA_JUEGOS } from '../../configuracion/juegos';
 import { SITIO_INFO } from '../../configuracion/sitio';
 import { loadMetroCatalog, loadPriceCatalog } from '../../configuracion/loadCatalog';
@@ -68,7 +70,7 @@ const schema = {
             style={`background-color:${detail.metrodle.soft};border-color:${detail.metrodle.color}`}
           >
             <div class="flex items-center gap-3">
-              <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/80 text-3xl" aria-hidden="true">{main.emoji}</span>
+              <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/80" aria-hidden="true"><MetroLogo className="h-10 w-10" /></span>
               <div class="min-w-0">
                 <div class="font-display text-3xl font-bold uppercase leading-none text-stone-900">{main.name}</div>
                 <div class="text-[11px] font-bold uppercase tracking-wider mt-1" style={`color:${detail.metrodle.color}`}>
@@ -98,7 +100,7 @@ const schema = {
             class="flex items-center gap-3 rounded-xl border p-3 transition-transform active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0077B6]"
             style={`background-color:${detail.simidle.soft};border-color:${detail.simidle.border}`}
           >
-            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/80 text-2xl" aria-hidden="true">{second.emoji}</span>
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/80" aria-hidden="true"><DoctorMascot className="h-8 w-8" /></span>
             <span class="min-w-0 flex-1">
               <span class="block font-display text-lg font-bold uppercase leading-tight text-stone-900">{second.name}</span>
               <span class="block text-xs leading-snug text-stone-600">Adivina el precio real de productos de farmacia.</span>
