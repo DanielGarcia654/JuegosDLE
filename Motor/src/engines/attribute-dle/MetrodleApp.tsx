@@ -1226,7 +1226,7 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog }) => 
                 <div className="text-[10px] text-stone-500">Victoria</div>
               </div>
               <div className="bg-stone-50 rounded-lg p-2">
-                <div className="font-display text-xl font-bold text-[#FF6A00]">
+                <div className="font-display text-xl font-bold text-[#C2410C]">
                   {stats.classicStreak}
                 </div>
                 <div className="text-[10px] text-stone-500">Racha</div>

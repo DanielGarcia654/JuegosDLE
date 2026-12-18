@@ -550,7 +550,7 @@ export const PriceDleApp: React.FC<PriceDleAppProps> = ({ config, catalog }) => 
                   >
                     <div className="font-bold text-[#173F7A] flex items-center justify-between">
                       <span>💊 1. Clásico</span>
-                      <span className="text-[10px] text-[#0095DA] uppercase">6 intentos →</span>
+                      <span className="text-[10px] text-[#0077B6] uppercase">6 intentos →</span>
                     </div>
                     <p className="text-slate-600 mt-0.5 leading-snug">
                       Un solo producto con pistas de <strong>⬆️ Más caro</strong> o{' '}
@@ -565,7 +565,7 @@ export const PriceDleApp: React.FC<PriceDleAppProps> = ({ config, catalog }) => 
                   >
                     <div className="font-bold text-[#173F7A] flex items-center justify-between">
                       <span>🧾 2. Mostrador</span>
-                      <span className="text-[10px] text-[#0095DA] uppercase">5 rondas →</span>
+                      <span className="text-[10px] text-[#0077B6] uppercase">5 rondas →</span>
                     </div>
                     <p className="text-slate-600 mt-0.5 leading-snug">
                       5 productos seguidos (1 intento por producto) sumando hasta{' '}
@@ -756,7 +756,7 @@ export const PriceDleApp: React.FC<PriceDleAppProps> = ({ config, catalog }) => 
                 <div className="text-[10px] text-slate-500">Racha</div>
               </div>
               <div className="bg-slate-50 rounded-lg p-2">
-                <div className="font-display text-xl font-bold text-[#0095DA]">
+                <div className="font-display text-xl font-bold text-[#0077B6]">
                   {stats.checkoutBestScore.toLocaleString('es-MX')}
                 </div>
                 <div className="text-[10px] text-slate-500">Mejor Caja</div>
