@@ -75,3 +75,6 @@ Familiar: sin contenido adulto, violencia ni odio; el catálogo de Simidle ya ex
 - Servidor: `src/worker.js` → `POST /api/e` (valida origen y campos con lista permitida, 204 siempre, no guarda IP). Escribe en la tabla `partidas` de D1 (binding `DB`); si no hay binding, no hace nada.
 - Esquema y consultas listas: `db/schema.sql`, `db/consultas.sql`. Base: `juegosdle-stats`. El binding `d1_databases` se añade a `wrangler.jsonc` cuando exista el `database_id`.
 - Aviso de privacidad (sección 3) y aviso legal (sección 5) describen esta medición. Correo de contacto: juegosdle.app@gmail.com.
+
+## Fichas de línea (/metro/linea-X)
+Tienen página las líneas con texto en `LINE_EDITORIAL` (Motor/configuracion/lineasMetro.ts): 1, 2, 3, 7 y 12. Faltan 4, 5, 6, 8, 9, A y B. Fechas, tramos, kilómetros y estaciones por tramo salen de la tabla «Inauguraciones y ampliaciones» de https://www.metro.cdmx.gob.mx/cronologia-del-metro (esa página no trae cierres ni renovaciones: no afirmar nada de eso sin otra fuente). Las pistas salen del catálogo del juego. El texto del encabezado pasa a oscuro cuando el blanco no llega a 3:1 (líneas 3, 7 y 12).
