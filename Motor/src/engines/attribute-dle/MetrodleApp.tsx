@@ -822,9 +822,20 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog }) => 
                     <div className={`${cell} ${cellBg(ev.lines)}`}>
                       <span className={label}>Línea(s)</span>
                       <div className="flex flex-wrap items-center justify-center gap-1">
-                        {ev.station.lines.map((l) => (
-                          <LinePill key={l} lineId={l} meta={catalog.lineMeta[l]} />
-                        ))}
+                        {ev.station.lines.map((l) => {
+                          // En una coincidencia parcial se distingue la línea correcta de la que no está
+                          const inTarget = target.lines.includes(l);
+                          const dim = ev.lines === 'partial' && !inTarget;
+                          return (
+                            <span
+                              key={l}
+                              className={dim ? 'opacity-40' : ''}
+                              title={ev.lines === 'partial' ? (inTarget ? 'Esta línea es correcta' : 'Esta línea no es') : undefined}
+                            >
+                              <LinePill lineId={l} meta={catalog.lineMeta[l]} />
+                            </span>
+                          );
+                        })}
                       </div>
                     </div>
 
@@ -1068,7 +1079,7 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog }) => 
                     <span className="font-bold text-rose-600">🟥 rojo = equivocado</span>.
                   </li>
                   <li>
-                    <strong>Línea(s):</strong> 🟩 exactas · 🟨 comparten línea de transbordo.
+                    <strong>Línea(s):</strong> 🟩 las líneas que probaste son de la estación secreta (aunque ella tenga más por transbordo) · 🟨 solo coincide una de las tuyas.
                   </li>
                   <li>
                     <strong>Profundidad:</strong> Elevada → Superficial → Subterránea → Túnel

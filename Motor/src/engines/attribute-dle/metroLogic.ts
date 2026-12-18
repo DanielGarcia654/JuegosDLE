@@ -76,7 +76,7 @@ export const METRO_LAUNCH_DATE = '2026-12-09';
 export const METRO_TIMEZONE = 'America/Mexico_City';
 export const METRO_CLASSIC_MAX_GUESSES = 6;
 export const METRO_RADAR_MAX_GUESSES = 6;
-export const METRO_HEAT_MAX_GUESSES = 6;
+export const METRO_HEAT_MAX_GUESSES = 10;
 export const METRO_BLUR_MAX_GUESSES = 5;
 
 /** Temperaturas del modo Papa caliente, de más cerca a más lejos. */
@@ -191,6 +191,17 @@ export function bearingCompass(
   return dirs[idx];
 }
 
+/**
+ * Líneas: si todas las líneas de la estación que probaste pertenecen a la estación secreta, es
+ * correcto (verde), aunque la secreta tenga más líneas por ser de transbordo. Si solo coinciden
+ * algunas, es parcial; si ninguna, falla.
+ */
+function compareLines(guessLines: string[], targetLines: string[]): MatchStatus {
+  const target = new Set(targetLines);
+  if (guessLines.length > 0 && guessLines.every((l) => target.has(l))) return 'exact';
+  return guessLines.some((l) => target.has(l)) ? 'partial' : 'miss';
+}
+
 function compareSets(a: string[], b: string[]): MatchStatus {
   const setA = new Set(a);
   const setB = new Set(b);
@@ -205,7 +216,7 @@ export function evaluateMetroGuess(
   target: MetroStation
 ): MetroGuessEval {
   const isWin = guess.id === target.id;
-  const lines = compareSets(guess.lines, target.lines);
+  const lines = compareLines(guess.lines, target.lines);
   const boroughs = compareSets(guess.boroughs, target.boroughs);
 
   // Profundidad / Nivel
