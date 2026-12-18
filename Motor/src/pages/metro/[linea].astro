@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { SITIO_INFO } from '../../../configuracion/sitio';
 import { loadMetroCatalog } from '../../../configuracion/loadCatalog';
 import { LINE_EDITORIAL, LINE_OPENED } from '../../../configuracion/lineasMetro';
+import { LINE_ROUTES } from '../../engines/attribute-dle/lineRoutes';
 
 export function getStaticPaths() {
   return Object.keys(LINE_EDITORIAL).map((id) => ({
@@ -16,8 +17,16 @@ const catalog = loadMetroCatalog();
 const meta = catalog.lineMeta[id];
 const ed = LINE_EDITORIAL[id];
 const own = catalog.stations
-  .filter((s) => s.lines.includes(id))
-  .sort((a, b) => a.name.localeCompare(b.name, 'es'));
+  .filter((s) => s.lines.includes(id));
+// Estaciones en el orden del recorrido (el mismo que usa la Guía de estaciones del juego)
+const route = (LINE_ROUTES[id] ?? '').split(',');
+// Si el encabezado va de un extremo a otro en sentido contrario al de la guía (p. ej. Tláhuac → Mixcoac), se invierte
+if (route[0] === ed.terminals.split(/\s[–-]\s/)[1]) route.reverse();
+const routeIdx = (name: string) => {
+  const i = route.indexOf(name);
+  return i === -1 ? Number.MAX_SAFE_INTEGER : i;
+};
+own.sort((a, b) => routeIdx(a.name) - routeIdx(b.name) || a.name.localeCompare(b.name, 'es'));
 const fmt = (n: number) => n.toLocaleString('es-MX');
 const transfers = own.filter((s) => s.isTransfer);
 const busiest = [...own].sort((a, b) => a.ridershipRank - b.ridershipRank)[0];
