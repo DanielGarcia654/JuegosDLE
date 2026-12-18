@@ -32,6 +32,17 @@ const transfers = own.filter((s) => s.isTransfer);
 const busiest = [...own].sort((a, b) => a.ridershipRank - b.ridershipRank)[0];
 const maxRidership = Math.max(...own.map((s) => s.annualRidership));
 const boroughs = [...new Set(own.flatMap((s) => s.boroughs))].sort((a, b) => a.localeCompare(b, 'es'));
+// Las 16 alcaldías de la CDMX; cualquier otro nombre es un municipio del Estado de México
+const ALCALDIAS = new Set(['Álvaro Obregón','Azcapotzalco','Benito Juárez','Coyoacán','Cuajimalpa de Morelos','Cuauhtémoc','Gustavo A. Madero','Iztacalco','Iztapalapa','La Magdalena Contreras','Miguel Hidalgo','Milpa Alta','Tláhuac','Tlalpan','Venustiano Carranza','Xochimilco']);
+const nAlc = boroughs.filter((b) => ALCALDIAS.has(b)).length;
+const nMun = boroughs.length - nAlc;
+const placeKind = nMun === 0 ? 'Alcaldía' : nAlc === 0 ? 'Municipio' : 'Alcaldía o municipio';
+const placeIntro =
+  nMun === 0
+    ? boroughs.length === 1 ? 'la alcaldía' : 'las alcaldías'
+    : nAlc === 0
+      ? boroughs.length === 1 ? 'el municipio' : 'los municipios'
+      : 'las alcaldías y municipios';
 const levels = [...new Set(own.map((s) => s.primaryLevel))];
 const [fromName, toName] = ed.terminals.split(/\s[–-]\s/);
 const stats = [
@@ -120,7 +131,7 @@ const tipEmojis = ['🚇', '⬇️', '📅', '🧭', '👥'];
         </dl>
         <p class="mt-3 text-sm sm:text-base text-stone-700 leading-relaxed max-w-3xl">{ed.summary}</p>
         <p class="mt-2 text-xs text-stone-500">
-          Recorre {boroughs.length === 1 ? 'la alcaldía' : 'las alcaldías'} {boroughs.join(', ')}, con estaciones de tipo
+          Recorre {placeIntro} {boroughs.join(', ')}, con estaciones de tipo
           {' '}{levels.join(', ').toLowerCase()}.
         </p>
       </section>
@@ -187,7 +198,7 @@ const tipEmojis = ['🚇', '⬇️', '📅', '🧭', '👥'];
         </p>
         <div class="mt-3 rounded-xl border border-stone-200 bg-white overflow-hidden">
           <div class="hidden md:grid grid-cols-[minmax(0,2fr)_1fr_1.2fr_4rem_minmax(0,1.5fr)] gap-3 px-4 py-2 bg-stone-50 border-b border-stone-200 text-[11px] font-bold uppercase tracking-wider text-stone-500">
-            <span>Estación</span><span>Nivel</span><span>Alcaldía</span><span class="text-right">Abrió</span><span class="text-right">Afluencia anual</span>
+            <span>Estación</span><span>Nivel</span><span>{placeKind}</span><span class="text-right">Abrió</span><span class="text-right">Afluencia anual</span>
           </div>
           <ul>
             {
