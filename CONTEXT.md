@@ -1,9 +1,9 @@
 # CONTEXT — JuegosDLE
 
-Estado y arquitectura del proyecto, para retomarlo sin releer todo. Última actualización: 2026-12-12.
+Estado y arquitectura del proyecto, para retomarlo sin releer todo. Última actualización: 2026-12-18.
 
 ## Qué es
-Suite de juegos de adivinanza estilo Wordle ("-dle"), en español, hechos en México. Sitio estático en **juegosdle.app**, gratis, sin cuentas; el progreso vive en `localStorage`. Se monetiza con **Google AdSense** (cuenta `ca-pub-3926981460438591`, **en revisión** desde dic 2026).
+Suite de juegos de adivinanza estilo Wordle ("-dle"), en español, hechos en México. Sitio estático en **juegosdle.app**, gratis, sin cuentas; el progreso vive en `localStorage`. Se monetiza con **Google AdSense** (cuenta `ca-pub-3926981460438591`, **rechazada una vez por poco contenido de valor**; se volverá a solicitar a mediados de enero de 2027, ver «Estado actual»).
 Autor: Daniel García. Contacto público: ver `Motor/configuracion/sitio.ts`.
 
 | Juego | Ruta | Motor | Estado |
@@ -38,8 +38,8 @@ Estando en `Motor/`. **No usar `npx astro`** (la carpeta raíz se llama `-dles`,
 - `node node_modules/typescript/bin/tsc --noEmit -p .` (typecheck)
 
 ## Reglas de juego (Metrodle)
-Modos y intentos: Clásico 6, Radar 6, Papa caliente 6, Difuso 5 (constantes `METRO_*_MAX_GUESSES` en `metroLogic.ts`).
-- Clásico: 6 pistas por intento (línea, profundidad, alcaldía, año, afluencia, rumbo). Tabla = tarjeta con nombre + 6 casillas iguales (3×2 en celular, 6×1 desde `sm`).
+Modos y intentos: Clásico 6, Radar 6, Papa caliente 10, Difuso 5 (constantes `METRO_*_MAX_GUESSES` en `metroLogic.ts`).
+- Clásico: 6 pistas por intento (la de línea es verde si TODAS las líneas que probaste están en la estación secreta aunque ella tenga más por transbordo, amarilla si solo coincide parte, roja si ninguna; `compareLines` en `metroLogic.ts`) (línea, profundidad, alcaldía, año, afluencia, rumbo). Tabla = tarjeta con nombre + 6 casillas iguales (3×2 en celular, 6×1 desde `sm`).
 - Difuso: dibujo pixelado; color de la línea desde el 4.º intento (`COLOR_FROM_MISSES` en `IconReveal.tsx`), nítido solo en el 5.º, alcaldía como pista final.
 - Texto: usar "profundidad" / "más profunda", nunca "honda".
 - Simidle: Clásico 6 intentos (`configuracion/juegos.ts`), Mostrador 5 rondas.
@@ -68,7 +68,7 @@ Familiar: sin contenido adulto, violencia ni odio; el catálogo de Simidle ya ex
 - Mantener `sitemap.xml` y `lastUpdated` / `lastUpdatedIso` en `sitio.ts` al publicar cambios.
 - Confirmar con el autor el plazo de respuesta mostrado en `/contacto` (3 a 5 días hábiles).
 - Medicdle y 3Bdle: solo placeholders.
-- Cambios de la sesión del 2026-12-12 sin commit al momento de escribir esto.
+- Ver «Estado actual» y «Colaboración con Codex» al final para retomar.
 
 ## Estadísticas anónimas (D1)
 - Cliente: `Motor/src/engines/shared/track.ts` (`trackGameEnd`) manda al terminar una partida: juego, modo, práctica, gano, intentos, puntos. Solo en juegosdle.app.
@@ -78,3 +78,29 @@ Familiar: sin contenido adulto, violencia ni odio; el catálogo de Simidle ya ex
 
 ## Fichas de línea (/metro/linea-X)
 Tienen página las 12 líneas (texto en `LINE_EDITORIAL`, Motor/configuracion/lineasMetro.ts). Las estaciones se listan en orden de recorrido (`lineRoutes.ts`), no alfabético. En el texto usar solo totales acumulados de estaciones: la tabla oficial cuenta de forma irregular las estaciones por tramo. Las aclaraciones de «estación con año anterior» van en los consejos, no en la historia (la línea de tiempo toma el primer año de cada párrafo). Fechas, tramos, kilómetros y estaciones por tramo salen de la tabla «Inauguraciones y ampliaciones» de https://www.metro.cdmx.gob.mx/cronologia-del-metro (esa página no trae cierres ni renovaciones: no afirmar nada de eso sin otra fuente). Las pistas salen del catálogo del juego. El texto del encabezado pasa a oscuro cuando el blanco no llega a 3:1 (líneas 3, 7 y 12).
+
+## Marca y diseño
+- Suite creciente: la marca no debe depender de solo dos juegos. Paleta del portal: índigo `#1E1B4B` + rosa `#D6246E`. Metrodle naranja (botones `#C2410C`), Simidle azul (`#0077B6`). Se conserva la paleta de pistas (verde/amarillo/rojo).
+- Isotipo `Motor/src/components/BrandMark.astro` (cuatro casillas, una rosa inclinada). Favicon de portal e info: `public/favicon.svg|ico`. Cada juego conserva su favicon propio (M naranja / cruz azul, en data-URI).
+- Imágenes para compartir: portal `public/og/juegosdle-hub-v5.jpg`, juegos `public/og/<juego>-share.jpg`. Avatares sociales en `marca/` (sin commit a propósito).
+- Tarjetas del portal usan el logo interno de cada juego (`MetroLogo`, `DoctorMascot`).
+- Menú «Guías» en `BaseLayout`: guía del Metro, fila de chips de las 12 líneas (texto blanco u oscuro según el contraste más alto, ≥4.5:1), guía de precios. Se cierra con clic fuera y con Escape (el foco vuelve al botón). A <360 px se oculta el símbolo de la marca para no desbordar.
+- Fichas: «Alcaldía», «Municipio» o «Alcaldía o municipio» según la línea (L2, A y B cruzan municipios del Edomex).
+- Contraste mínimo 4.5:1 en texto. Pendiente fuera de alcance: modo oscuro (después de AdSense).
+
+## Estado actual (2026-12-18)
+- Producción: todo hasta `b423dda` está subido (fichas de las 12 líneas, orden de recorrido, menú, correcciones de QA #03). **Commits locales aún sin subir:** `b670101` (alineación de «Línea 12» en /guia-metro) y `281d7de` (contrastes sueltos). Preguntar al usuario antes de hacer push; suele confirmar con «sube».
+- Despliegue: Cloudflare Worker desde `main` al hacer push (no se puede observar desde aquí).
+- Search Console: el usuario ya solicitó indexación de las 12 fichas. Revisar en 3, 7 y 14 días Indexación → Páginas. Sitemap con 19 URLs (Simidle y /guia-precios quedan fuera por `noindex`).
+- Mini QA con amigos: ya hecho (≈20 personas, ≈50 partidas el 17–18 dic, casi todo Metrodle). Borrar pruebas con `DELETE FROM partidas;` en la consola D1 antes de medir de verdad.
+- AdSense: esperar 2–3 semanas a que se indexen las fichas, pasar la regresión y resolver el problema de Telcel; volver a solicitar a mediados de enero de 2027. Más contenido original (guías de estrategia de Metrodle y Simidle) ayudaría.
+- Abierto: iPhone con datos de Telcel muestra «el servidor dejó de responder» en juegosdle.app (desde la PC todo responde 200). Pendiente que el usuario pruebe discord.com/cloudflare.com con datos, relé privado apagado y otro navegador; si persiste, probar en Cloudflare (Speed → Protocol Optimization) desactivar HTTP/3 y luego IPv6 Compatibility.
+- Otros pendientes: M03 (estaciones cercanas en Papa caliente, falta probar en celular), M06 (nombre accesible y foco), M07, SEO-07 (menciones externas), tarjeta única «Guías de línea» en el portal en vez de solo L1 y L12, borrar `public/og/juegosdle.png|metrodle.png|simidle.png` si no se usan, emojis restantes en MoreGames y NextGame (intencional).
+- Excluidos de commits a propósito: `Ben10dle/README.md` (borrado del usuario), `Promo/metrodle-historia-179.jpg`, `Promo/metrodle-publicacion-179.jpg`, `marca/`.
+
+## Colaboración con Codex
+- **Codex** hace QA y análisis SEO/Search Console. Escribe en la raíz del repo (excluidos de git): `QA_REPORT.md` (incidencias BUG-/UX-), `QA_TESTS.md` (casos) y `QA_MEJORAS.md` (propuestas SEO-/M-). Hace regresión después de cada ronda de correcciones. A veces prueba una copia local anterior, así que algunas incidencias ya pueden estar resueltas: verificar antes de reabrir.
+- **Claude** desarrolla UI y lógica, evalúa implicaciones técnicas antes de implementar y registra su evaluación en `QA_MEJORAS.md`. Verifica con `pnpm build`, `pnpm preview --port 4399`, Chrome headless por CDP (390 px y 320 px) y `tsc`.
+- Flujo con el usuario: Claude hace commit local y pregunta antes de subir; el usuario confirma con «sube»/«sí». Una incidencia no se da por cerrada hasta que Codex la verifique en producción.
+- Última ronda: QA #03 sobre `df2fc09`. BUG-001 (desborde 320 px), BUG-005 (contraste chips), BUG-006 (municipios) y UX-007 (cerrar menú) corregidos en `b423dda`. BUG-004 y UX-005 ya estaban resueltos en el código. Siguiente: regresión de Codex sobre producción y luego decidir AdSense.
+- Restricciones que Codex y Claude respetan: conservar la identidad V5, orientación a Latinoamérica, Simidle sin anuncios ni indexación, no afirmar datos históricos sin fuente oficial.
