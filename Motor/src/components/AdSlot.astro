@@ -4,18 +4,25 @@ import { SITIO_INFO } from '../../configuracion/sitio';
 interface Props {
   adSlot: string;
   label?: string;
+  /** Clases del contenedor (posición, visibilidad por ancho, separación del juego). */
+  class?: string;
+  /** Altura mínima reservada para evitar saltos de diseño. */
+  minHeight?: string;
 }
 
-const { adSlot, label = 'Publicidad' } = Astro.props;
+const { adSlot, label = 'Publicidad', class: className = 'max-w-2xl mx-auto px-4 my-4', minHeight = '90px' } = Astro.props;
 const client = SITIO_INFO.adsenseClient;
 const isEnabled = Boolean(client && adSlot);
 ---
 
 {
   isEnabled && (
-    <aside class="w-full max-w-2xl mx-auto px-4 my-4 text-center" aria-label={label}>
+    <aside class:list={['w-full text-center', className]} aria-label={label}>
       <div class="text-[10px] uppercase tracking-widest text-slate-400 mb-1">{label}</div>
-      <div class="bg-white/60 border border-slate-200/70 rounded-xl p-2 min-h-[90px] flex items-center justify-center overflow-hidden">
+      <div
+        class="bg-white/60 border border-slate-200/70 rounded-xl p-2 flex items-center justify-center overflow-hidden"
+        style={`min-height:${minHeight}`}
+      >
         <ins
           class="adsbygoogle"
           style="display:block;width:100%;"
@@ -26,7 +33,11 @@ const isEnabled = Boolean(client && adSlot);
         />
       </div>
       <script is:inline>
-        (window.adsbygoogle = window.adsbygoogle || []).push({});
+        (function () {
+          var box = document.currentScript.parentElement;
+          // Solo se pide el anuncio si este bloque es visible en este ancho (evita pedir uno oculto).
+          if (box.offsetParent !== null) (window.adsbygoogle = window.adsbygoogle || []).push({});
+        })();
       </script>
     </aside>
   )

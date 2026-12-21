@@ -14,5 +14,7 @@ export const SITIO_INFO = {
   adsenseSlots: {
     simidleBottom: '8450358047',
     metrodleBottom: '2177814925',
+    // Lateral derecho (escritorio ancho). Crear el bloque vertical en AdSense tras la aprobación y pegar su ID aquí.
+    metrodleSide: '',
   },
 } as const;
