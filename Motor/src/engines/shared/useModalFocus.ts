@@ -38,17 +38,59 @@ export function useModalFocus(modalKey: string | null, onEscape: () => void) {
       (first ?? dialog).focus({ preventScroll: true });
     }
 
+    const FOCUSABLE =
+      'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+    const focusables = () =>
+      dialog ? Array.from(dialog.querySelectorAll<HTMLElement>(FOCUSABLE)).filter((el) => !el.hidden && el.offsetParent !== null) : [];
+
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') escRef.current();
+      if (e.key === 'Escape') {
+        escRef.current();
+        return;
+      }
+      if (e.key !== 'Tab' || !dialog) return;
+      // Ciclo cerrado en ambos sentidos (BUG-002): Tab y Mayús+Tab nunca salen del diálogo.
+      const items = focusables();
+      if (items.length === 0) {
+        e.preventDefault();
+        dialog.focus({ preventScroll: true });
+        return;
+      }
+      const first = items[0];
+      const last = items[items.length - 1];
+      const active = document.activeElement as HTMLElement | null;
+      const inside = !!active && dialog.contains(active);
+      if (e.shiftKey && (!inside || active === first || active === dialog)) {
+        e.preventDefault();
+        last.focus({ preventScroll: true });
+      } else if (!e.shiftKey && (!inside || active === last)) {
+        e.preventDefault();
+        first.focus({ preventScroll: true });
+      }
+    };
+    // Si el foco llega fuera (p. ej. al body tras Mayús+Tab), regresarlo al diálogo.
+    const onFocusIn = (e: FocusEvent) => {
+      if (dialog && e.target instanceof Node && !dialog.contains(e.target)) {
+        (focusables()[0] ?? dialog).focus({ preventScroll: true });
+      }
     };
     window.addEventListener('keydown', onKey);
+    document.addEventListener('focusin', onFocusIn);
 
     return () => {
       window.removeEventListener('keydown', onKey);
+      document.removeEventListener('focusin', onFocusIn);
       inerted.forEach((el) => {
         el.inert = false;
       });
-      if (trigger && document.contains(trigger)) trigger.focus({ preventScroll: true });
+      if (trigger && trigger !== document.body && document.contains(trigger)) {
+        trigger.focus({ preventScroll: true });
+      } else {
+        // Apertura automática (primera visita): el foco va al primer control del juego, no al body.
+        document
+          .querySelector<HTMLElement>('main input:not([disabled]), main button:not([disabled]), main [href]')
+          ?.focus({ preventScroll: true });
+      }
     };
   }, [modalKey]);
 }

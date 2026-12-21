@@ -464,7 +464,12 @@ export const PriceDleApp: React.FC<PriceDleAppProps> = ({ config, catalog }) => 
 
       {/* Tablero principal */}
       <main key={mode} className={`animate-reveal mt-6 ${hydrated ? 'opacity-100 transition-opacity' : 'opacity-95'}`}>
-        {mode === 'classic' ? (
+        {!hydrated ? (
+          // BUG-007: el HTML estático se compila otro día; no pintar producto hasta calcular el reto de hoy en el cliente.
+          <div role="status" aria-live="polite" className="min-h-[24rem] rounded-2xl bg-white/60 p-8 text-center text-sm text-slate-600">
+            Preparando el reto de hoy…
+          </div>
+        ) : mode === 'classic' ? (
           <ClassicMode
             config={config}
             item={classicItem}

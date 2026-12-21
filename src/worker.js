@@ -82,6 +82,16 @@ export default {
     const target = canonicalRedirect(request.url);
     if (target) return Response.redirect(target, 301);
     if (new URL(request.url).pathname === '/api/e') return handleEvent(request, env);
-    return env.ASSETS.fetch(request);
+    const res = await env.ASSETS.fetch(request);
+    if (res.status === 404 && (request.method === 'GET' || request.method === 'HEAD')) {
+      // BUG-008: rutas inexistentes devuelven la página de error diseñada, con HTTP 404 en la URL original.
+      const page = await env.ASSETS.fetch(new Request(new URL('/404', request.url)));
+      if (page.ok) {
+        const headers = new Headers(page.headers);
+        headers.set('Cache-Control', 'no-store');
+        return new Response(request.method === 'HEAD' ? null : page.body, { status: 404, headers });
+      }
+    }
+    return res;
   },
 };
