@@ -829,7 +829,15 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog }) => 
                           return (
                             <span
                               key={l}
-                              className={dim ? 'opacity-40' : ''}
+                              className={
+                                ev.lines !== 'partial'
+                                  ? ''
+                                  : dim
+                                    ? // Línea que NO está en la estación secreta: color pleno (legible sobre el amarillo), tachada y con borde punteado
+                                      'rounded-[5px] [&>span]:line-through [&>span]:decoration-1 [&>span]:decoration-slate-900 outline outline-1 outline-dashed outline-slate-900/70 outline-offset-1'
+                                    : // Línea correcta: anillo blanco sólido
+                                      'rounded-[5px] ring-2 ring-white'
+                              }
                               title={ev.lines === 'partial' ? (inTarget ? 'Esta línea es correcta' : 'Esta línea no es') : undefined}
                             >
                               <LinePill lineId={l} meta={catalog.lineMeta[l]} />
