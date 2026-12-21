@@ -1,6 +1,6 @@
 # CONTEXT — JuegosDLE
 
-Estado y arquitectura del proyecto, para retomarlo sin releer todo. Última actualización: 2026-12-18.
+Estado y arquitectura del proyecto, para retomarlo sin releer todo. Última actualización: 2026-12-21.
 
 ## Qué es
 Suite de juegos de adivinanza estilo Wordle ("-dle"), en español, hechos en México. Sitio estático en **juegosdle.app**, gratis, sin cuentas; el progreso vive en `localStorage`. Se monetiza con **Google AdSense** (cuenta `ca-pub-3926981460438591`, **rechazada una vez por poco contenido de valor**; se volverá a solicitar a mediados de enero de 2027, ver «Estado actual»).
@@ -88,19 +88,24 @@ Tienen página las 12 líneas (texto en `LINE_EDITORIAL`, Motor/configuracion/li
 - Fichas: «Alcaldía», «Municipio» o «Alcaldía o municipio» según la línea (L2, A y B cruzan municipios del Edomex).
 - Contraste mínimo 4.5:1 en texto. Pendiente fuera de alcance: modo oscuro (después de AdSense).
 
-## Estado actual (2026-12-18)
-- Producción: todo hasta `b423dda` está subido (fichas de las 12 líneas, orden de recorrido, menú, correcciones de QA #03). **Commits locales aún sin subir:** `b670101` (alineación de «Línea 12» en /guia-metro) y `281d7de` (contrastes sueltos). Preguntar al usuario antes de hacer push; suele confirmar con «sube».
+## Estado actual (2026-12-21)
+- Producción: todo está subido; `main` = `origin/main` (incluye `b670101` y `281d7de`). No hay commits locales pendientes. Preguntar al usuario antes de hacer push; suele confirmar con «sube».
 - Despliegue: Cloudflare Worker desde `main` al hacer push (no se puede observar desde aquí).
-- Search Console: el usuario ya solicitó indexación de las 12 fichas. Revisar en 3, 7 y 14 días Indexación → Páginas. Sitemap con 19 URLs (Simidle y /guia-precios quedan fuera por `noindex`).
+- Search Console: el usuario ya solicitó indexación de las 12 fichas (al 18-dic, 9 URL indexadas y 10 fichas esperando; no repetir solicitudes). Revisar 21-dic (descubrimiento/errores), 25-dic (qué fichas siguen sin rastreo) y 1-ene (exclusiones persistentes) en Indexación → Páginas. Sitemap con 19 URLs (Simidle y /guia-precios quedan fuera por `noindex`).
 - Mini QA con amigos: ya hecho (≈20 personas, ≈50 partidas el 17–18 dic, casi todo Metrodle). Borrar pruebas con `DELETE FROM partidas;` en la consola D1 antes de medir de verdad.
 - AdSense: esperar 2–3 semanas a que se indexen las fichas, pasar la regresión y resolver el problema de Telcel; volver a solicitar a mediados de enero de 2027. Más contenido original (guías de estrategia de Metrodle y Simidle) ayudaría.
 - Abierto: iPhone con datos de Telcel muestra «el servidor dejó de responder» en juegosdle.app (desde la PC todo responde 200). Pendiente que el usuario pruebe discord.com/cloudflare.com con datos, relé privado apagado y otro navegador; si persiste, probar en Cloudflare (Speed → Protocol Optimization) desactivar HTTP/3 y luego IPv6 Compatibility.
 - Otros pendientes: M03 (estaciones cercanas en Papa caliente, falta probar en celular), M06 (nombre accesible y foco), M07, SEO-07 (menciones externas), tarjeta única «Guías de línea» en el portal en vez de solo L1 y L12, borrar `public/og/juegosdle.png|metrodle.png|simidle.png` si no se usan, emojis restantes en MoreGames y NextGame (intencional).
+- AdSense hoy: **no reenviar aún** (plan: mediados de enero de 2027). Antes: cerrar BUG-002/007/008, confirmar indexación de las fichas, resolver Telcel y sumar guías de estrategia.
 - Excluidos de commits a propósito: `Ben10dle/README.md` (borrado del usuario), `Promo/metrodle-historia-179.jpg`, `Promo/metrodle-publicacion-179.jpg`, `marca/`.
 
 ## Colaboración con Codex
 - **Codex** hace QA y análisis SEO/Search Console. Escribe en la raíz del repo (excluidos de git): `QA_REPORT.md` (incidencias BUG-/UX-), `QA_TESTS.md` (casos) y `QA_MEJORAS.md` (propuestas SEO-/M-). Hace regresión después de cada ronda de correcciones. A veces prueba una copia local anterior, así que algunas incidencias ya pueden estar resueltas: verificar antes de reabrir.
 - **Claude** desarrolla UI y lógica, evalúa implicaciones técnicas antes de implementar y registra su evaluación en `QA_MEJORAS.md`. Verifica con `pnpm build`, `pnpm preview --port 4399`, Chrome headless por CDP (390 px y 320 px) y `tsc`.
 - Flujo con el usuario: Claude hace commit local y pregunta antes de subir; el usuario confirma con «sube»/«sí». Una incidencia no se da por cerrada hasta que Codex la verifique en producción.
-- Última ronda: QA #03 sobre `df2fc09`. BUG-001 (desborde 320 px), BUG-005 (contraste chips), BUG-006 (municipios) y UX-007 (cerrar menú) corregidos en `b423dda`. BUG-004 y UX-005 ya estaban resueltos en el código. Siguiente: regresión de Codex sobre producción y luego decidir AdSense.
+- Última ronda: **QA #04 (21-dic, producción)**. Cerrados y verificados por Codex: BUG-001, BUG-004, BUG-005, BUG-006, UX-007; UX-005/M02 pasa para el reto diario de Clásico (falta probar compartir otros modos y práctica); M01 y M05 verificados. **Abiertos:**
+  - BUG-002 (alta, teclado): en ambos juegos, con la ayuda inicial, Mayús+Tab lleva al body y luego a «Aviso legal» detrás del diálogo; Escape deja el foco en body. Mantener el ciclo de foco en ambos sentidos y devolverlo al disparador o al primer control del juego (ligado a M06, T41).
+  - BUG-007 (media): `/simidle` entrega en el HTML estático otro producto (Ibuprofeno) que el que React pinta tras hidratar (Caja Misteriosa Simipop) → error React #418. Calcular la fecha igual en SSR y primer render, y validar al día siguiente del build sin recompilar.
+  - BUG-008 (media): una ruta inexistente devuelve 404 con cero bytes (Chrome muestra error de navegación). Servir la página de error diseñada con HTTP 404 (revisar Assets / `not_found_handling` en `wrangler.jsonc` y el Worker).
+  - M03 sigue pendiente de prueba táctil real.
 - Restricciones que Codex y Claude respetan: conservar la identidad V5, orientación a Latinoamérica, Simidle sin anuncios ni indexación, no afirmar datos históricos sin fuente oficial.
