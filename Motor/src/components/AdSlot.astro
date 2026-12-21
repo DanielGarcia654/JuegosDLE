@@ -10,14 +10,36 @@ interface Props {
   minHeight?: string;
 }
 
-const { adSlot, label = 'Publicidad', class: className = 'max-w-2xl mx-auto px-4 my-4', minHeight = '90px' } = Astro.props;
+const { adSlot, label = 'Publicidad', class: className = 'w-full max-w-2xl mx-auto px-4 my-4', minHeight = '90px' } = Astro.props;
 const client = SITIO_INFO.adsenseClient;
 const isEnabled = Boolean(client && adSlot);
 ---
 
 {
+  /* Sin ID de bloque: vista previa del hueco solo con ?verads=1 (para revisar el diseño antes de la aprobación) */
+  !isEnabled && (
+    <aside
+      data-ad-preview
+      data-classes={`text-center ${className}`}
+      class="hidden"
+      aria-hidden="true"
+    >
+      <div class="text-[10px] uppercase tracking-widest text-slate-400 mb-1">{label} (vista previa)</div>
+      <div class="border-2 border-dashed border-slate-300 rounded-xl flex items-center justify-center text-xs text-slate-400" style={`min-height:${minHeight}`}>
+        Aquí irá el anuncio
+      </div>
+      <script is:inline>
+        (function () {
+          var a = document.currentScript.parentElement;
+          if (/[?&]verads=1/.test(location.search)) a.className = a.getAttribute('data-classes');
+        })();
+      </script>
+    </aside>
+  )
+}
+{
   isEnabled && (
-    <aside class:list={['w-full text-center', className]} aria-label={label}>
+    <aside class:list={['text-center', className]} aria-label={label}>
       <div class="text-[10px] uppercase tracking-widest text-slate-400 mb-1">{label}</div>
       <div
         class="bg-white/60 border border-slate-200/70 rounded-xl p-2 flex items-center justify-center overflow-hidden"

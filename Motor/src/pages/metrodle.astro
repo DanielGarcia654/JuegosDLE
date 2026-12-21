@@ -23,14 +23,15 @@ const metroFaviconSvg =
   canonicalPath="/metrodle"
 >
   <div class="relative">
-    {/* Altura mínima en escritorio: el texto «¿Qué es Metrodle?» no aparece con solo un intento */}
-    <div class="lg:min-h-[calc(100vh-3rem)]">
+    {/* Espacio reservado para 6 intentos (medido: 1 intento = 435 px, +116 px por intento → 1015 px desde sm).
+        Así «¿Qué es Metrodle?» queda justo debajo del tablero lleno y no se pierde en pantallas altas. */}
+    <div class="sm:min-h-[1015px]">
       <MetrodleApp client:load config={config} catalog={catalog} />
     </div>
     {/* Menos de 1366 px: anuncio inferior a 160 px del juego (guía de AdSense para juegos: ≥150 px) */}
     <AdSlot
       adSlot={SITIO_INFO.adsenseSlots.metrodleBottom}
-      class="max-w-2xl mx-auto px-4 mt-40 mb-4 min-[1366px]:hidden"
+      class="w-full max-w-2xl mx-auto px-4 mt-40 mb-4 min-[1366px]:hidden"
       minHeight="250px"
     />
     {/* ≥1366 px: lateral derecho, a ≥150 px de la columna del juego (640 px); queda fuera del recorte vertical de videos */}
