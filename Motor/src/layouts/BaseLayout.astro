@@ -36,14 +36,17 @@ const rawPath = canonicalPath ?? Astro.url.pathname;
 const canonicalUrl = new URL(rawPath.length > 1 ? rawPath.replace(/\/+$/, '') : '/', SITIO_INFO.siteUrl).toString();
 const adsenseClient = SITIO_INFO.adsenseClient;
 const isHub = currentPath === '/';
+const isMetroGuide = currentPath === '/guia-metro';
 const defaultImage = '/og/juegosdle-hub-v5.jpg';
 const ogImage = new URL(
-  activeGameId === 'metrodle' ? '/og/metrodle-logo.jpg' : activeGameId === 'simidle' ? '/og/simidle-share.jpg' : defaultImage,
+  activeGameId === 'metrodle' ? '/og/metrodle-logo.jpg' : activeGameId === 'simidle' ? '/og/simidle-share.jpg' : isMetroGuide ? '/og/guia-metro.jpg' : defaultImage,
   SITIO_INFO.siteUrl
 ).toString();
 const imageAlt = isHub
   ? 'JuegosDLE — Juegos de adivinanzas en español. ¿Qué tanto le atinas?'
-  : activeGameId === 'metrodle' && 'Logo de Metrodle: una M blanca sobre fondo naranja';
+  : activeGameId === 'metrodle'
+    ? 'Logo de Metrodle: una M blanca sobre fondo naranja'
+    : isMetroGuide && 'Tren naranja del Metro en pixel art, visto de frente';
 const hubSocialTitle = 'JuegosDLE — Juegos de adivinanzas en español';
 const socialTitle = isHub ? hubSocialTitle : title;
 const socialDescription = isHub
