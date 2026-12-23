@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { LISTA_JUEGOS } from '../../../configuracion/juegos';
+import { JUEGOS_ENLAZADOS } from '../../../configuracion/juegos';
 
 const ACCENT: Record<string, { bg: string; hover: string; soft: string; border: string }> = {
   simidle: { bg: '#0077B6', hover: '#006399', soft: '#EAF6FC', border: '#BFE3F6' },
@@ -14,8 +14,7 @@ interface NextGameModalProps {
 
 /** Sugerencia al terminar una partida: invita a probar el otro juego de la suite. */
 export const NextGameModal: React.FC<NextGameModalProps> = ({ currentGameId, onClose }) => {
-  const others = LISTA_JUEGOS.filter((g) => g.id !== currentGameId && g.status === 'active');
-  const upcoming = LISTA_JUEGOS.filter((g) => g.id !== currentGameId && g.status !== 'active');
+  const others = JUEGOS_ENLAZADOS.filter((g) => g.id !== currentGameId);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
@@ -88,12 +87,6 @@ export const NextGameModal: React.FC<NextGameModalProps> = ({ currentGameId, onC
           })}
         </div>
 
-        {upcoming.length > 0 && (
-          <p className="mt-3 text-[11px] text-stone-400">
-            Próximamente: {upcoming.map((g) => `${g.emoji} ${g.name}`).join(' · ')}
-          </p>
-        )}
-
         <button
           type="button"
           onClick={onClose}
@@ -106,8 +99,9 @@ export const NextGameModal: React.FC<NextGameModalProps> = ({ currentGameId, onC
   );
 };
 
-/** Una sola sugerencia por juego y por día. */
+/** Una sola sugerencia por juego y por día (ninguna si no hay otro juego enlazado). */
 export function shouldSuggestNextGame(gameId: string, dateStr: string): boolean {
+  if (!JUEGOS_ENLAZADOS.some((g) => g.id !== gameId)) return false;
   try {
     const key = `${gameId}:next-game:${dateStr}`;
     if (localStorage.getItem(key)) return false;

@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import BrandMark from '../components/BrandMark.astro';
 import { MetroLogo } from '../engines/attribute-dle/MetroLogo';
 import { DoctorMascot } from '../engines/price-dle/pharmacyUi';
-import { LISTA_JUEGOS } from '../../configuracion/juegos';
+import { JUEGOS_ENLAZADOS } from '../../configuracion/juegos';
 import { SITIO_INFO } from '../../configuracion/sitio';
 import { loadMetroCatalog, loadPriceCatalog } from '../../configuracion/loadCatalog';
 
@@ -25,12 +25,11 @@ const detail: Record<string, { color: string; soft: string; border: string; mode
     facts: `${metro.totalStations} estaciones`,
   },
 };
-const active = LISTA_JUEGOS.filter((g) => g.status === 'active').sort(
+const active = [...JUEGOS_ENLAZADOS].sort(
   (a, b) => Number(a.id === 'simidle') - Number(b.id === 'simidle')
 );
 const main = active.find((g) => g.id === 'metrodle');
 const second = active.find((g) => g.id === 'simidle');
-const upcoming = LISTA_JUEGOS.filter((g) => g.status !== 'active');
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
@@ -111,13 +110,6 @@ const schema = {
           </a>
         )
       }
-      {
-        upcoming.length > 0 && (
-          <p class="text-center text-xs text-stone-400">
-            Próximamente: {upcoming.map((g) => g.name).join(' · ')}
-          </p>
-        )
-      }
     </section>
 
     <section aria-labelledby="how-heading" class="space-y-3">
@@ -126,7 +118,7 @@ const schema = {
         <li class="rounded-xl border border-stone-200 bg-white p-4">
           <span class="font-display text-3xl font-bold text-[#D6246E] leading-none">1</span>
           <p class="mt-1 text-sm font-bold text-stone-900">Haz un intento</p>
-          <p class="mt-1 text-xs text-stone-600 leading-snug">Elige una estación o un producto. Cada día hay un reto igual para todos, y el modo al azar te deja practicar sin límite.</p>
+          <p class="mt-1 text-xs text-stone-600 leading-snug">{second ? 'Elige una estación o un producto.' : 'Elige una estación del Metro.'} Cada día hay un reto igual para todos, y el modo al azar te deja practicar sin límite.</p>
         </li>
         <li class="rounded-xl border border-stone-200 bg-white p-4">
           <span class="font-display text-3xl font-bold text-[#D6246E] leading-none">2</span>
@@ -160,7 +152,7 @@ const schema = {
             { href: '/metro/linea-1', badge: '1', bg: '#F04E98', fg: '#0F172A', title: 'Línea 1', sub: 'Observatorio – Pantitlán: la línea con la que empezó todo.' },
             { href: '/metro/linea-12', badge: '12', bg: '#B09A5B', fg: '#0F172A', title: 'Línea 12', sub: 'Tláhuac – Mixcoac: la línea dorada, de 2012.' },
             { href: '/guia-metro', badge: '🚇', bg: '#C2410C', fg: '#FFFFFF', title: 'Guía del Metro CDMX', sub: 'Las 12 líneas, profundidad, estaciones más concurridas y consejos.' },
-            { href: '/guia-precios', badge: '💊', bg: '#0077B6', fg: '#FFFFFF', title: 'Guía de precios', sub: 'Rangos por categoría y trucos para adivinar el precio.' },
+            ...(second ? [{ href: '/guia-precios', badge: '💊', bg: '#0077B6', fg: '#FFFFFF', title: 'Guía de precios', sub: 'Rangos por categoría y trucos para adivinar el precio.' }] : []),
           ].map((g) => (
             <li>
               <a

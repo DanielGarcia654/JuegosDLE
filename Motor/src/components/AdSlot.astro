@@ -12,11 +12,11 @@ interface Props {
 
 const { adSlot, label = 'Publicidad', class: className = 'w-full max-w-2xl mx-auto px-4 my-4', minHeight = '90px' } = Astro.props;
 const client = SITIO_INFO.adsenseClient;
-const isEnabled = Boolean(client && adSlot);
+const isEnabled = Boolean(SITIO_INFO.anunciosActivos && client && adSlot);
 ---
 
 {
-  /* Sin ID de bloque: vista previa del hueco solo con ?verads=1 (para revisar el diseño antes de la aprobación) */
+  /* Anuncios apagados o sin ID de bloque: vista previa del hueco solo con ?verads=1 (para revisar el diseño antes de la aprobación) */
   !isEnabled && (
     <aside
       data-ad-preview

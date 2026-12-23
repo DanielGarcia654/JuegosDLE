@@ -1,5 +1,5 @@
 ---
-import { LISTA_JUEGOS } from '../../configuracion/juegos';
+import { JUEGOS_ENLAZADOS } from '../../configuracion/juegos';
 
 interface Props {
   activeGameId?: string;
@@ -10,9 +10,7 @@ const accents: Record<string, { bg: string; soft: string; border: string }> = {
   simidle: { bg: '#0077B6', soft: '#EAF6FC', border: '#BFE3F6' },
   metrodle: { bg: '#C2410C', soft: '#FFF4EA', border: '#FDD3AE' },
 };
-const others = LISTA_JUEGOS.filter((g) => g.id !== activeGameId);
-const playable = others.filter((g) => g.status === 'active');
-const upcoming = others.filter((g) => g.status !== 'active');
+const playable = JUEGOS_ENLAZADOS.filter((g) => g.id !== activeGameId);
 ---
 
 {
@@ -50,11 +48,6 @@ const upcoming = others.filter((g) => g.status !== 'active');
           );
         })}
       </div>
-      {upcoming.length > 0 && (
-        <p class="mt-2 text-[11px] text-stone-400">
-          Próximamente: {upcoming.map((g) => g.name).join(' · ')}
-        </p>
-      )}
     </section>
   )
 }

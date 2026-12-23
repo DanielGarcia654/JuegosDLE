@@ -1,11 +1,11 @@
 import React from 'react';
-import { LISTA_JUEGOS } from '../../../configuracion/juegos';
+import { JUEGOS_ENLAZADOS } from '../../../configuracion/juegos';
 
 const ACCENT: Record<string, string> = { simidle: '#0095DA', metrodle: '#FF6A00' };
 
 /** Botón grande hacia el otro juego de la suite, para las tarjetas de fin de partida. */
 export const NextGameCard: React.FC<{ currentGameId: string }> = ({ currentGameId }) => {
-  const others = LISTA_JUEGOS.filter((g) => g.id !== currentGameId && g.status === 'active');
+  const others = JUEGOS_ENLAZADOS.filter((g) => g.id !== currentGameId);
   if (others.length === 0) return null;
   return (
     <div className="space-y-1.5">

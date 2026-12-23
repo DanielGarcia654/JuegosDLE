@@ -1,7 +1,7 @@
 ---
 import InfoPage from '../layouts/InfoPage.astro';
 import { SITIO_INFO } from '../../configuracion/sitio';
-import { LISTA_JUEGOS } from '../../configuracion/juegos';
+import { JUEGOS_ENLAZADOS } from '../../configuracion/juegos';
 import { loadMetroCatalog, loadPriceCatalog } from '../../configuracion/loadCatalog';
 
 const metro = loadMetroCatalog();
@@ -34,7 +34,7 @@ const h2 = 'font-display text-base font-bold uppercase text-stone-900';
     <h2 class={h2}>Nuestros juegos</h2>
     <ul class="space-y-3">
       {
-        LISTA_JUEGOS.filter((g) => g.status === 'active').map((g) => (
+        JUEGOS_ENLAZADOS.map((g) => (
           <li class="rounded-lg border border-stone-200 bg-stone-50 p-3">
             <a href={`/${g.slug}`} class="font-bold underline text-stone-900">
               {g.emoji} {g.name}
@@ -44,9 +44,6 @@ const h2 = 'font-display text-base font-bold uppercase text-stone-900';
         ))
       }
     </ul>
-    <p class="text-xs text-stone-500">
-      En desarrollo: {LISTA_JUEGOS.filter((g) => g.status !== 'active').map((g) => `${g.emoji} ${g.name}`).join(' · ')}.
-    </p>
   </section>
 
   <section class="space-y-2">
@@ -103,7 +100,7 @@ const h2 = 'font-display text-base font-bold uppercase text-stone-900';
   <section class="space-y-2">
     <h2 class={h2}>Publicidad y financiamiento</h2>
     <p>
-      El sitio es gratuito y se sostiene con anuncios de Google AdSense. Los anuncios se muestran
+      El sitio es gratuito y busca sostenerse con anuncios de Google AdSense. Los anuncios se muestran
       separados del juego y nunca interrumpen una partida. Cómo se usan las cookies y los datos está
       explicado en la <a href="/privacidad" class="underline font-bold">Política de privacidad</a>.
     </p>

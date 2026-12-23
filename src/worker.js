@@ -1,5 +1,5 @@
 // Worker de JuegosDLE.
-// 1) Unifica el host canónico (https://juegosdle.app): http -> https y www -> sin www, un solo 301.
+// 1) Unifica la URL canónica (https://juegosdle.app/ruta): https, sin www y sin barra final, en un solo 301.
 // 2) POST /api/e: estadísticas anónimas de partidas en D1 (sin IP, sin cookies, sin identificadores).
 // 3) Todo lo demás pasa a los assets estáticos.
 const CANONICAL_HOST = 'juegosdle.app';
@@ -9,7 +9,9 @@ export function canonicalRedirect(requestUrl) {
   const host = url.hostname.toLowerCase();
   const isProdHost = host === CANONICAL_HOST || host === `www.${CANONICAL_HOST}`;
   if (!isProdHost) return null; // localhost, *.workers.dev, previews: no tocar
-  if (url.protocol === 'https:' && host === CANONICAL_HOST) return null;
+  const path = url.pathname.replace(/\/+$/, '') || '/';
+  if (url.protocol === 'https:' && host === CANONICAL_HOST && path === url.pathname) return null;
+  url.pathname = path;
   url.protocol = 'https:';
   url.hostname = CANONICAL_HOST;
   url.port = '';

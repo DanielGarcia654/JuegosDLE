@@ -1,4 +1,5 @@
 import type { GameConfig } from './types';
+import { SITIO_INFO } from './sitio';
 
 export const JUEGOS: Record<string, GameConfig> = {
   simidle: {
@@ -92,6 +93,11 @@ export const JUEGOS: Record<string, GameConfig> = {
 };
 
 export const LISTA_JUEGOS: GameConfig[] = Object.values(JUEGOS);
+
+/** Juegos activos que se enlazan desde el sitio (navegación, portal, sugerencias). */
+export const JUEGOS_ENLAZADOS: GameConfig[] = LISTA_JUEGOS.filter(
+  (g) => g.status === 'active' && (g.id !== 'simidle' || SITIO_INFO.simidleEnlazado)
+);
 
 export function getGameConfig(gameId: string): GameConfig {
   const cfg = JUEGOS[gameId];

@@ -5,8 +5,15 @@ export const SITIO_INFO = {
   authorName: 'Daniel García',
   contactEmail: 'juegosdle.app@gmail.com',
   country: 'México',
-  lastUpdated: '17 de diciembre de 2026',
-  lastUpdatedIso: '2026-12-17',
+  lastUpdated: '22 de diciembre de 2026',
+  lastUpdatedIso: '2026-12-22',
+
+  // Simidle sigue publicado en /simidle, pero sin enlaces desde el resto del sitio mientras use fotos
+  // de Farmacias Similares. Volver a true cuando tenga imágenes propias o con permiso.
+  simidleEnlazado: false,
+  // false = no se dibuja el recuadro «Publicidad» (quedaría vacío). Pasar a true cuando AdSense apruebe.
+  // El script y la etiqueta de verificación de AdSense se cargan igual.
+  anunciosActivos: false,
 
   // ID de editor de Google AdSense
   adsenseClient: 'ca-pub-3926981460438591',

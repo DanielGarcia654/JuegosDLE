@@ -460,9 +460,12 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog }) => 
 
           <div className="flex items-center gap-2 select-none">
             <MetroLogo className="w-7 h-7 shrink-0" />
-            <h1 className="font-display font-bold text-2xl sm:text-3xl tracking-wide leading-none uppercase">
+            <h1 className="font-display font-bold text-2xl sm:text-3xl tracking-wide leading-none uppercase text-center">
               <span className="text-stone-900">METRO</span>
-              <span className="text-[#FF6A00]">DLE</span>
+              <span className="text-[#FF6A00]">DLE</span>{' '}
+              <span className="mt-1 block font-sans text-[10px] sm:text-xs font-semibold normal-case leading-tight tracking-normal text-stone-600">
+                Juego diario del Metro CDMX
+              </span>
             </h1>
           </div>
 

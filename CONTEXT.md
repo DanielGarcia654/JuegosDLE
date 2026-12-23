@@ -1,6 +1,6 @@
 # CONTEXT — JuegosDLE
 
-Estado y arquitectura del proyecto, para retomarlo sin releer todo. Última actualización: 2026-12-21.
+Estado y arquitectura del proyecto, para retomarlo sin releer todo. Última actualización: 2026-12-22.
 
 ## Qué es
 Suite de juegos de adivinanza estilo Wordle ("-dle"), en español, hechos en México. Sitio estático en **juegosdle.app**, gratis, sin cuentas; el progreso vive en `localStorage`. Se monetiza con **Google AdSense** (cuenta `ca-pub-3926981460438591`, **rechazada una vez por poco contenido de valor**; se volverá a solicitar a mediados de enero de 2027, ver «Estado actual»).
@@ -98,6 +98,13 @@ Tienen página las 12 líneas (texto en `LINE_EDITORIAL`, Motor/configuracion/li
 - Otros pendientes: M03 (estaciones cercanas en Papa caliente, falta probar en celular), M06 (nombre accesible y foco), M07, SEO-07 (menciones externas), tarjeta única «Guías de línea» en el portal en vez de solo L1 y L12, borrar `public/og/juegosdle.png|metrodle.png|simidle.png` si no se usan, emojis restantes en MoreGames y NextGame (intencional).
 - AdSense hoy: **no reenviar aún** (plan: mediados de enero de 2027). Antes: cerrar BUG-002/007/008, confirmar indexación de las fichas, resolver Telcel y sumar guías de estrategia.
 - Excluidos de commits a propósito: `Ben10dle/README.md` (borrado del usuario), `Promo/metrodle-historia-179.jpg`, `Promo/metrodle-publicacion-179.jpg`, `marca/`.
+
+## Preparación para AdSense (2026-12-22)
+- Interruptores en `configuracion/sitio.ts`: `simidleEnlazado` (false: Simidle y la guía de precios siguen publicados, pero sin enlaces; reactivar cuando tenga imágenes propias o con permiso) y `anunciosActivos` (false: sin recuadro «Publicidad»; pasar a true tras la aprobación).
+- Los enlaces entre juegos salen de `JUEGOS_ENLAZADOS` (`juegos.ts`). Se quitaron los avisos de «Próximamente».
+- El Worker quita la barra final con 301. «Página con redirección» en Search Console para `/acerca/` es normal.
+- Competencia: DailyMetro (dailymetro.live/mexico) y Metrodle de Londres (metrodle.com). Buscar posicionar «juego diario del Metro CDMX» y «metrodle cdmx».
+- Falta antes de solicitar: 15–20 fichas de estación con texto propio, tres guías (estrategia, símbolos, juegos del Metro) y confirmar Telcel.
 
 ## Colaboración con Codex
 - **Codex** hace QA y análisis SEO/Search Console. Escribe en la raíz del repo (excluidos de git): `QA_REPORT.md` (incidencias BUG-/UX-), `QA_TESTS.md` (casos) y `QA_MEJORAS.md` (propuestas SEO-/M-). Hace regresión después de cada ronda de correcciones. A veces prueba una copia local anterior, así que algunas incidencias ya pueden estar resueltas: verificar antes de reabrir.

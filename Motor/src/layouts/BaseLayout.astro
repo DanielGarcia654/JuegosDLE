@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { LISTA_JUEGOS } from '../../configuracion/juegos';
+import { JUEGOS_ENLAZADOS, LISTA_JUEGOS } from '../../configuracion/juegos';
 import { SITIO_INFO } from '../../configuracion/sitio';
 import MoreGames from '../components/MoreGames.astro';
 import BrandMark from '../components/BrandMark.astro';
@@ -153,7 +153,7 @@ const activeGame = LISTA_JUEGOS.find((g) => g.id === activeGameId);
           {
             [
               { href: '/metrodle', label: 'Metrodle', on: currentPath === '/metrodle' },
-              { href: '/simidle', label: 'Simidle', on: currentPath === '/simidle' },
+              ...(SITIO_INFO.simidleEnlazado ? [{ href: '/simidle', label: 'Simidle', on: currentPath === '/simidle' }] : []),
             ].map((n) => (
               <li>
                 <a
@@ -202,7 +202,9 @@ const activeGame = LISTA_JUEGOS.find((g) => g.id === activeGameId);
                     }
                   </span>
                 </li>
-                <li class="mt-1 border-t border-stone-100 pt-1"><a class="block rounded-lg px-3 py-2 text-stone-800 hover:bg-stone-100" href="/guia-precios">Guía de precios</a></li>
+                {SITIO_INFO.simidleEnlazado && (
+                  <li class="mt-1 border-t border-stone-100 pt-1"><a class="block rounded-lg px-3 py-2 text-stone-800 hover:bg-stone-100" href="/guia-precios">Guía de precios</a></li>
+                )}
               </ul>
             </details>
           </li>
@@ -223,27 +225,21 @@ const activeGame = LISTA_JUEGOS.find((g) => g.id === activeGameId);
           <a href="/" class:list={[linkHover, currentPath === '/' ? activeInfoClass : 'font-semibold']}>
             Inicio
           </a>
-          {LISTA_JUEGOS.map((g) =>
-            g.status === 'active' ? (
-              <a
-                href={`/${g.slug}`}
-                class:list={[
-                  linkHover,
-                  g.id === activeGameId
-                    ? isMetro
-                      ? 'font-bold text-[#EA580C]'
-                      : 'font-bold text-[#173F7A]'
-                    : '',
-                ]}
-              >
-                {g.name}
-              </a>
-            ) : (
-              <span class="text-slate-400" title="Próximamente">
-                {g.name} <span class="text-[10px]">(pronto)</span>
-              </span>
-            )
-          )}
+          {JUEGOS_ENLAZADOS.map((g) => (
+            <a
+              href={`/${g.slug}`}
+              class:list={[
+                linkHover,
+                g.id === activeGameId
+                  ? isMetro
+                    ? 'font-bold text-[#EA580C]'
+                    : 'font-bold text-[#173F7A]'
+                  : '',
+              ]}
+            >
+              {g.name}
+            </a>
+          ))}
         </div>
         <nav class="flex items-center gap-3 text-slate-400" aria-label="Información legal y contacto">
           <a

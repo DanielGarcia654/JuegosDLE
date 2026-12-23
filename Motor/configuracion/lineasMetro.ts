@@ -30,7 +30,7 @@ export const LINE_EDITORIAL: Record<string, LineEditorial> = {
     history: [
       'El Sistema de Transporte Colectivo se creó por decreto presidencial en 1967 y la obra comenzó ese mismo año. La Línea 1 se inauguró el 4 de septiembre de 1969 con un primer tramo entre Zaragoza y Chapultepec de 12.66 kilómetros y 16 estaciones, según la cronología oficial del STC.',
       'La línea creció hacia el poniente en 1970, con los tramos Chapultepec–Juanacatlán (11 de abril) y Juanacatlán–Tacubaya (20 de noviembre), y llegó a Observatorio el 10 de junio de 1972. El último tramo, de Zaragoza a Pantitlán, se inauguró el 22 de agosto de 1984; ahí hoy conecta con otras tres líneas.',
-      'Por ser la más antigua, la Línea 1 ha pasado por varias renovaciones. La más reciente fue una modernización integral de vías y trenes que se dio a conocer como concluida en 2023.',
+      'La modernización integral de la Línea 1 concluyó el 16 de noviembre de 2025, cuando reabrió el tramo de Juanacatlán a Observatorio. Antes, el 23 de abril de ese año, había reabierto el tramo de Cuauhtémoc a Chapultepec.',
     ],
     tips: [
       'Como es la línea más antigua, muchas de sus estaciones tienen años de apertura bajos (entre 1969 y 1981) y son de las más transitadas. Si la pista de año te dice «más antiguo», piensa primero en la Línea 1.',
