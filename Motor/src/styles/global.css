@@ -342,3 +342,37 @@ details[open] > :not(summary) {
     animation: none !important;
   }
 }
+
+a[data-back]:not([hidden]), a.play-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .65rem;
+  min-height: 44px;
+  border-radius: .75rem;
+  padding: .55rem .9rem;
+  background: #fff;
+  color: #172033;
+  font-size: .9rem;
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1px #17203330;
+  transition: background-color .15s;
+}
+a.play-link {
+  width: 100%;
+  min-height: 52px;
+  background: #bc400d;
+  color: white;
+  box-shadow: 0 2px 4px #43140726;
+  font-size: clamp(.85rem, 4vw, 1rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .025em;
+}
+a.play-link > * { flex-shrink: 0; }
+@media (min-width: 640px) {
+  a.play-link { width: auto; min-width: 16rem; }
+}
+a[data-back]:hover { background: #eef2f7; }
+a.play-link:hover { background: #a93408; }
+a:is([data-back], .play-link):focus-visible { outline: 3px solid #0284c7; outline-offset: 5px; }

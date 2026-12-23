@@ -1,4 +1,5 @@
 ---
+import PlayMetro from '../../../components/PlayMetro.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PixelArt from '../../../components/PixelArt.astro';
 import { SITIO_INFO } from '../../../../configuracion/sitio';
@@ -98,6 +99,7 @@ const h2 = 'font-display text-2xl sm:text-3xl font-bold uppercase leading-tight 
         {station.lines.map((l) => <span class="flex-1" style={`background-color:${lineColor(l)}`} />)}
       </div>
       <div class="max-w-4xl mx-auto px-4 pt-4 pb-6 sm:pb-8">
+        <a data-back hidden href="/" class="mb-2 inline-block py-1 text-sm font-bold text-[#C2410C] hover:underline"></a>
         <nav aria-label="Ruta de navegación" class="flex items-center gap-1 text-xs font-bold text-stone-600">
           <a href="/" class="hover:underline">Inicio</a>
           <span aria-hidden="true">›</span>
@@ -133,7 +135,7 @@ const h2 = 'font-display text-2xl sm:text-3xl font-bold uppercase leading-tight 
 
     <div class="max-w-4xl mx-auto px-4 mt-7 space-y-12">
       <section aria-labelledby="nombre">
-        <h2 id="nombre" class={h2}>{ed.person ? '¿Quién fue' : '¿Qué significa'} {station.name}? <span class="block text-[#C2410C]">{ed.person ? ed.meaning : `«${ed.meaning}»`}</span></h2>
+        <h2 id="nombre" class={h2}>{ed.person ? '¿Quién fue' : ed.why ? '¿Por qué' : '¿Qué significa'} {station.name}? <span class="block text-[#C2410C]">{ed.person || ed.why ? ed.meaning : `«${ed.meaning}»`}</span></h2>
         <ol class="mt-4 grid grid-cols-2 lg:grid-cols-4 gap-3">
           {
             ed.panels.map((p) => (
@@ -265,9 +267,7 @@ const h2 = 'font-display text-2xl sm:text-3xl font-bold uppercase leading-tight 
         <ul class="mt-2 grid gap-x-6 gap-y-2 sm:grid-cols-3 text-[15px] leading-snug [&_strong]:text-white">
           {ed.tips.map((t) => <li class="border-t border-stone-700 pt-2" set:html={rich(t)} />)}
         </ul>
-        <a href="/metrodle" class="mt-5 flex items-center justify-center rounded-xl bg-[#C2410C] px-6 py-3.5 text-base font-bold uppercase tracking-wider text-white sm:inline-flex">
-          Jugar gratis el reto de hoy →
-        </a>
+        <PlayMetro class="mt-5" />
       </section>
 
       <footer class="border-t border-stone-300 pt-4 text-xs leading-relaxed text-stone-600">

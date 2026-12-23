@@ -163,7 +163,13 @@ export const StationGuide: React.FC<{ catalog: MetroCatalog; /** Enlace de texto
                 </button>
               </div>
               {/* Un solo scroll, contenido: así no arrastra la página en iOS */}
-              <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 pb-4 pt-4 space-y-4">
+              <div
+                // El primer toque en cualquier elemento apaga la pista del mapa
+                onClickCapture={(e) => {
+                  if (!seen.map && (e.target as Element).closest('button, input')) markSeen('map');
+                }}
+                onInputCapture={() => !seen.map && markSeen('map')}
+                className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 pb-4 pt-4 space-y-4">
           <ul className="space-y-1 text-[13px] sm:text-sm text-stone-600 leading-snug">
             {Object.entries(LEVEL_HELP).map(([level, help]) => (
               <li key={level}>
@@ -205,10 +211,7 @@ export const StationGuide: React.FC<{ catalog: MetroCatalog; /** Enlace de texto
             <span className="relative shrink-0">
               <button
                 type="button"
-                onClick={() => {
-                  setShowMap(!showMap);
-                  markSeen('map');
-                }}
+                onClick={() => setShowMap(!showMap)}
                 aria-pressed={showMap}
                 className={`h-11 rounded-lg border px-3 text-[13px] font-bold cursor-pointer ${
                   showMap
@@ -221,7 +224,6 @@ export const StationGuide: React.FC<{ catalog: MetroCatalog; /** Enlace de texto
               {!seen.map && (
                 <button
                   type="button"
-                  onClick={() => markSeen('map')}
                   aria-label="Entendido"
                   className="animate-reveal absolute right-0 top-full z-20 mt-2.5 w-max cursor-pointer rounded-lg border border-stone-300 bg-stone-200 px-2.5 py-1.5 text-stone-700 shadow-md"
                 >

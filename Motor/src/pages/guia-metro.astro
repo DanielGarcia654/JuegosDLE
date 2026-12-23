@@ -1,186 +1,216 @@
 ---
-import InfoPage from '../layouts/InfoPage.astro';
+import PlayMetro from '../components/PlayMetro.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PixelArt from '../components/PixelArt.astro';
 import { SITIO_INFO } from '../../configuracion/sitio';
 import { loadMetroCatalog } from '../../configuracion/loadCatalog';
 import { LINE_OPENED } from '../../configuracion/lineasMetro';
-import { stationPath } from '../../configuracion/estacionesMetro';
+import { STATION_EDITORIAL, stationPath } from '../../configuracion/estacionesMetro';
+import { GUIDE_LEVELS, GUIDE_TRAIN, GUIDE_TRAIN_BG } from '../../configuracion/guiaMetro';
+import { LINE_IDS } from '../engines/attribute-dle/lineRoutes';
 
 const catalog = loadMetroCatalog();
 const stations = catalog.stations;
-const fmt = (n: number) => n.toLocaleString('es-MX');
-const h2 = 'font-display text-base font-bold uppercase text-stone-900';
+const millions = (n: number) => (n / 1e6).toLocaleString('es-MX', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const rich = (t: string) => t.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 
-const lines = Object.values(catalog.lineMeta).map((meta) => {
-  const own = stations.filter((s) => s.lines.includes(meta.id));
-  return {
-    meta,
-    count: own.length,
-    opened: LINE_OPENED[meta.id],
-    transfers: own.filter((s) => s.isTransfer).length,
-  };
-});
-const busiest = [...stations].sort((a, b) => a.ridershipRank - b.ridershipRank).slice(0, 10);
-const levels = ['Elevada', 'Superficial', 'Subterránea', 'Túnel profundo'].map((name) => ({
-  name,
-  count: stations.filter((s) => s.primaryLevel === name).length,
-}));
-const levelHelp: Record<string, string> = {
-  Elevada: 'Va sobre un viaducto o puente, por encima de la calle.',
-  Superficial: 'Está al nivel del suelo, como parte del Metro que corre a cielo abierto.',
-  Subterránea: 'Está bajo la calle, a poca profundidad, y suele construirse abriendo zanja.',
-  'Túnel profundo': 'Está excavada muy abajo, con túneles que cruzan zonas difíciles o por debajo de otras líneas.',
+// Texto blanco u oscuro según el que más contraste
+const lum = (hex: string) => {
+  const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
 };
+const fgOn = (bg: string) => (1.05 / (lum(bg) + 0.05) >= (lum(bg) + 0.05) / 0.0588 ? '#FFFFFF' : '#0F172A');
+const paint = (l: string) => `background-color:${catalog.lineMeta[l].color};color:${fgOn(catalog.lineMeta[l].color)}`;
+
+const lines = LINE_IDS.map((id) => ({ id, name: catalog.lineMeta[id].name, count: stations.filter((s) => s.lines.includes(id)).length, opened: LINE_OPENED[id] }));
+const busiest = [...stations]
+  .sort((a, b) => a.ridershipRank - b.ridershipRank)
+  .slice(0, 10)
+  .map((s) => {
+    const ed = STATION_EDITORIAL[s.id];
+    if (!ed) throw new Error(`Falta la ficha de ${s.id}: está entre las 10 más concurridas de la guía`);
+    return { s, path: stationPath(s.id)!, cover: ed.panels[ed.cover], hook: ed.hook };
+  });
+const levels = GUIDE_LEVELS.map((l) => ({ ...l, count: stations.filter((s) => s.primaryLevel === l.level).length }));
 const boroughs = new Map<string, number>();
 for (const s of stations) for (const b of s.boroughs) boroughs.set(b, (boroughs.get(b) ?? 0) + 1);
 const topBoroughs = [...boroughs.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5);
-const transfers = stations.filter((s) => s.isTransfer).length;
+const boroughColors = ['#F04E98', '#FF9F43', '#FFD100', '#6BBBAE', '#8AB8F0'];
+
+const facts = [
+  { n: catalog.totalStations, label: 'estaciones', bg: '#F04E98' },
+  { n: lines.length, label: 'líneas', bg: '#FFD100' },
+  { n: stations.filter((s) => s.isTransfer).length, label: 'transbordos', bg: '#6BBBAE' },
+];
+const tips = [
+  { emoji: '🔀', title: 'Empieza en un transbordo', text: 'Pruebas **varias líneas** con un solo intento.', bg: '#FCE0EC' },
+  { emoji: '⬇️', title: 'Fíjate en la profundidad', text: 'Te dice si buscar **más arriba** o **más abajo**.', bg: '#DDF1FB' },
+  { emoji: '📅', title: 'El año delata la línea', text: 'Las de un mismo tramo **abrieron juntas**.', bg: '#FFF1B8' },
+  { emoji: '🧭', title: 'Piensa en el mapa', text: 'En **Radar** y **Papa caliente**, sigue la dirección que te acerque.', bg: '#D9F0E3' },
+];
+const h2 = 'font-display text-3xl sm:text-4xl font-bold uppercase leading-tight text-stone-900';
 ---
 
-<InfoPage
+<BaseLayout
   title={`Guía del Metro CDMX: líneas, profundidad y estaciones más concurridas | ${SITIO_INFO.suiteName}`}
   description={`Datos del Metro de la Ciudad de México: ${catalog.totalStations} estaciones, líneas, tipos de profundidad, estaciones más concurridas y consejos para ganar en Metrodle.`}
-  heading="Guía del Metro CDMX"
-  subtitle={`Datos que te ayudan a ganar en Metrodle · Actualizado el ${SITIO_INFO.lastUpdated}`}
   canonicalPath="/guia-metro"
 >
-  <section class="space-y-2">
-    <p>
-      La red del Metro de la Ciudad de México que usamos en <a href="/metrodle" class="underline font-bold">Metrodle</a> tiene{' '}
-      <strong>{catalog.totalStations} estaciones físicas</strong> repartidas en 12 líneas, de las
-      cuales <strong>{transfers}</strong> son de transbordo. Esta guía resume los datos que más
-      sirven para deducir una estación: la línea, la profundidad, la alcaldía, el año de apertura y
-      la afluencia.
-    </p>
-  </section>
-
-  <section class="space-y-2">
-    <h2 class={h2}>Las 12 líneas</h2>
-    <p class="text-xs text-stone-600">Toca una línea para ver su historia y sus estaciones.</p>
-    <div class="overflow-x-auto">
-      <table class="w-full text-[11px] min-[360px]:text-xs border-collapse">
-        <thead>
-          <tr class="text-left text-[10px] min-[360px]:text-xs text-stone-500 border-b border-stone-200">
-            <th class="py-1.5 pr-1">Línea</th>
-            <th class="py-1.5 pr-2 text-right">Estaciones</th>
-            <th class="max-[383px]:hidden py-1.5 pr-2 text-right">Transbordos</th>
-            <th class="py-1.5 text-right">Apertura</th>
-          </tr>
-        </thead>
-        <tbody>
+  <main class="w-full pb-12">
+    <header class="text-white" style={`background-color:${GUIDE_TRAIN_BG}`}>
+      <div class="flex h-2" aria-hidden="true">
+        {lines.map((l) => <span class="flex-1" style={`background-color:${catalog.lineMeta[l.id].color}`} />)}
+      </div>
+      <div class="max-w-5xl mx-auto px-4 pt-4 pb-7 sm:pb-9">
+        <a data-back href="/" class="inline-block py-1 text-sm font-bold text-white hover:underline">← Inicio</a>
+        <div class="mt-3 flex items-center gap-4 sm:gap-8">
+          <div class="shrink-0" data-pixel-play>
+            <PixelArt layers={GUIDE_TRAIN} background={GUIDE_TRAIN_BG} class="w-24 h-24 min-[360px]:w-28 min-[360px]:h-28 sm:w-48 sm:h-48" />
+          </div>
+          <div class="min-w-0">
+            <h1 class="font-display text-[2rem] min-[360px]:text-4xl sm:text-6xl font-bold uppercase leading-[1.05]">Guía del <span class="text-[#FF9F43] sm:whitespace-nowrap">Metro CDMX</span></h1>
+            <p class="mt-2 text-sm sm:text-lg font-semibold text-white/90">Lo que te sirve para ganar en Metrodle.</p>
+          </div>
+        </div>
+        <dl class="mt-6 grid grid-cols-3 gap-2 sm:gap-3 text-[#0F172A]">
           {
-            lines.map(({ meta, count, opened, transfers: t }) => (
-              <tr class="border-b border-stone-100">
-                <td class="py-1.5 pr-2">
-                  <a
-                    href={`/metro/linea-${meta.id.toLowerCase()}`}
-                    class="inline-flex w-[4.5rem] min-[360px]:w-[5.5rem] items-center justify-between rounded-md px-1.5 min-[360px]:px-2.5 py-1.5 font-bold hover:underline"
-                    style={`background-color:${meta.color};color:${meta.textColor}`}
-                  >
-                    {meta.name}
-                    <span aria-hidden="true">›</span>
-                  </a>
-                </td>
-                <td class="py-1.5 pr-2 text-right font-mono">{count}</td>
-                <td class="max-[383px]:hidden py-1.5 pr-2 text-right font-mono">{t}</td>
-                <td class="py-1.5 text-right font-mono">{opened}</td>
-              </tr>
+            facts.map((f) => (
+              <div class="flex flex-col-reverse rounded-xl px-2 py-3 text-center" style={`background-color:${f.bg}`}>
+                <dt class="text-[11px] min-[360px]:text-xs sm:text-sm font-bold">{f.label}</dt>
+                <dd class="font-display text-4xl sm:text-5xl font-bold leading-none">{f.n}</dd>
+              </div>
             ))
           }
-        </tbody>
-      </table>
+        </dl>
+      </div>
+    </header>
+
+    <div class="max-w-5xl mx-auto px-4 mt-9 space-y-12">
+      <section>
+        <h2 class={h2}>Las 10 más concurridas</h2>
+        <p class="mt-1 text-sm sm:text-base text-stone-600">Toca una y conoce <strong class="text-stone-900">su historia</strong>.</p>
+        <ol class="mt-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+          {
+            busiest.map(({ s, path, cover, hook }, i) => (
+              <li class:list={['group', i < 2 && 'max-sm:col-span-2 lg:col-span-2', i === 0 && 'sm:max-lg:col-span-3']}>
+                <a href={path} class:list={['flex h-full overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm outline-[#C2410C] transition duration-200 ease-out group-hover:border-[#C2410C] group-hover:shadow-xl group-hover:ring-2 group-hover:ring-[#C2410C] motion-safe:group-hover:-translate-y-1.5 active:scale-[0.98]', i === 0 ? 'flex-row' : i === 1 ? 'max-sm:flex-row sm:max-lg:flex-col' : 'flex-col']} data-pixel-play>
+                  <span class:list={['relative block shrink-0', i === 0 ? 'w-[46%] sm:max-lg:w-64' : i === 1 ? 'max-sm:w-[46%] lg:w-[46%]' : '']} style={`background-color:${cover.background}`}>
+                    <PixelArt layers={cover.layers} background={cover.background} class="w-full aspect-square" />
+                    <span class="absolute left-0 top-0 rounded-br-xl bg-[#0F172A] px-2.5 py-1.5 font-display text-xl font-bold leading-none text-white">{i + 1}</span>
+                  </span>
+                  <span class:list={['flex min-w-0 flex-1 flex-col p-3', i < 2 && 'justify-center sm:p-5']}>
+                    <span class="flex items-start justify-between gap-2">
+                    <span class="flex flex-wrap gap-1">
+                      {s.lines.map((l) => <span class="inline-flex h-6 min-w-6 items-center justify-center rounded-md px-1 text-xs font-extrabold" style={paint(l)}><span class="sr-only">Línea </span>{l}</span>)}
+                    </span>
+                    <span class="hidden [@media(hover:hover)]:inline-flex h-7 shrink-0 items-center rounded-full bg-stone-100 px-2.5 text-xs font-bold text-stone-700 transition duration-200 group-hover:bg-[#C2410C] group-hover:text-white" aria-hidden="true">Ver&nbsp;<span class="transition-transform duration-200 motion-safe:group-hover:translate-x-0.5">→</span></span>
+                    </span>
+                    <strong class="mt-1.5 font-display text-lg sm:text-xl font-bold uppercase leading-tight text-stone-900 transition-colors group-hover:text-[#C2410C]">{s.name}</strong>
+                    <span class="mt-0.5 text-sm text-stone-700"><strong class="text-[#C2410C]">{millions(s.annualRidership)}</strong> millones al año</span>
+                    {i < 2 && <span class="mt-1.5 text-sm text-stone-700" set:html={rich(hook)} />}
+                  </span>
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      <section>
+        <h2 class={h2}>Las 12 líneas</h2>
+        <p class="mt-1 text-sm sm:text-base text-stone-600">Toca una para ver <strong class="text-stone-900">todas sus estaciones</strong>.</p>
+        <ul class="mt-4 grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-2.5 sm:gap-3">
+          {
+            lines.map((l) => (
+              <li>
+                <a href={`/metro/linea-${l.id.toLowerCase()}`} aria-label={`${l.name}: ${l.count} estaciones, abrió en ${l.opened}`} class="block rounded-2xl p-3 transition-transform hover:ring-4 hover:ring-stone-300 active:scale-[0.97]" style={paint(l.id)}>
+                  <span class="block font-display text-5xl sm:text-6xl font-bold leading-none">{l.id}</span>
+                  <span class="mt-2 block text-xs sm:text-sm font-bold">{l.count} estaciones</span>
+                  <span class="block text-xs sm:text-sm font-semibold">desde {l.opened}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section>
+        <h2 class={h2}>¿Qué tan abajo está?</h2>
+        <p class="mt-1 text-sm sm:text-base text-stone-600">Así se lee la pista <strong class="text-stone-900">Profundidad</strong>, de arriba hacia abajo.</p>
+        <ol class="mt-4 overflow-hidden rounded-2xl">
+          {
+            levels.map((l) => (
+              <li class="flex items-center gap-2 min-[360px]:gap-3 sm:gap-6 p-3 sm:px-6" style={`background-color:${l.bg};color:${l.fg}`} data-pixel-play>
+                <PixelArt layers={l.layers} background={l.background} class="shrink-0 rounded-xl w-20 h-20 min-[360px]:w-24 min-[360px]:h-24 sm:w-32 sm:h-32" />
+                <div class="min-w-0 flex-1">
+                  <h3 class="font-display text-base min-[360px]:text-xl sm:text-3xl font-bold uppercase leading-tight">{l.title}</h3>
+                  <p class="mt-0.5 text-sm sm:text-base" set:html={rich(l.text)} />
+                </div>
+                <p class="shrink-0 text-right">
+                  <span class="block font-display text-3xl sm:text-5xl font-bold leading-none">{l.count}</span>
+                  <span class="text-[11px] sm:text-sm font-bold">estaciones</span>
+                </p>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      <section>
+        <h2 class={h2}>¿Dónde hay más?</h2>
+        <p class="mt-1 text-sm sm:text-base text-stone-600">Las <strong class="text-stone-900">5 alcaldías</strong> con más estaciones.</p>
+        <ol class="mt-4 space-y-2">
+          {
+            topBoroughs.map(([name, n], i) => (
+              <li class="overflow-hidden rounded-xl bg-white">
+                <div class="flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-[#0F172A]" style={`width:${(n / topBoroughs[0][1]) * 100}%;background-color:${boroughColors[i]}`}>
+                  <strong class="text-sm sm:text-base">{name}</strong>
+                  <span class="font-display text-2xl font-bold leading-none">{n}</span>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      <section>
+        <h2 class={h2}>4 trucos para ganar</h2>
+        <ul class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {
+            tips.map((t) => (
+              <li class="flex gap-3 rounded-2xl p-4" style={`background-color:${t.bg}`}>
+                <span class="text-3xl leading-none" aria-hidden="true">{t.emoji}</span>
+                <div>
+                  <h3 class="text-base sm:text-lg font-extrabold leading-tight text-stone-900">{t.title}</h3>
+                  <p class="mt-1 text-sm sm:text-base text-stone-800" set:html={rich(t.text)} />
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="mt-6 text-center"><PlayMetro /></p>
+      </section>
+
+      <details class="rounded-xl border border-stone-200 bg-white px-4 py-3 text-sm text-stone-600">
+        <summary class="cursor-pointer font-bold text-stone-800">De dónde salen los datos</summary>
+        <div class="mt-3 space-y-2">
+          <p>
+            Los datos de las estaciones y sus pasajeros vienen de Wikipedia en español (CC BY-SA 4.0), que cita cifras del Sistema de Transporte Colectivo.
+            El año de cada línea es el de su primer tramo, según la{' '}
+            <a href="https://www.metro.cdmx.gob.mx/cronologia-del-metro" class="underline font-bold" target="_blank" rel="noopener noreferrer">cronología oficial del Metro</a>.
+          </p>
+          <p>La pista «Año» de Metrodle usa el año en que abrió <strong>cada estación</strong>, no el de la línea.</p>
+          <p>Un transbordo cuenta en cada una de sus líneas, y una estación entre dos alcaldías cuenta en las dos.</p>
+          <p>
+            Proyecto independiente, sin afiliación con el STC Metro CDMX. ¿Viste un error? Avísanos en <a href="/contacto" class="underline font-bold">Contacto</a>.
+            Actualizado el {SITIO_INFO.lastUpdated}.
+          </p>
+        </div>
+      </details>
     </div>
-    <p class="text-xs text-stone-500">
-      «Apertura» es el año del primer tramo de cada línea, según la{' '}
-      <a href="https://www.metro.cdmx.gob.mx/cronologia-del-metro" class="underline font-bold" target="_blank" rel="noopener noreferrer">cronología oficial del Metro CDMX</a>.
-      No es la pista «Año» de Metrodle: esa pista usa el año en que se inauguró cada estación (la
-      primera vez que abrió, con cualquier línea), que en los transbordos puede ser anterior a la
-      llegada de la línea.
-    </p>
-    <p class="text-xs text-stone-500">
-      Una estación de transbordo se cuenta en cada una de sus líneas, por eso la suma de la columna
-      es mayor que el total de estaciones físicas.
-    </p>
-  </section>
-
-  <section class="space-y-2">
-    <h2 class={h2}>Tipos de profundidad</h2>
-    <p>La pista «Profundidad» de Metrodle compara cuatro niveles, de arriba hacia abajo:</p>
-    <ul class="space-y-1.5">
-      {
-        levels.map((l) => (
-          <li class="rounded-lg border border-stone-200 bg-stone-50 p-2.5">
-            <strong>{l.name}</strong> · {l.count} estaciones
-            <span class="block text-xs text-stone-600">{levelHelp[l.name]}</span>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
-
-  <section class="space-y-2">
-    <h2 class={h2}>Las 10 estaciones más concurridas</h2>
-    <p class="text-xs text-stone-500">Afluencia anual de pasajeros, según los datos del catálogo.</p>
-    <ol class="space-y-1">
-      {
-        busiest.map((s, i) => (
-          <li class="flex items-baseline justify-between gap-2 border-b border-stone-100 py-1">
-            <span>
-              <span class="font-mono text-xs text-stone-400 mr-1.5">{i + 1}.</span>
-              <strong>{stationPath(s.id) ? <a href={stationPath(s.id)} class="underline">{s.name}</a> : s.name}</strong>
-              <span class="text-xs text-stone-500"> · Línea {s.lines.join(', ')}</span>
-            </span>
-            <span class="font-mono text-xs shrink-0">{fmt(s.annualRidership)}</span>
-          </li>
-        ))
-      }
-    </ol>
-  </section>
-
-  <section class="space-y-2">
-    <h2 class={h2}>Alcaldías con más estaciones</h2>
-    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-      {
-        topBoroughs.map(([name, n]) => (
-          <li class="flex justify-between rounded-lg border border-stone-200 px-3 py-1.5">
-            <span>{name}</span>
-            <span class="font-mono text-xs">{n}</span>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
-
-  <section class="space-y-2">
-    <h2 class={h2}>Consejos para ganar</h2>
-    <ul class="list-disc pl-5 space-y-1.5">
-      <li>
-        <strong>Empieza con una estación de transbordo.</strong> Muestra varias líneas a la vez y
-        descarta muchas opciones en un solo intento.
-      </li>
-      <li>
-        <strong>Usa la profundidad para filtrar.</strong> Si la pista dice «más superficial», baja
-        la lista de las estaciones profundas.
-      </li>
-      <li>
-        <strong>El año cuenta la historia de la red.</strong> Las estaciones de una misma línea
-        suelen abrir juntas, así que un año cercano apunta a la misma línea.
-      </li>
-      <li>
-        <strong>En Radar y Papa caliente piensa en el mapa.</strong> Compara la distancia entre tus
-        intentos y avanza en la dirección que te acerque.
-      </li>
-    </ul>
-    <p>
-      ¿Listo? <a href="/metrodle" class="underline font-bold">Juega Metrodle</a>.
-    </p>
-  </section>
-
-  <section class="space-y-1 text-xs text-stone-500">
-    <h2 class="font-bold uppercase text-stone-600">Fuente de los datos</h2>
-    <p>
-      Wikipedia en español (CC BY-SA 4.0), que cita cifras del Sistema de Transporte Colectivo.
-      Proyecto independiente, sin afiliación con el STC Metro CDMX. Si ves algún dato por corregir,
-      avísanos en <a href="/contacto" class="underline font-bold">Contacto</a>.
-    </p>
-  </section>
-</InfoPage>
+  </main>
+  <script>
+    import { initPixelArt } from '../engines/attribute-dle/pixelPlayer';
+    initPixelArt();
+  </script>
+</BaseLayout>

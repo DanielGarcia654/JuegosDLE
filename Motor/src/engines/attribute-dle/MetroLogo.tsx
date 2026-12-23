@@ -5,7 +5,7 @@ import type { MetroLineMeta } from '../../../configuracion/types';
  * Emblema geométrico original inspirado en la señalética clásica del transporte capitalino
  * (sin usar logotipos registrados oficiales).
  */
-export const MetroLogo: React.FC<{ className?: string }> = ({ className = 'w-7 h-7' }) => (
+export const MetroLogo: React.FC<{ className?: string; transparent?: boolean }> = ({ className = 'w-7 h-7', transparent = false }) => (
   <svg
     viewBox="0 0 40 40"
     fill="none"
@@ -13,7 +13,7 @@ export const MetroLogo: React.FC<{ className?: string }> = ({ className = 'w-7 h
     className={className}
     aria-hidden="true"
   >
-    <rect x="2" y="2" width="36" height="36" rx="9" fill="#FF6A00" />
+    {!transparent && <rect x="2" y="2" width="36" height="36" rx="9" fill="#FF6A00" />}
     {/* Líneas geométricas limpias formando una M estilizada */}
     <path
       d="M9.5 29V13.5C9.5 11.8 10.8 10.5 12.5 10.5C14.2 10.5 15.5 11.8 15.5 13.5V29"

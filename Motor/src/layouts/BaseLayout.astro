@@ -142,8 +142,6 @@ const activeGame = LISTA_JUEGOS.find((g) => g.id === activeGameId);
   </head>
   <body
     class:list={['min-h-screen flex flex-col text-slate-900', bodyClass]}
-    data-game-href={activeGame ? `/${activeGame.slug}` : undefined}
-    data-game-name={activeGame?.name}
   >
     <header class:list={['w-full bg-white border-b border-stone-200', isMetro && 'max-sm:bg-transparent max-sm:border-transparent']}>
       <nav aria-label="Principal" class="max-w-5xl mx-auto flex items-center justify-between gap-2 px-4 h-12">
@@ -291,23 +289,35 @@ const activeGame = LISTA_JUEGOS.find((g) => g.id === activeGameId);
       </div>
     </footer>
     <script is:inline>
-      // Solo los avisos legales (con data-back) regresan al juego desde el que se entró
       (() => {
-        try {
-          const { gameHref, gameName } = document.body.dataset;
-          if (gameHref) {
-            sessionStorage.setItem('dle:last-game', JSON.stringify({ gameHref, gameName }));
-            return;
+        const back = document.querySelector('[data-back]');
+        if (!back) return;
+        const nav = window.navigation;
+        const previous = nav?.entries()[nav.currentEntry.index - 1];
+        const source = previous?.url || document.referrer;
+        if (!source) return;
+        const originPage = new URL(source);
+        if (originPage.origin !== location.origin || originPage.pathname === location.pathname) return;
+
+        const path = originPage.pathname.replace(/\/$/, '') || '/';
+        const labels = {
+          '/': 'Inicio', '/metrodle': 'Metrodle', '/simidle': 'Simidle',
+          '/guia-metro': 'la guía del Metro', '/guia-precios': 'la guía de precios',
+          '/contacto': 'Contacto', '/acerca': 'Acerca de', '/privacidad': 'Privacidad',
+          '/aviso-legal': 'Aviso legal',
+        };
+        const label = labels[path] || (path.startsWith('/metro/estacion/') ? 'la estación'
+          : path.startsWith('/metro/linea-') ? 'la línea ' + path.split('-').pop().toUpperCase() : null);
+        back.href = originPage.href;
+        back.textContent = label ? '← Volver a ' + label : '← Volver';
+        back.hidden = false;
+        back.addEventListener('click', (event) => {
+          if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          if (previous && nav.canGoBack) {
+            event.preventDefault();
+            history.back();
           }
-          const last = JSON.parse(sessionStorage.getItem('dle:last-game') || 'null');
-          const back = document.querySelector('[data-back]');
-          if (back && last && /^\/[a-z0-9-]+$/.test(last.gameHref)) {
-            back.setAttribute('href', last.gameHref);
-            back.textContent = '← Volver a ' + last.gameName;
-          }
-        } catch {
-          // sin almacenamiento: el enlace se queda en el inicio
-        }
+        });
       })();
     </script>
     <script is:inline>
