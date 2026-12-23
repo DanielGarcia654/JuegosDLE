@@ -147,7 +147,7 @@ export const StationGuide: React.FC<{ catalog: MetroCatalog; /** Enlace de texto
               aria-modal="true"
               aria-label="Guía de estaciones"
               onClick={(e) => e.stopPropagation()}
-              className="animate-reveal flex w-full max-w-md h-[85dvh] flex-col rounded-xl border border-stone-200 bg-white shadow-xl"
+              className="animate-reveal flex w-full max-w-md h-[calc(100dvh-1.25rem)] sm:h-[85dvh] flex-col rounded-xl border border-stone-200 bg-white shadow-xl"
             >
               <div className="flex items-center justify-between border-b border-stone-100 px-4 py-3">
                 <h2 className="font-display text-2xl leading-none font-bold uppercase text-stone-900">

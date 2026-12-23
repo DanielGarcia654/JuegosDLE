@@ -448,7 +448,7 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog, stati
   const reversedEvals = useMemo(() => [...evaluated].reverse(), [evaluated]);
 
   return (
-    <div className="w-full max-w-2xl mx-auto px-4 pt-3 pb-10">
+    <div className="w-full max-w-2xl mx-auto px-4 pt-3 pb-20 sm:pb-10">
       {/* Header minimalista con personalidad Metro CDMX */}
       <header>
         <div className="flex items-center justify-between border-b border-stone-300 pb-2">

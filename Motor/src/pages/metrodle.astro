@@ -27,8 +27,9 @@ const metroFaviconSvg =
 >
   <div class="relative">
     {/* Espacio reservado para 6 intentos (medido: 1 intento = 474 px, +116 px por intento → 1054 px desde sm).
-        Así «¿Qué es Metrodle?» queda justo debajo del tablero lleno y no se pierde en pantallas altas. */}
-    <div class="sm:min-h-[1054px]">
+        Así «¿Qué es Metrodle?» queda justo debajo del tablero lleno y no se pierde en pantallas altas.
+        En celular, el juego ocupa al menos la primera pantalla (menos los 3rem de la barra). */}
+    <div class="min-h-[calc(100svh-3rem)] sm:min-h-[1054px]">
       <MetrodleApp client:load config={config} catalog={catalog} stationPages={stationPages} />
     </div>
     {/* Menos de 1366 px: anuncio inferior a 160 px del juego (guía de AdSense para juegos: ≥150 px) */}
