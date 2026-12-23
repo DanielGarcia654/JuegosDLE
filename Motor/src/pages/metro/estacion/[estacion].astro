@@ -61,9 +61,9 @@ const some = catalog.stations.filter((s) => s.lines.some((l) => station.lines.in
 const many = station.lines.length > 1;
 const list = (word: string) => (many ? `las líneas ${station.lines.slice(0, -1).join(', ')} ${word} ${station.lines.at(-1)}` : `la Línea ${station.lines[0]}`);
 const outcomes = [
-  { mark: '✕', name: 'Roja', bg: '#CF3F58', fg: '#FFFFFF', left: total - all - some, text: `La secreta **no está** en ${list('ni')}.` },
-  { mark: '=', name: 'Amarilla', bg: '#F2BE4A', fg: '#0F172A', left: some, text: `Está en **alguna** de ${list('y')}, pero no en todas.` },
-  { mark: '✓', name: 'Verde', bg: '#1B8459', fg: '#FFFFFF', left: all, text: all === 1 ? `¡Es **${station.name}**! Ganaste.` : `La secreta **sí está** en ${list('y')}.` },
+  { mark: '✕', name: 'Roja', bg: '#FF2056', fg: '#0F172A', left: total - all - some, text: `La secreta **no está** en ${list('ni')}.` },
+  { mark: '=', name: 'Amarilla', bg: '#FFB900', fg: '#0F172A', left: some, text: `Está en **alguna** de ${list('y')}, pero no en todas.` },
+  { mark: '✓', name: 'Verde', bg: '#00BC7D', fg: '#0F172A', left: all, text: all === 1 ? `¡Es **${station.name}**! Ganaste.` : `La secreta **sí está** en ${list('y')}.` },
 ].filter((o) => o.left > 0);
 
 const schema = [

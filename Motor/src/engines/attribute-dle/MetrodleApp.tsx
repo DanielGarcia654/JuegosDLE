@@ -82,9 +82,9 @@ const ICON = {
 };
 
 function cellBg(status: MatchStatus): string {
-  if (status === 'exact') return 'bg-[#1B8459] text-white border-[#166C49]';
-  if (status === 'partial') return 'bg-[#F2BE4A] text-stone-900 border-[#D9A32B]';
-  return 'bg-[#CF3F58] text-white border-[#B0324A]';
+  if (status === 'exact') return 'bg-emerald-500 text-white border-emerald-600';
+  if (status === 'partial') return 'bg-amber-400 text-stone-900 border-amber-500';
+  return 'bg-rose-500 text-white border-rose-600';
 }
 
 export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog, stationPages = {} }) => {
@@ -773,10 +773,10 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog, stati
                   <span
                     className={`shrink-0 rounded-lg px-2.5 py-1 text-[11px] font-bold ${
                       ev.isWin
-                        ? 'bg-[#1B8459] text-white'
+                        ? 'bg-emerald-500 text-white'
                         : ev.lines === 'miss'
-                          ? 'bg-[#CF3F58] text-white'
-                          : 'bg-[#F2BE4A] text-stone-900'
+                          ? 'bg-rose-500 text-white'
+                          : 'bg-amber-400 text-stone-900'
                     }`}
                   >
                     {ev.isWin ? '🎯 ¡Esa es!' : ev.lines === 'miss' ? 'Otra línea' : 'Misma línea'}
@@ -794,13 +794,13 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog, stati
             className={`max-w-md mx-auto mb-2.5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] font-semibold text-stone-600 ${evaluated.length > 1 ? 'max-sm:hidden' : ''}`}
           >
             <li className="flex items-center gap-1">
-              <span className="h-3 w-3 rounded-sm bg-[#1B8459]" aria-hidden="true" /> Verde: correcto
+              <span className="h-3 w-3 rounded-sm bg-emerald-500" aria-hidden="true" /> Verde: correcto
             </li>
             <li className="flex items-center gap-1">
-              <span className="h-3 w-3 rounded-sm bg-[#F2BE4A]" aria-hidden="true" /> Amarillo: cerca
+              <span className="h-3 w-3 rounded-sm bg-amber-400" aria-hidden="true" /> Amarillo: cerca
             </li>
             <li className="flex items-center gap-1">
-              <span className="h-3 w-3 rounded-sm bg-[#CF3F58]" aria-hidden="true" /> Rojo: equivocado
+              <span className="h-3 w-3 rounded-sm bg-rose-500" aria-hidden="true" /> Rojo: equivocado
             </li>
           </ul>
         )}
@@ -948,12 +948,12 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog, stati
             {reversedEvals.map((ev, idx) => {
               const isNewest = idx === 0 && lastGuessSeq > 0;
               const distCls = ev.isWin
-                ? 'bg-[#1B8459] text-white'
+                ? 'bg-emerald-500 text-white'
                 : ev.distanceKm <= 2
                   ? 'bg-orange-500 text-white'
                   : ev.distanceKm <= 5
-                    ? 'bg-[#F2BE4A] text-stone-900'
-                    : 'bg-[#CF3F58] text-white';
+                    ? 'bg-amber-400 text-stone-900'
+                    : 'bg-rose-500 text-white';
 
               return (
                 <div
@@ -1100,9 +1100,9 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog, stati
                 </div>
 
                 <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 bg-stone-50 border border-stone-100 rounded-lg px-2.5 py-2 mb-3.5 text-[11px] font-bold">
-                  <span className="flex items-center gap-1 text-stone-700"><span className="h-3 w-3 rounded-sm bg-[#1B8459]" aria-hidden="true" /> Verde: correcto</span>
-                  <span className="flex items-center gap-1 text-stone-700"><span className="h-3 w-3 rounded-sm bg-[#F2BE4A]" aria-hidden="true" /> Amarillo: cerca</span>
-                  <span className="flex items-center gap-1 text-stone-700"><span className="h-3 w-3 rounded-sm bg-[#CF3F58]" aria-hidden="true" /> Rojo: equivocado</span>
+                  <span className="flex items-center gap-1 text-stone-700"><span className="h-3 w-3 rounded-sm bg-emerald-500" aria-hidden="true" /> Verde: correcto</span>
+                  <span className="flex items-center gap-1 text-stone-700"><span className="h-3 w-3 rounded-sm bg-amber-400" aria-hidden="true" /> Amarillo: cerca</span>
+                  <span className="flex items-center gap-1 text-stone-700"><span className="h-3 w-3 rounded-sm bg-rose-500" aria-hidden="true" /> Rojo: equivocado</span>
                 </div>
 
                 <button
