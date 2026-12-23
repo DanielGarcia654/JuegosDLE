@@ -72,7 +72,7 @@ export const StationSearchInput: React.FC<StationSearchInputProps> = ({
   };
 
   return (
-    <div ref={containerRef} className="relative w-full max-w-md mx-auto">
+    <div ref={containerRef} className="relative w-full">
       <form onSubmit={handleSubmit}>
         <div
           onAnimationEnd={() => setNudge(false)}

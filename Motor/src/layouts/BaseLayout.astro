@@ -38,10 +38,12 @@ const adsenseClient = SITIO_INFO.adsenseClient;
 const isHub = currentPath === '/';
 const defaultImage = '/og/juegosdle-hub-v5.jpg';
 const ogImage = new URL(
-  ['simidle', 'metrodle'].includes(activeGameId) ? `/og/${activeGameId}-share.jpg` : defaultImage,
+  activeGameId === 'metrodle' ? '/og/metrodle-logo.jpg' : activeGameId === 'simidle' ? '/og/simidle-share.jpg' : defaultImage,
   SITIO_INFO.siteUrl
 ).toString();
-const hubImageAlt = 'JuegosDLE — Juegos de adivinanzas en español. ¿Qué tanto le atinas?';
+const imageAlt = isHub
+  ? 'JuegosDLE — Juegos de adivinanzas en español. ¿Qué tanto le atinas?'
+  : activeGameId === 'metrodle' && 'Logo de Metrodle: una M blanca sobre fondo naranja';
 const hubSocialTitle = 'JuegosDLE — Juegos de adivinanzas en español';
 const socialTitle = isHub ? hubSocialTitle : title;
 const socialDescription = isHub
@@ -106,13 +108,13 @@ const activeGame = LISTA_JUEGOS.find((g) => g.id === activeGameId);
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:site_name" content={SITIO_INFO.suiteName} />
     <meta property="og:image" content={ogImage} />
-    {isHub && <meta property="og:image:type" content="image/jpeg" />}
-    {isHub && <meta property="og:image:alt" content={hubImageAlt} />}
+    <meta property="og:image:type" content="image/jpeg" />
+    {imageAlt && <meta property="og:image:alt" content={imageAlt} />}
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={ogImage} />
-    {isHub && <meta name="twitter:image:alt" content={hubImageAlt} />}
+    {imageAlt && <meta name="twitter:image:alt" content={imageAlt} />}
     <meta name="twitter:title" content={socialTitle} />
     <meta name="twitter:description" content={socialDescription} />
 

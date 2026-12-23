@@ -60,10 +60,6 @@ interface MetrodleAppProps {
   stationPages?: Record<string, string>;
 }
 
-/** Flecha sin recuadro azul de emoji: toma el color del texto de la casilla. */
-const PLAIN: Record<string, string> = { '⬆': '↑', '⬇': '↓', '⬅': '←', '➡': '→' };
-const flatArrow = (a: string) => a.replace(/\uFE0F/g, '').replace(/[⬆⬇⬅➡]/g, (c) => PLAIN[c]).replace(/[↗↘↙↖]/g, '$&\uFE0E');
-
 /** Icono de la barra del juego: línea gris en celular (menos color), emoji desde `sm`. */
 const BarIcon: React.FC<{ emoji: string; d: string }> = ({ emoji, d }) => (
   <>
@@ -519,14 +515,15 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog, stati
         </div>
 
         {/* Pestañas: CLÁSICO primero, RADAR segundo */}
-        <nav className="flex justify-between px-1 sm:px-0 sm:justify-center sm:gap-6 pt-2 text-[13px] sm:text-xs font-bold tracking-wide uppercase whitespace-nowrap">
+        <nav aria-label="Modos de juego" className="mx-auto mt-2.5 grid grid-cols-4 text-[11.5px] min-[360px]:text-[13px] font-bold whitespace-nowrap">
           <button
             type="button"
             onClick={() => selectMode('classic')}
-            className={`pb-1 border-b-2 transition-colors cursor-pointer ${
+            aria-current={mode === 'classic' ? 'true' : undefined}
+            className={`relative pt-2 pb-2.5 transition-colors cursor-pointer after:absolute after:inset-x-3 after:bottom-0 after:h-1 after:rounded-full not-first:before:absolute not-first:before:left-0 not-first:before:top-2.5 not-first:before:h-4 not-first:before:w-px not-first:before:bg-stone-300 ${
               mode === 'classic'
-                ? 'border-[#FF6A00] text-stone-900'
-                : 'border-transparent text-stone-400 hover:text-stone-700'
+                ? 'text-stone-900 after:bg-[#FF6A00]'
+                : 'text-stone-500 hover:text-stone-900 hover:after:bg-stone-300'
             }`}
           >
             Clásico {!isPractice && dailyClassicDone ? '✓' : ''}
@@ -535,10 +532,11 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog, stati
           <button
             type="button"
             onClick={() => selectMode('radar')}
-            className={`pb-1 border-b-2 transition-colors cursor-pointer ${
+            aria-current={mode === 'radar' ? 'true' : undefined}
+            className={`relative pt-2 pb-2.5 transition-colors cursor-pointer after:absolute after:inset-x-3 after:bottom-0 after:h-1 after:rounded-full not-first:before:absolute not-first:before:left-0 not-first:before:top-2.5 not-first:before:h-4 not-first:before:w-px not-first:before:bg-stone-300 ${
               mode === 'radar'
-                ? 'border-[#FF6A00] text-stone-900'
-                : 'border-transparent text-stone-400 hover:text-stone-700'
+                ? 'text-stone-900 after:bg-[#FF6A00]'
+                : 'text-stone-500 hover:text-stone-900 hover:after:bg-stone-300'
             }`}
           >
             Radar <span className="max-sm:hidden">🧭 </span>{!isPractice && dailyRadarDone ? '✓' : ''}
@@ -547,10 +545,11 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog, stati
           <button
             type="button"
             onClick={() => selectMode('heat')}
-            className={`pb-1 border-b-2 transition-colors cursor-pointer ${
+            aria-current={mode === 'heat' ? 'true' : undefined}
+            className={`relative pt-2 pb-2.5 transition-colors cursor-pointer after:absolute after:inset-x-3 after:bottom-0 after:h-1 after:rounded-full not-first:before:absolute not-first:before:left-0 not-first:before:top-2.5 not-first:before:h-4 not-first:before:w-px not-first:before:bg-stone-300 ${
               mode === 'heat'
-                ? 'border-[#FF6A00] text-stone-900'
-                : 'border-transparent text-stone-400 hover:text-stone-700'
+                ? 'text-stone-900 after:bg-[#FF6A00]'
+                : 'text-stone-500 hover:text-stone-900 hover:after:bg-stone-300'
             }`}
           >
             Caliente <span className="max-sm:hidden">🥔 </span>{!isPractice && dailyHeatDone ? '✓' : ''}
@@ -559,10 +558,11 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog, stati
           <button
             type="button"
             onClick={() => selectMode('blur')}
-            className={`pb-1 border-b-2 transition-colors cursor-pointer ${
+            aria-current={mode === 'blur' ? 'true' : undefined}
+            className={`relative pt-2 pb-2.5 transition-colors cursor-pointer after:absolute after:inset-x-3 after:bottom-0 after:h-1 after:rounded-full not-first:before:absolute not-first:before:left-0 not-first:before:top-2.5 not-first:before:h-4 not-first:before:w-px not-first:before:bg-stone-300 ${
               mode === 'blur'
-                ? 'border-[#FF6A00] text-stone-900'
-                : 'border-transparent text-stone-400 hover:text-stone-700'
+                ? 'text-stone-900 after:bg-[#FF6A00]'
+                : 'text-stone-500 hover:text-stone-900 hover:after:bg-stone-300'
             }`}
           >
             Difuso <span className="max-sm:hidden">📸 </span>{!isPractice && dailyBlurDone ? '✓' : ''}
@@ -596,7 +596,7 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog, stati
 
         {!isFinished ? (
           <div className="space-y-2">
-            <div className="max-w-md mx-auto flex items-center justify-between px-0.5 font-mono text-xs font-bold text-stone-700">
+            <div className="flex items-center justify-between px-0.5 font-mono text-xs font-bold text-stone-700">
               <span>
                 INTENTO {Math.min(evaluated.length + 1, maxGuesses)}/{maxGuesses}
               </span>
@@ -703,7 +703,7 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog, stati
               reveal={isFinished ? target : undefined}
               onPick={isFinished ? undefined : handleGuess}
             />
-            <ul className="max-w-md mx-auto space-y-1.5">
+            <ul className="space-y-1.5">
               {reversedEvals.map((ev, idx) => {
                 const heat = heatLevel(ev.distanceKm);
                 const previous = reversedEvals[idx + 1];
@@ -756,7 +756,7 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog, stati
             ) : (
               <div className="max-w-[260px] mx-auto aspect-square rounded-full bg-stone-200 animate-pulse" aria-hidden="true" />
             )}
-            <ul className="max-w-md mx-auto space-y-1.5">
+            <ul className="space-y-1.5">
               {reversedEvals.map((ev) => (
                 <li
                   key={ev.station.id}
@@ -898,7 +898,7 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog, stati
                       <span>{ev.station.primaryLevel}</span>
                       {levelArrow && (
                         <span className="text-[9.5px] opacity-90 font-normal mt-0.5">
-                          {ev.level.hint === 'higher' ? '↓ Más profunda' : '↑ Más superficial'}
+                          {ev.level.hint === 'higher' ? '⬇️ Más profunda' : '⬆️ Más superficial'}
                         </span>
                       )}
                     </div>
@@ -916,7 +916,7 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog, stati
                     <div className={`${cell} font-mono ${cellBg(ev.year.status)}`}>
                       <span className={`${label} font-sans`}>Año</span>
                       <span>{ev.station.year}</span>
-                      {yearArrow && <span className="text-base leading-none mt-0.5">{flatArrow(yearArrow)}</span>}
+                      {yearArrow && <span className="text-xs leading-none mt-1">{yearArrow}</span>}
                     </div>
 
                     {/* Afluencia */}
@@ -925,14 +925,14 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog, stati
                       <span>{ev.station.popularityTier}</span>
                       <span className="font-mono text-[9.5px] opacity-90 mt-0.5">
                         #{ev.station.ridershipRank}
-                        {flatArrow(popArrow)}
+                        {popArrow}
                       </span>
                     </div>
 
                     {/* Rumbo y distancia */}
                     <div className={`${cell} font-mono ${cellBg(ev.distanceStatus)}`}>
                       <span className={`${label} font-sans`}>Rumbo</span>
-                      <span className="text-xl leading-none">{flatArrow(ev.compassArrow)}</span>
+                      <span className="text-base leading-none">{ev.compassArrow}</span>
                       <span className="text-[9.5px] mt-0.5">
                         {ev.isWin ? 'AQUÍ' : `${ev.distanceKm}km ${ev.compassLabel}`}
                       </span>
@@ -944,7 +944,7 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog, stati
           </div>
         ) : (
           /* Modo Radar: compacto y súper limpio */
-          <div className="max-w-md mx-auto space-y-2">
+          <div className="space-y-2">
             {reversedEvals.map((ev, idx) => {
               const isNewest = idx === 0 && lastGuessSeq > 0;
               const distCls = ev.isWin
@@ -980,7 +980,7 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog, stati
                       </span>
                     )}
                     <span className={`font-mono text-xs font-bold px-2.5 py-1 rounded-lg ${distCls}`}>
-                      {ev.isWin ? '🎯 ¡AQUÍ!' : `${flatArrow(ev.compassArrow)} ${ev.distanceKm} km ${ev.compassLabel}`}
+                      {ev.isWin ? '🎯 ¡AQUÍ!' : `${ev.compassArrow} ${ev.distanceKm} km ${ev.compassLabel}`}
                     </span>
                   </div>
                 </div>
@@ -1139,14 +1139,14 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog, stati
                   </li>
                   <li>
                     <strong>Profundidad:</strong> Elevada → Superficial → Subterránea → Túnel
-                    profundo (↓ más profunda / ↑ más superficial).
+                    profundo (⬇️ más profunda / ⬆️ más superficial).
                   </li>
                   <li>
-                    <strong>Año de apertura de la estación:</strong> 🟨 a ±5 años (↑ más nueva / ↓ más antigua).
+                    <strong>Año de apertura de la estación:</strong> 🟨 a ±5 años (⬆️ más nueva / ⬇️ más antigua).
                   </li>
                   <li>
-                    <strong>Afluencia:</strong> ranking #1–#{catalog.totalStations} (↑ más concurrida
-                    / ↓ menos). 🟩 mismo nivel o ±10 puestos · 🟨 ±35.
+                    <strong>Afluencia:</strong> ranking #1–#{catalog.totalStations} (⬆️ más concurrida
+                    / ⬇️ menos). 🟩 mismo nivel o ±10 puestos · 🟨 ±35.
                   </li>
                   <li>
                     <strong>Rumbo:</strong> brújula y distancia en km (🟨 a ≤3 km).

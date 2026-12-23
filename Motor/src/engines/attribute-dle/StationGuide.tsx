@@ -108,7 +108,7 @@ export const StationGuide: React.FC<{ catalog: MetroCatalog; /** Enlace de texto
     .filter((group) => group.stations.length > 0);
 
   return (
-    <div className={compact ? '' : 'max-w-md mx-auto'}>
+    <div>
       <button
         type="button"
         onClick={() => {
@@ -149,8 +149,8 @@ export const StationGuide: React.FC<{ catalog: MetroCatalog; /** Enlace de texto
               onClick={(e) => e.stopPropagation()}
               className="animate-reveal flex w-full max-w-md h-[85dvh] flex-col rounded-xl border border-stone-200 bg-white shadow-xl"
             >
-              <div className="flex items-center justify-between border-b border-stone-100 px-3 py-2">
-                <h2 className="font-display text-base font-bold uppercase text-stone-900">
+              <div className="flex items-center justify-between border-b border-stone-100 px-4 py-3">
+                <h2 className="font-display text-2xl leading-none font-bold uppercase text-stone-900">
                   Guía de estaciones
                 </h2>
                 <button
@@ -163,8 +163,8 @@ export const StationGuide: React.FC<{ catalog: MetroCatalog; /** Enlace de texto
                 </button>
               </div>
               {/* Un solo scroll, contenido: así no arrastra la página en iOS */}
-              <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-2.5 pb-2.5 pt-2 space-y-2">
-          <ul className="text-[10.5px] text-stone-600 leading-snug">
+              <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 pb-4 pt-4 space-y-4">
+          <ul className="space-y-1 text-[13px] sm:text-sm text-stone-600 leading-snug">
             {Object.entries(LEVEL_HELP).map(([level, help]) => (
               <li key={level}>
                 <strong>{level}:</strong> {help}.
@@ -172,7 +172,8 @@ export const StationGuide: React.FC<{ catalog: MetroCatalog; /** Enlace de texto
             ))}
           </ul>
 
-          <div className="relative">
+          <div className="flex gap-2">
+          <div className="relative min-w-0 flex-1">
             <input
               ref={searchRef}
               type="text"
@@ -185,7 +186,7 @@ export const StationGuide: React.FC<{ catalog: MetroCatalog; /** Enlace de texto
               placeholder="Buscar estación..."
               aria-label="Buscar en la guía"
               autoComplete="off"
-              className="w-full h-9 rounded-lg border border-stone-300 pl-3 pr-9 text-base sm:text-xs focus:outline-none focus:border-[#FF6A00]"
+              className={`w-full h-11 rounded-lg border border-stone-300 pl-3 ${query ? 'pr-10' : 'pr-1'} text-base sm:text-sm focus:outline-none focus:border-[#FF6A00]`}
             />
             {query !== '' && (
               <button
@@ -195,28 +196,13 @@ export const StationGuide: React.FC<{ catalog: MetroCatalog; /** Enlace de texto
                   searchRef.current?.focus();
                 }}
                 aria-label="Borrar búsqueda"
-                className="absolute right-0 top-0 h-9 w-9 flex items-center justify-center text-stone-500 hover:text-stone-900 text-lg leading-none cursor-pointer"
+                className="absolute right-0 top-0 h-11 w-10 flex items-center justify-center text-stone-500 hover:text-stone-900 text-lg leading-none cursor-pointer"
               >
                 ✕
               </button>
             )}
           </div>
-
-          <div className="flex flex-wrap items-center gap-1" aria-label="Filtrar por línea">
-            {LINE_IDS.map((id) => (
-                <button
-                  key={id}
-                  type="button"
-                  onClick={() => setLine(line === id ? null : id)}
-                  aria-pressed={line === id}
-                  className={`rounded-md p-0.5 cursor-pointer border-2 ${
-                    line === id ? 'border-stone-900' : 'border-transparent'
-                  }`}
-                >
-                  <LinePill lineId={id} meta={catalog.lineMeta[id]} size="sm" />
-                </button>
-              ))}
-            <span className="relative ml-auto">
+            <span className="relative shrink-0">
               <button
                 type="button"
                 onClick={() => {
@@ -224,7 +210,7 @@ export const StationGuide: React.FC<{ catalog: MetroCatalog; /** Enlace de texto
                   markSeen('map');
                 }}
                 aria-pressed={showMap}
-                className={`h-[26px] rounded-md border px-2 text-[11px] font-bold cursor-pointer ${
+                className={`h-11 rounded-lg border px-3 text-[13px] font-bold cursor-pointer ${
                   showMap
                     ? 'bg-stone-900 border-stone-900 text-white'
                     : 'bg-white border-stone-300 text-stone-700 hover:bg-stone-50'
@@ -253,8 +239,26 @@ export const StationGuide: React.FC<{ catalog: MetroCatalog; /** Enlace de texto
             </span>
           </div>
 
+          <div className="grid grid-cols-6 sm:grid-cols-12 gap-2 sm:gap-1.5" role="group" aria-label="Filtrar por línea">
+            {LINE_IDS.map((id) => (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => setLine(line === id ? null : id)}
+                  aria-pressed={line === id}
+                  aria-label={`Línea ${id}`}
+                  className={`h-9 sm:h-8 rounded-md font-mono text-sm font-extrabold leading-none cursor-pointer transition-opacity ${
+                    line === id ? 'ring-2 ring-stone-900 ring-offset-2' : line ? 'opacity-50 hover:opacity-100' : ''
+                  }`}
+                  style={{ backgroundColor: catalog.lineMeta[id]?.color, color: catalog.lineMeta[id]?.textColor }}
+                >
+                  {id}
+                </button>
+              ))}
+          </div>
+
           {showMap && (
-            <div className="animate-reveal space-y-2">
+            <div className="animate-reveal space-y-4">
               <HeatMap
                 catalog={catalog}
                 guesses={[]}
@@ -268,7 +272,7 @@ export const StationGuide: React.FC<{ catalog: MetroCatalog; /** Enlace de texto
                   <StationFacts station={selected} catalog={catalog} />
                 </div>
               ) : (
-                <p className="text-center text-[11px] text-stone-500">
+                <p className="text-center text-[13px] text-stone-500">
                   Toca una estación para ver sus datos.
                 </p>
               )}
@@ -281,7 +285,7 @@ export const StationGuide: React.FC<{ catalog: MetroCatalog; /** Enlace de texto
             )}
             {groups.map((group) => (
               <section key={group.id}>
-                <h3 className="sticky -top-2 z-10 flex items-center gap-1.5 bg-stone-100 px-1.5 py-1 text-[10.5px] font-bold text-stone-600">
+                <h3 className="sticky -top-4 z-10 flex items-center gap-2 bg-stone-100 px-2 py-1.5 text-xs font-bold text-stone-600">
                   <LinePill lineId={group.id} meta={catalog.lineMeta[group.id]} />
                   <span className="truncate">
                     {LINE_ROUTES[group.id].split(',')[0]} → {LINE_ROUTES[group.id].split(',').pop()}
@@ -299,9 +303,9 @@ export const StationGuide: React.FC<{ catalog: MetroCatalog; /** Enlace de texto
                             setSelectedId(s.id);
                           }}
                           aria-expanded={openKey === key}
-                          className="w-full flex items-center justify-between gap-2 py-1.5 px-1 text-left cursor-pointer hover:bg-stone-50"
+                          className="w-full flex items-center justify-between gap-2 py-2.5 px-2 text-left cursor-pointer hover:bg-stone-50"
                         >
-                          <span className="text-xs font-bold text-stone-800 truncate">{s.name}</span>
+                          <span className="text-[13px] font-bold text-stone-800 truncate">{s.name}</span>
                           <span className="flex gap-1 shrink-0">
                             {s.lines.map((l) => (
                               <LinePill key={l} lineId={l} meta={catalog.lineMeta[l]} />
