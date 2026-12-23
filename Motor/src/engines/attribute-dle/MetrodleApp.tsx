@@ -781,14 +781,17 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog, stati
           </div>
         ) : mode === 'classic' ? (
           <div className="space-y-2.5">
-            {/* Encabezados: en celular cada casilla lleva su propia etiqueta */}
-            <div className="hidden sm:grid grid-cols-6 gap-1.5 px-0.5 text-[10px] font-bold uppercase tracking-wider text-stone-500 text-center">
-              <div>Línea(s)</div>
-              <div>Profundidad</div>
-              <div>Alcaldía</div>
-              <div>Año</div>
-              <div>Afluencia</div>
-              <div>Rumbo</div>
+            {/* Encabezados: en celular cada casilla lleva su etiqueta arriba, discreta y fuera del color, para que mande la pista */}
+            <div className="hidden sm:grid grid-cols-6 gap-1.5 text-sm font-bold text-stone-900 text-center">
+              {['Línea(s)', 'Profundidad', 'Alcaldía', 'Año', 'Afluencia', 'Rumbo'].map((name) => (
+                // Rayita tenue solo entre columnas (ley de cierre): las delimita sin dibujar cajas
+                <div
+                  key={name}
+                  className="relative not-first:before:absolute not-first:before:-left-1 not-first:before:inset-y-0.5 not-first:before:w-px not-first:before:bg-stone-300"
+                >
+                  {name}
+                </div>
+              ))}
             </div>
 
             {reversedEvals.map((ev, idx) => {
@@ -804,9 +807,9 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog, stati
                     ? ' ⬆️'
                     : ' ⬇️';
               const cell =
-                'rounded-lg border px-1.5 py-1 h-[4.5rem] sm:h-[4.25rem] flex flex-col items-center justify-center text-center font-bold leading-tight shadow-2xs overflow-hidden';
+                'relative mt-[1.125rem] sm:mt-0 rounded-lg border px-1.5 py-1 h-[4.25rem] flex flex-col items-center justify-center text-center font-bold leading-tight shadow-2xs sm:overflow-hidden';
               const label =
-                'sm:hidden mb-0.5 text-[8.5px] font-semibold uppercase tracking-wider opacity-75';
+                'sm:hidden absolute inset-x-0 bottom-full mb-1 text-[11px] font-semibold leading-none text-stone-600';
 
               return (
                 <div
@@ -827,7 +830,7 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog, stati
                   </div>
 
                   <div
-                    className={`grid grid-cols-3 sm:grid-cols-6 gap-1.5 text-[11px] ${ev.isWin ? 'win-row' : ''}`}
+                    className={`grid grid-cols-3 sm:grid-cols-6 gap-1.5 text-[11px] min-[360px]:text-[13px] sm:text-[11px] ${ev.isWin ? 'win-row' : ''}`}
                   >
                     {/* Líneas */}
                     <div className={`${cell} ${cellBg(ev.lines)}`}>
@@ -872,7 +875,10 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog, stati
                     {/* Alcaldía */}
                     <div className={`${cell} ${cellBg(ev.boroughs)}`}>
                       <span className={label}>Alcaldía</span>
-                      <span className="line-clamp-3">{ev.station.boroughs.join(' / ')}</span>
+                      <span className="line-clamp-3 w-full hyphens-auto break-words">
+                        {/* Guion opcional: en celulares angostos se corta por sílaba */}
+                        {ev.station.boroughs.join(' / ').replace('Nezahualcóyotl', 'Nezahual\u00ADcóyotl')}
+                      </span>
                     </div>
 
                     {/* Año */}
