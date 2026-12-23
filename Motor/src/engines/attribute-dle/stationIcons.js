@@ -247,4 +247,19 @@ export const ICONS = {
     ...path([[20, 6.5], [15, 7], [11, 10], [10.5, 14.5], [14, 17.5], [19.5, 18.5], [22, 22], [20.5, 26], [15, 27.5], [9.5, 26], [8, 22.5], [11, 21]], 3.8),
     e(22.5, 6.5, 4, 3, F), e(23.8, 5.5, 1, 1, X), l([25.5, 7], [29, 8.5], F, 0.8),
   ]),
+  // Dos banderas en postes clavados en el agua, ondeando hacia lados opuestos.
+  'metro-pantitlan': ic('#F04E98', [
+    l([12, 3.5], [12, 23], F, 1.8), l([20, 3.5], [20, 23], F, 1.8),
+    p([[12, 4], [8.5, 5.5], [5, 4], [1.5, 5.5], [1.5, 14.5], [5, 13], [8.5, 14.5], [12, 13]], F),
+    p([[20, 4], [23.5, 5.5], [27, 4], [30.5, 5.5], [30.5, 14.5], [27, 13], [23.5, 14.5], [20, 13]], F),
+    ...[[3, 23.5], [7, 28]].flatMap(([x, y]) => Array.from({ length: x === 3 ? 6 : 4 }, (_, i) => l([x + i * 4.5, y + (i % 2 ? 0 : 1.6)], [x + (i + 1) * 4.5, y + (i % 2 ? 1.6 : 0)], F, 1.6))),
+  ]),
+};
+
+/**
+ * Fecha (AAAA-MM-DD) desde la que un dibujo nuevo entra al sorteo de Difuso. Al publicar, debe ser un día
+ * futuro: si entra el mismo día, cambia la estación de quien ya está jugando el reto.
+ */
+export const ICONS_FROM = {
+  'metro-pantitlan': '2027-01-04',
 };

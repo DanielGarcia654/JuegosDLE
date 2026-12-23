@@ -106,6 +106,13 @@ Tienen página las 12 líneas (texto en `LINE_EDITORIAL`, Motor/configuracion/li
 - Competencia: DailyMetro (dailymetro.live/mexico) y Metrodle de Londres (metrodle.com). Buscar posicionar «juego diario del Metro CDMX» y «metrodle cdmx».
 - Falta antes de solicitar: 15–20 fichas de estación con texto propio, tres guías (estrategia, símbolos, juegos del Metro) y confirmar Telcel.
 
+## Fichas de estación (/metro/estacion/X)
+- Texto y viñetas en `Motor/configuracion/estacionesMetro.ts`; solo las estaciones con texto tienen página. Primera: Pantitlán. Siguientes: Chapultepec, Pino Suárez (falta su dibujo), Balderas y Tacubaya.
+- Formato: poco texto visible, negritas (`**así**`), cuatro viñetas pixeladas y la historia larga plegada. Nombre, símbolo y fechas se verifican con el STC.
+- Los símbolos salen de `stationIcons.js`, compartidos con Difuso. Un dibujo nuevo necesita fecha futura en `ICONS_FROM` para no cambiar el reto del día: revisarla antes de publicar (Pantitlán: 2027-01-04).
+- Animación por cuadros: `PixelArt.astro` + `pixelPlayer.ts` (al entrar en pantalla, mouse o toque; nada si se pide reducir movimiento).
+- Al publicar: actualizar `sitio.ts` y `sitemap.xml`.
+
 ## Colaboración con Codex
 - **Codex** hace QA y análisis SEO/Search Console. Escribe en la raíz del repo (excluidos de git): `QA_REPORT.md` (incidencias BUG-/UX-), `QA_TESTS.md` (casos) y `QA_MEJORAS.md` (propuestas SEO-/M-). Hace regresión después de cada ronda de correcciones. A veces prueba una copia local anterior, así que algunas incidencias ya pueden estar resueltas: verificar antes de reabrir.
 - **Claude** desarrolla UI y lógica, evalúa implicaciones técnicas antes de implementar y registra su evaluación en `QA_MEJORAS.md`. Verifica con `pnpm build`, `pnpm preview --port 4399`, Chrome headless por CDP (390 px y 320 px) y `tsc`.

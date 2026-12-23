@@ -3,6 +3,7 @@ import InfoPage from '../layouts/InfoPage.astro';
 import { SITIO_INFO } from '../../configuracion/sitio';
 import { loadMetroCatalog } from '../../configuracion/loadCatalog';
 import { LINE_EDITORIAL, LINE_OPENED } from '../../configuracion/lineasMetro';
+import { stationPath } from '../../configuracion/estacionesMetro';
 
 const catalog = loadMetroCatalog();
 const stations = catalog.stations;
@@ -125,7 +126,7 @@ const transfers = stations.filter((s) => s.isTransfer).length;
           <li class="flex items-baseline justify-between gap-2 border-b border-stone-100 py-1">
             <span>
               <span class="font-mono text-xs text-stone-400 mr-1.5">{i + 1}.</span>
-              <strong>{s.name}</strong>
+              <strong>{stationPath(s.id) ? <a href={stationPath(s.id)} class="underline">{s.name}</a> : s.name}</strong>
               <span class="text-xs text-stone-500"> · Línea {s.lines.join(', ')}</span>
             </span>
             <span class="font-mono text-xs shrink-0">{fmt(s.annualRidership)}</span>

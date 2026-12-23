@@ -1,0 +1,37 @@
+---
+import type { IconOp } from '../engines/attribute-dle/stationIcons';
+import { pixelPath, type PixelLayer } from '../engines/attribute-dle/pixelArt';
+
+/**
+ * Dibujo pixelado con la misma malla de 64x64 del modo Difuso. Cada capa es un color.
+ * Las capas con `frames` o `moves` se animan con `pixelPlayer.ts`; quieto se ve el cuadro 0.
+ */
+interface Props {
+  layers: PixelLayer[];
+  background: string;
+  label?: string;
+  /** Símbolo circular, con el mismo margen que en el juego. */
+  round?: boolean;
+  class?: string;
+}
+const { layers, background, label, round = false, class: className } = Astro.props;
+const framesOf = (l: PixelLayer): IconOp[][] => [l.ops, ...(l.frames ?? [])];
+---
+
+<svg
+  viewBox={round ? '-10 -10 84 84' : '0 0 64 64'}
+  shape-rendering="crispEdges"
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+  class:list={['block', round && 'rounded-full', className]}
+  style={`background-color:${background}`}
+>
+  {
+    layers.map((l) => (
+      <g fill={l.color} data-seq={l.frames && l.seq ? l.seq.join() : undefined} data-frames={l.frames ? '' : undefined} data-moves={l.moves ? JSON.stringify(l.moves) : undefined}>
+        {framesOf(l).map((ops, i) => <path d={pixelPath(ops)} visibility={i > 0 ? 'hidden' : undefined} />)}
+      </g>
+    ))
+  }
+</svg>

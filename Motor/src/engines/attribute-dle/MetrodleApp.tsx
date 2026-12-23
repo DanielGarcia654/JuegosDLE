@@ -24,7 +24,7 @@ import {
   type MetroSavedDayState,
 } from './metroLogic';
 import { IconReveal } from './IconReveal';
-import { ICONS } from './stationIcons';
+import { ICONS, ICONS_FROM } from './stationIcons';
 import { HeatMap } from './HeatMap';
 import { LinePill, MetroLogo } from './MetroLogo';
 import { StationFacts, StationGuide } from './StationGuide';
@@ -56,6 +56,8 @@ const HELP_SESSION_TTL_MS = 30 * 60 * 1000;
 interface MetrodleAppProps {
   config: GameConfig;
   catalog: MetroCatalog;
+  /** Ruta de la ficha por id de estación (solo las que ya tienen). */
+  stationPages?: Record<string, string>;
 }
 
 function cellBg(status: MatchStatus): string {
@@ -64,7 +66,7 @@ function cellBg(status: MatchStatus): string {
   return 'bg-rose-500 text-white border-rose-600';
 }
 
-export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog }) => {
+export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog, stationPages = {} }) => {
   const todayStr = useMemo(() => getTodayDateStr(METRO_TIMEZONE), []);
   const dayNumber = useMemo(() => getDayNumber(todayStr, METRO_LAUNCH_DATE), [todayStr]);
 
@@ -262,7 +264,7 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog }) => 
   const blurTarget = useMemo(
     () =>
       pickDailyMetroStation(
-        catalog.stations.filter((s) => ICONS[s.id]),
+        catalog.stations.filter((s) => ICONS[s.id] && (ICONS_FROM[s.id] ?? '') <= todayStr),
         'blur',
         activeSeed,
         [classicTarget.id, radarTarget.id, heatTarget.id],
@@ -611,6 +613,12 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog }) => 
             </div>
 
             <StationFacts station={target} catalog={catalog} />
+
+            {stationPages[target.id] && (
+              <a href={stationPages[target.id]} className="block py-1 text-sm font-bold text-[#C2410C] underline">
+                Conoce la historia de {target.name}
+              </a>
+            )}
 
             <div className="flex flex-col gap-2.5 pt-1">
               {!isPractice && (

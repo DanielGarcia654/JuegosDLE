@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { SITIO_INFO } from '../../../configuracion/sitio';
 import { loadMetroCatalog } from '../../../configuracion/loadCatalog';
 import { LINE_EDITORIAL, LINE_OPENED } from '../../../configuracion/lineasMetro';
+import { stationPath } from '../../../configuracion/estacionesMetro';
 import { LINE_ROUTES } from '../../engines/attribute-dle/lineRoutes';
 
 export function getStaticPaths() {
@@ -205,7 +206,7 @@ const tipEmojis = ['🚇', '⬇️', '📅', '🧭', '👥'];
               own.map((s) => (
                 <li class="grid grid-cols-[minmax(0,1fr)_auto] md:grid-cols-[minmax(0,2fr)_1fr_1.2fr_4rem_minmax(0,1.5fr)] gap-x-3 gap-y-1 px-4 py-2.5 border-b border-stone-100 last:border-b-0 items-center">
                   <div class="min-w-0 flex flex-wrap items-center gap-x-2 gap-y-1">
-                    <span class="font-bold text-sm text-stone-900">{s.name}</span>
+                    {stationPath(s.id) ? <a href={stationPath(s.id)} class="font-bold text-sm text-stone-900 underline">{s.name}</a> : <span class="font-bold text-sm text-stone-900">{s.name}</span>}
                     {s.lines.filter((l) => l !== id).map((l) => (
                       <span
                         class="inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-[10px] font-bold"
