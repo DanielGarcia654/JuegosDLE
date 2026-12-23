@@ -80,7 +80,7 @@ export const StationSearchInput: React.FC<StationSearchInputProps> = ({
             nudge ? 'animate-input-invalid border-rose-400' : 'border-stone-300'
           }`}
         >
-          <span className="shrink-0 px-3 bg-stone-100 border-r border-stone-200 text-stone-500 flex items-center text-sm select-none">
+          <span className="max-sm:hidden shrink-0 px-3 bg-stone-100 border-r border-stone-200 text-stone-500 flex items-center text-sm select-none">
             🚇
           </span>
           <input

@@ -60,10 +60,31 @@ interface MetrodleAppProps {
   stationPages?: Record<string, string>;
 }
 
+/** Flecha sin recuadro azul de emoji: toma el color del texto de la casilla. */
+const PLAIN: Record<string, string> = { '⬆': '↑', '⬇': '↓', '⬅': '←', '➡': '→' };
+const flatArrow = (a: string) => a.replace(/\uFE0F/g, '').replace(/[⬆⬇⬅➡]/g, (c) => PLAIN[c]).replace(/[↗↘↙↖]/g, '$&\uFE0E');
+
+/** Icono de la barra del juego: línea gris en celular (menos color), emoji desde `sm`. */
+const BarIcon: React.FC<{ emoji: string; d: string }> = ({ emoji, d }) => (
+  <>
+    <svg viewBox="0 0 24 24" className="h-5 w-5 sm:hidden" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={d} />
+    </svg>
+    <span className="max-sm:hidden">{emoji}</span>
+  </>
+);
+const ICON = {
+  dice: 'M6 3h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zM8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01',
+  calendar: 'M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM3 10h18M8 3v4M16 3v4',
+  sound: 'M11 5 6.5 9H3v6h3.5L11 19zM15.5 9a4 4 0 0 1 0 6M18.5 6a8.5 8.5 0 0 1 0 12',
+  mute: 'M11 5 6.5 9H3v6h3.5L11 19zM16 9.5l5 5M21 9.5l-5 5',
+  stats: 'M5 20v-7M12 20V5M19 20v-10',
+};
+
 function cellBg(status: MatchStatus): string {
-  if (status === 'exact') return 'bg-emerald-500 text-white border-emerald-600';
-  if (status === 'partial') return 'bg-amber-400 text-stone-900 border-amber-500';
-  return 'bg-rose-500 text-white border-rose-600';
+  if (status === 'exact') return 'bg-[#1B8459] text-white border-[#166C49]';
+  if (status === 'partial') return 'bg-[#F2BE4A] text-stone-900 border-[#D9A32B]';
+  return 'bg-[#CF3F58] text-white border-[#B0324A]';
 }
 
 export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog, stationPages = {} }) => {
@@ -456,15 +477,19 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog, stati
                   : 'text-stone-700 hover:bg-orange-100/80'
               }`}
             >
-              {isPractice ? '📅' : '🎲'}
+              {isPractice ? <BarIcon emoji="📅" d={ICON.calendar} /> : <BarIcon emoji="🎲" d={ICON.dice} />}
             </button>
           </div>
 
           <div className="flex items-center gap-2 select-none">
-            <MetroLogo className="w-7 h-7 shrink-0" />
+            <a href="/metrodle" tabIndex={-1} aria-hidden="true" className="shrink-0 max-sm:hidden transition-transform active:scale-95">
+              <MetroLogo className="w-7 h-7" />
+            </a>
             <h1 className="font-display font-bold text-2xl sm:text-3xl tracking-wide leading-none uppercase text-center">
-              <span className="text-stone-900">METRO</span>
-              <span className="text-[#FF6A00]">DLE</span>{' '}
+              <a href="/metrodle" title="Recargar Metrodle" className="block transition-transform active:scale-95">
+                <span className="text-stone-900">METRO</span>
+                <span className="text-[#FF6A00]">DLE</span>
+              </a>{' '}
               <span className="mt-1 block font-sans text-[10px] sm:text-xs font-semibold normal-case leading-tight tracking-normal text-stone-600">
                 Juego diario del Metro CDMX
               </span>
@@ -479,7 +504,7 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog, stati
               title={soundEnabled ? 'Sonido activado' : 'Sonido desactivado'}
               className="w-8 h-8 rounded-md text-stone-700 hover:bg-orange-100/80 text-sm cursor-pointer flex items-center justify-center transition-colors"
             >
-              {soundEnabled ? '🔊' : '🔇'}
+              {soundEnabled ? <BarIcon emoji="🔊" d={ICON.sound} /> : <BarIcon emoji="🔇" d={ICON.mute} />}
             </button>
             <button
               type="button"
@@ -488,13 +513,13 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog, stati
               title="Estadísticas"
               className="w-8 h-8 rounded-md text-stone-700 hover:bg-orange-100/80 text-sm cursor-pointer flex items-center justify-center transition-colors"
             >
-              📊
+              <BarIcon emoji="📊" d={ICON.stats} />
             </button>
           </div>
         </div>
 
         {/* Pestañas: CLÁSICO primero, RADAR segundo */}
-        <nav className="flex justify-center gap-3 sm:gap-6 pt-2 text-[11px] sm:text-xs font-bold tracking-wide uppercase whitespace-nowrap">
+        <nav className="flex justify-between px-1 sm:px-0 sm:justify-center sm:gap-6 pt-2 text-[13px] sm:text-xs font-bold tracking-wide uppercase whitespace-nowrap">
           <button
             type="button"
             onClick={() => selectMode('classic')}
@@ -516,7 +541,7 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog, stati
                 : 'border-transparent text-stone-400 hover:text-stone-700'
             }`}
           >
-            Radar 🧭 {!isPractice && dailyRadarDone ? '✓' : ''}
+            Radar <span className="max-sm:hidden">🧭 </span>{!isPractice && dailyRadarDone ? '✓' : ''}
           </button>
 
           <button
@@ -528,7 +553,7 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog, stati
                 : 'border-transparent text-stone-400 hover:text-stone-700'
             }`}
           >
-            Caliente 🥔 {!isPractice && dailyHeatDone ? '✓' : ''}
+            Caliente <span className="max-sm:hidden">🥔 </span>{!isPractice && dailyHeatDone ? '✓' : ''}
           </button>
 
           <button
@@ -540,7 +565,7 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog, stati
                 : 'border-transparent text-stone-400 hover:text-stone-700'
             }`}
           >
-            Difuso 📸 {!isPractice && dailyBlurDone ? '✓' : ''}
+            Difuso <span className="max-sm:hidden">📸 </span>{!isPractice && dailyBlurDone ? '✓' : ''}
           </button>
         </nav>
       </header>
@@ -561,8 +586,11 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog, stati
       )}
 
       {/* Área principal de juego */}
-      <main className={`mt-5 space-y-4 ${hydrated ? 'opacity-100 transition-opacity' : 'opacity-95'}`}>
-        <StationGuide catalog={catalog} />
+      <main className={`mt-4 sm:mt-5 space-y-4 ${hydrated ? 'opacity-100 transition-opacity' : 'opacity-95'}`}>
+        {/* En celular, durante la partida, la guía es un enlace junto al contador de intentos */}
+        <div className={isFinished ? '' : 'max-sm:hidden'}>
+          <StationGuide catalog={catalog} />
+        </div>
 
         <div key={mode} className="animate-reveal space-y-4">
 
@@ -572,7 +600,10 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog, stati
               <span>
                 INTENTO {Math.min(evaluated.length + 1, maxGuesses)}/{maxGuesses}
               </span>
-              <span className="font-sans font-normal text-[11px] text-stone-500">
+              <span className="font-sans sm:hidden">
+                <StationGuide catalog={catalog} compact />
+              </span>
+              <span className="max-sm:hidden font-sans font-normal text-[11px] text-stone-500">
                 {mode === 'classic'
                   ? `${catalog.totalStations} estaciones del STC`
                   : mode === 'radar'
@@ -742,10 +773,10 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog, stati
                   <span
                     className={`shrink-0 rounded-lg px-2.5 py-1 text-[11px] font-bold ${
                       ev.isWin
-                        ? 'bg-emerald-500 text-white'
+                        ? 'bg-[#1B8459] text-white'
                         : ev.lines === 'miss'
-                          ? 'bg-rose-500 text-white'
-                          : 'bg-amber-400 text-stone-900'
+                          ? 'bg-[#CF3F58] text-white'
+                          : 'bg-[#F2BE4A] text-stone-900'
                     }`}
                   >
                     {ev.isWin ? '🎯 ¡Esa es!' : ev.lines === 'miss' ? 'Otra línea' : 'Misma línea'}
@@ -760,16 +791,16 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog, stati
         {mode === 'classic' && (
           <ul
             aria-label="Significado de los colores"
-            className="max-w-md mx-auto mb-2.5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] font-semibold text-stone-600"
+            className={`max-w-md mx-auto mb-2.5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] font-semibold text-stone-600 ${evaluated.length > 1 ? 'max-sm:hidden' : ''}`}
           >
             <li className="flex items-center gap-1">
-              <span className="h-3 w-3 rounded-sm bg-emerald-500" aria-hidden="true" /> Verde: correcto
+              <span className="h-3 w-3 rounded-sm bg-[#1B8459]" aria-hidden="true" /> Verde: correcto
             </li>
             <li className="flex items-center gap-1">
-              <span className="h-3 w-3 rounded-sm bg-amber-400" aria-hidden="true" /> Amarillo: cerca
+              <span className="h-3 w-3 rounded-sm bg-[#F2BE4A]" aria-hidden="true" /> Amarillo: cerca
             </li>
             <li className="flex items-center gap-1">
-              <span className="h-3 w-3 rounded-sm bg-rose-500" aria-hidden="true" /> Rojo: equivocado
+              <span className="h-3 w-3 rounded-sm bg-[#CF3F58]" aria-hidden="true" /> Rojo: equivocado
             </li>
           </ul>
         )}
@@ -867,7 +898,7 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog, stati
                       <span>{ev.station.primaryLevel}</span>
                       {levelArrow && (
                         <span className="text-[9.5px] opacity-90 font-normal mt-0.5">
-                          {ev.level.hint === 'higher' ? '⬇️ Más profunda' : '⬆️ Más superficial'}
+                          {ev.level.hint === 'higher' ? '↓ Más profunda' : '↑ Más superficial'}
                         </span>
                       )}
                     </div>
@@ -875,7 +906,7 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog, stati
                     {/* Alcaldía */}
                     <div className={`${cell} ${cellBg(ev.boroughs)}`}>
                       <span className={label}>Alcaldía</span>
-                      <span className="line-clamp-3 w-full hyphens-auto break-words">
+                      <span className="line-clamp-3 w-full hyphens-manual break-words">
                         {/* Guion opcional: en celulares angostos se corta por sílaba */}
                         {ev.station.boroughs.join(' / ').replace('Nezahualcóyotl', 'Nezahual\u00ADcóyotl')}
                       </span>
@@ -885,7 +916,7 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog, stati
                     <div className={`${cell} font-mono ${cellBg(ev.year.status)}`}>
                       <span className={`${label} font-sans`}>Año</span>
                       <span>{ev.station.year}</span>
-                      {yearArrow && <span className="text-[10px] leading-none mt-0.5">{yearArrow}</span>}
+                      {yearArrow && <span className="text-base leading-none mt-0.5">{flatArrow(yearArrow)}</span>}
                     </div>
 
                     {/* Afluencia */}
@@ -894,14 +925,14 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog, stati
                       <span>{ev.station.popularityTier}</span>
                       <span className="font-mono text-[9.5px] opacity-90 mt-0.5">
                         #{ev.station.ridershipRank}
-                        {popArrow}
+                        {flatArrow(popArrow)}
                       </span>
                     </div>
 
                     {/* Rumbo y distancia */}
                     <div className={`${cell} font-mono ${cellBg(ev.distanceStatus)}`}>
                       <span className={`${label} font-sans`}>Rumbo</span>
-                      <span className="text-sm leading-none">{ev.compassArrow}</span>
+                      <span className="text-xl leading-none">{flatArrow(ev.compassArrow)}</span>
                       <span className="text-[9.5px] mt-0.5">
                         {ev.isWin ? 'AQUÍ' : `${ev.distanceKm}km ${ev.compassLabel}`}
                       </span>
@@ -917,12 +948,12 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog, stati
             {reversedEvals.map((ev, idx) => {
               const isNewest = idx === 0 && lastGuessSeq > 0;
               const distCls = ev.isWin
-                ? 'bg-emerald-500 text-white'
+                ? 'bg-[#1B8459] text-white'
                 : ev.distanceKm <= 2
                   ? 'bg-orange-500 text-white'
                   : ev.distanceKm <= 5
-                    ? 'bg-amber-400 text-stone-900'
-                    : 'bg-rose-500 text-white';
+                    ? 'bg-[#F2BE4A] text-stone-900'
+                    : 'bg-[#CF3F58] text-white';
 
               return (
                 <div
@@ -949,7 +980,7 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog, stati
                       </span>
                     )}
                     <span className={`font-mono text-xs font-bold px-2.5 py-1 rounded-lg ${distCls}`}>
-                      {ev.isWin ? '🎯 ¡AQUÍ!' : `${ev.compassArrow} ${ev.distanceKm} km ${ev.compassLabel}`}
+                      {ev.isWin ? '🎯 ¡AQUÍ!' : `${flatArrow(ev.compassArrow)} ${ev.distanceKm} km ${ev.compassLabel}`}
                     </span>
                   </div>
                 </div>
@@ -1068,10 +1099,10 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog, stati
                   </button>
                 </div>
 
-                <div className="flex items-center justify-between gap-1.5 bg-stone-50 border border-stone-100 rounded-lg px-2.5 py-2 mb-3.5 text-[11px] font-bold">
-                  <span className="text-emerald-600">🟩 Exacto</span>
-                  <span className="text-amber-600">🟨 Parcial / Cerca</span>
-                  <span className="text-rose-600">🟥 Distinto</span>
+                <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 bg-stone-50 border border-stone-100 rounded-lg px-2.5 py-2 mb-3.5 text-[11px] font-bold">
+                  <span className="flex items-center gap-1 text-stone-700"><span className="h-3 w-3 rounded-sm bg-[#1B8459]" aria-hidden="true" /> Verde: correcto</span>
+                  <span className="flex items-center gap-1 text-stone-700"><span className="h-3 w-3 rounded-sm bg-[#F2BE4A]" aria-hidden="true" /> Amarillo: cerca</span>
+                  <span className="flex items-center gap-1 text-stone-700"><span className="h-3 w-3 rounded-sm bg-[#CF3F58]" aria-hidden="true" /> Rojo: equivocado</span>
                 </div>
 
                 <button
@@ -1108,14 +1139,14 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog, stati
                   </li>
                   <li>
                     <strong>Profundidad:</strong> Elevada → Superficial → Subterránea → Túnel
-                    profundo (⬇️ más profunda / ⬆️ más superficial).
+                    profundo (↓ más profunda / ↑ más superficial).
                   </li>
                   <li>
-                    <strong>Año de apertura de la estación:</strong> 🟨 a ±5 años (⬆️ más nueva / ⬇️ más antigua).
+                    <strong>Año de apertura de la estación:</strong> 🟨 a ±5 años (↑ más nueva / ↓ más antigua).
                   </li>
                   <li>
-                    <strong>Afluencia:</strong> ranking #1–#{catalog.totalStations} (⬆️ más concurrida
-                    / ⬇️ menos). 🟩 mismo nivel o ±10 puestos · 🟨 ±35.
+                    <strong>Afluencia:</strong> ranking #1–#{catalog.totalStations} (↑ más concurrida
+                    / ↓ menos). 🟩 mismo nivel o ±10 puestos · 🟨 ±35.
                   </li>
                   <li>
                     <strong>Rumbo:</strong> brújula y distancia en km (🟨 a ≤3 km).

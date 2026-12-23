@@ -50,7 +50,7 @@ export const StationFacts: React.FC<{ station: MetroStation; catalog: MetroCatal
 
 const HINTS_KEY = 'metrodle:guide-hints:v1';
 
-export const StationGuide: React.FC<{ catalog: MetroCatalog }> = ({ catalog }) => {
+export const StationGuide: React.FC<{ catalog: MetroCatalog; /** Enlace de texto en vez de botón ancho */ compact?: boolean }> = ({ catalog, compact = false }) => {
   const [open, setOpen] = useState(false);
   // Pistas visuales de primera vez: anillo sobre la guía y sobre el botón de mapa
   const [seen, setSeen] = useState<{ guide: boolean; map: boolean }>({ guide: true, map: true });
@@ -108,7 +108,7 @@ export const StationGuide: React.FC<{ catalog: MetroCatalog }> = ({ catalog }) =
     .filter((group) => group.stations.length > 0);
 
   return (
-    <div className="max-w-md mx-auto">
+    <div className={compact ? '' : 'max-w-md mx-auto'}>
       <button
         type="button"
         onClick={() => {
@@ -116,13 +116,17 @@ export const StationGuide: React.FC<{ catalog: MetroCatalog }> = ({ catalog }) =
           markSeen('guide');
         }}
         aria-haspopup="dialog"
-        className={`relative w-full flex items-center justify-between rounded-lg border border-orange-200 bg-orange-50/70 hover:bg-orange-100/70 px-3 py-2 text-xs font-bold text-orange-950 cursor-pointer transition-colors ${
-          seen.guide ? '' : 'animate-ring-pulse'
-        }`}
+        className={
+          compact
+            ? 'py-1.5 text-xs font-bold text-[#C2410C] underline underline-offset-2 cursor-pointer'
+            : `relative w-full flex items-center justify-between rounded-lg border border-orange-200 bg-orange-50/70 hover:bg-orange-100/70 px-3 py-2 text-xs font-bold text-orange-950 cursor-pointer transition-colors ${
+                seen.guide ? '' : 'animate-ring-pulse'
+              }`
+        }
       >
-        <span>📖 Guía de estaciones (no gasta intentos)</span>
-        <span aria-hidden="true">›</span>
-        {!seen.guide && (
+        {compact ? 'Ver estaciones' : <span>📖 Guía de estaciones (no gasta intentos)</span>}
+        {!compact && <span aria-hidden="true">›</span>}
+        {!compact && !seen.guide && (
           <span
             aria-hidden="true"
             className="animate-hint-bob pointer-events-none absolute -top-3 right-3 text-lg leading-none"

@@ -143,8 +143,8 @@ const activeGame = LISTA_JUEGOS.find((g) => g.id === activeGameId);
     data-game-href={activeGame ? `/${activeGame.slug}` : undefined}
     data-game-name={activeGame?.name}
   >
-    <header class="w-full bg-white border-b border-stone-200">
-      <nav aria-label="Principal" class="max-w-5xl mx-auto flex items-center justify-between gap-2 px-3 sm:px-4 h-12">
+    <header class:list={['w-full bg-white border-b border-stone-200', isMetro && 'max-sm:bg-transparent max-sm:border-transparent']}>
+      <nav aria-label="Principal" class="max-w-5xl mx-auto flex items-center justify-between gap-2 px-4 h-12">
         <a href="/" class="flex items-center gap-1.5 font-display text-base min-[360px]:text-lg sm:text-xl font-bold uppercase leading-none tracking-wide shrink-0" aria-label="JuegosDLE, inicio">
           <BrandMark size={24} class="hidden min-[360px]:block" />
           <span><span class="text-[#1E1B4B]">JUEGOS</span><span class="text-[#D6246E]">DLE</span></span>
@@ -155,7 +155,7 @@ const activeGame = LISTA_JUEGOS.find((g) => g.id === activeGameId);
               { href: '/metrodle', label: 'Metrodle', on: currentPath === '/metrodle' },
               ...(SITIO_INFO.simidleEnlazado ? [{ href: '/simidle', label: 'Simidle', on: currentPath === '/simidle' }] : []),
             ].map((n) => (
-              <li>
+              <li class:list={[n.on && 'max-sm:hidden']}>
                 <a
                   href={n.href}
                   aria-current={n.on ? 'page' : undefined}
