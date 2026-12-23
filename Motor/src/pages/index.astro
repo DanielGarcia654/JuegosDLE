@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SocialLinks from '../components/SocialLinks.astro';
 import BrandMark from '../components/BrandMark.astro';
 import { MetroLogo } from '../engines/attribute-dle/MetroLogo';
 import { DoctorMascot } from '../engines/price-dle/pharmacyUi';
@@ -38,6 +39,7 @@ const schema = {
   inLanguage: 'es-MX',
   description:
     'Juegos de adivinanzas en español, hechos en México. Elige un juego, descubre las pistas y resuelve el reto de hoy. Gratis y sin registro.',
+  sameAs: [SITIO_INFO.instagramUrl, SITIO_INFO.facebookUrl, SITIO_INFO.tiktokUrl],
   publisher: { '@type': 'Person', name: SITIO_INFO.authorName },
 };
 ---
@@ -178,7 +180,9 @@ const schema = {
       </ul>
     </section>
 
-    <section class="text-center text-xs text-stone-500 space-y-1">
+    <section class="text-center text-xs text-stone-500 space-y-3" aria-labelledby="social-heading">
+      <h2 id="social-heading" class="font-display text-xl font-bold uppercase text-stone-900">Síguenos</h2>
+      <SocialLinks labels />
       <p>
         Hecho por {SITIO_INFO.authorName}.{' '}
         <a href="/acerca" class="underline font-semibold">Conoce el proyecto</a> o{' '}

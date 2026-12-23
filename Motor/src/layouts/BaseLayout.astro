@@ -3,6 +3,7 @@ import '../styles/global.css';
 import { JUEGOS_ENLAZADOS, LISTA_JUEGOS } from '../../configuracion/juegos';
 import { SITIO_INFO } from '../../configuracion/sitio';
 import MoreGames from '../components/MoreGames.astro';
+import SocialLinks from '../components/SocialLinks.astro';
 import BrandMark from '../components/BrandMark.astro';
 import { loadMetroCatalog } from '../../configuracion/loadCatalog';
 import { LINE_EDITORIAL } from '../../configuracion/lineasMetro';
@@ -244,6 +245,7 @@ const activeGame = LISTA_JUEGOS.find((g) => g.id === activeGameId);
             </a>
           ))}
         </div>
+        <SocialLinks />
         <nav class="flex items-center gap-3 text-slate-400" aria-label="Información legal y contacto">
           <a
             href="/acerca"
