@@ -289,32 +289,60 @@ const activeGame = LISTA_JUEGOS.find((g) => g.id === activeGameId);
       </div>
     </footer>
     <script is:inline>
+      // «Volver» retrocede un paso. El recorrido de la pestaña se guarda aquí porque el historial no se puede leer
+      // en todos los navegadores. Volver a una página ya visitada recorta el recorrido: así nunca da vueltas.
       (() => {
-        const back = document.querySelector('[data-back]');
-        if (!back) return;
-        const nav = window.navigation;
-        const previous = nav?.entries()[nav.currentEntry.index - 1];
-        const source = previous?.url || document.referrer;
-        if (!source) return;
-        const originPage = new URL(source);
-        if (originPage.origin !== location.origin || originPage.pathname === location.pathname) return;
-
-        const path = originPage.pathname.replace(/\/$/, '') || '/';
+        const KEY = 'dle:trail';
+        const clean = (path) => path.replace(/\/$/, '') || '/';
+        const here = clean(location.pathname);
         const labels = {
           '/': 'Inicio', '/metrodle': 'Metrodle', '/simidle': 'Simidle',
           '/guia-metro': 'la guía del Metro', '/guia-precios': 'la guía de precios',
           '/contacto': 'Contacto', '/acerca': 'Acerca de', '/privacidad': 'Privacidad',
           '/aviso-legal': 'Aviso legal',
         };
-        const label = labels[path] || (path.startsWith('/metro/estacion/') ? 'la estación'
-          : path.startsWith('/metro/linea-') ? 'la línea ' + path.split('-').pop().toUpperCase() : null);
-        back.href = originPage.href;
-        back.textContent = label ? '← Volver a ' + label : '← Volver';
-        back.hidden = false;
-        back.addEventListener('click', (event) => {
-          if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-          if (previous && nav.canGoBack) {
-            event.preventDefault();
+        let referrer = null;
+        try {
+          const url = new URL(document.referrer);
+          if (url.origin === location.origin && clean(url.pathname) !== here) referrer = clean(url.pathname);
+        } catch {
+          // sin página de origen
+        }
+        let previous = null;
+
+        const update = () => {
+          let trail = [];
+          try {
+            const saved = JSON.parse(sessionStorage.getItem(KEY) || '[]');
+            if (Array.isArray(saved)) trail = saved.filter((p) => /^\/(?!\/)/.test(p));
+          } catch {
+            // sin almacenamiento: solo se usa la página de origen
+          }
+          if (!trail.length && referrer) trail = [referrer];
+          const seen = trail.lastIndexOf(here);
+          trail = seen < 0 ? [...trail, here].slice(-30) : trail.slice(0, seen + 1);
+          try {
+            sessionStorage.setItem(KEY, JSON.stringify(trail));
+          } catch {
+            // ignore
+          }
+          previous = trail[trail.length - 2] || null;
+          const back = document.querySelector('[data-back]');
+          if (!back || !previous) return;
+          const label = labels[previous] || (previous.startsWith('/metro/estacion/') ? 'la estación'
+            : previous.startsWith('/metro/linea-') ? 'la línea ' + previous.split('-').pop().toUpperCase() : null);
+          back.setAttribute('href', previous);
+          back.textContent = label ? '← Volver a ' + label : '← Volver';
+          back.hidden = false;
+        };
+        update();
+        // Al regresar con el botón del navegador, la página puede venir de memoria sin volver a cargarse
+        window.addEventListener('pageshow', (e) => e.persisted && update());
+        document.querySelector('[data-back]')?.addEventListener('click', (e) => {
+          if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+          // Si se llegó directo desde esa página, el historial conserva dónde se quedó el scroll
+          if (previous && previous === referrer && history.length > 1) {
+            e.preventDefault();
             history.back();
           }
         });
