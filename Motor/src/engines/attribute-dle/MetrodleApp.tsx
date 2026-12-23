@@ -720,7 +720,7 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog, stati
                     key={ev.station.id}
                     className={`${ev.isWin ? 'animate-cell-hop' : 'animate-card-swap'} rounded-xl bg-white border border-stone-200 px-3 py-2 flex items-center justify-between gap-2 shadow-2xs`}
                   >
-                    <span className="min-w-0 truncate text-sm font-bold text-stone-800">
+                    <span className="min-w-0 break-words text-sm leading-snug font-bold text-stone-800">
                       {evaluated.length - idx}. {ev.station.name}
                     </span>
                     <span className="flex items-center gap-2 shrink-0 text-[11px] font-bold">
@@ -762,11 +762,13 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog, stati
                   key={ev.station.id}
                   className={`${ev.isWin ? 'animate-cell-hop' : 'animate-card-swap'} rounded-xl bg-white border border-stone-200 px-3 py-2 flex items-center justify-between gap-2 shadow-2xs`}
                 >
-                  <span className="min-w-0 flex items-center gap-2">
-                    {ev.station.lines.map((l) => (
-                      <LinePill key={l} lineId={l} meta={catalog.lineMeta[l]} />
-                    ))}
-                    <span className="truncate text-sm font-bold text-stone-800">
+                  <span className="min-w-0 flex flex-col-reverse items-start gap-1 sm:flex-row sm:items-center sm:gap-2">
+                    <span className="flex items-center gap-1 shrink-0">
+                      {ev.station.lines.map((l) => (
+                        <LinePill key={l} lineId={l} meta={catalog.lineMeta[l]} />
+                      ))}
+                    </span>
+                    <span className="min-w-0 break-words text-sm leading-snug font-bold text-stone-800">
                       {ev.station.name}
                     </span>
                   </span>
@@ -852,7 +854,7 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog, stati
                       ev.isWin ? 'animate-cell-hop' : ''
                     }`}
                   >
-                    <span className="min-w-0 truncate text-sm font-bold text-stone-800">
+                    <span className="min-w-0 break-words text-sm leading-snug font-bold text-stone-800">
                       {ev.station.name}
                     </span>
                     <span className="shrink-0 font-mono text-[10px] font-bold text-stone-400">
@@ -962,13 +964,13 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog, stati
                     ev.isWin ? 'animate-cell-hop' : isNewest ? 'animate-card-swap' : ''
                   }`}
                 >
-                  <div className="min-w-0 flex items-center gap-2">
+                  <div className="min-w-0 flex flex-col-reverse items-start gap-1 sm:flex-row sm:items-center sm:gap-2">
                     <div className="flex items-center gap-1 shrink-0">
                       {ev.station.lines.map((l) => (
                         <LinePill key={l} lineId={l} meta={catalog.lineMeta[l]} />
                       ))}
                     </div>
-                    <span className="text-sm font-bold text-stone-800 truncate">
+                    <span className="min-w-0 break-words text-sm leading-snug font-bold text-stone-800">
                       {ev.station.name}
                     </span>
                   </div>

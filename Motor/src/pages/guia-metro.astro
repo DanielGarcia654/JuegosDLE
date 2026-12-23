@@ -2,7 +2,7 @@
 import InfoPage from '../layouts/InfoPage.astro';
 import { SITIO_INFO } from '../../configuracion/sitio';
 import { loadMetroCatalog } from '../../configuracion/loadCatalog';
-import { LINE_EDITORIAL, LINE_OPENED } from '../../configuracion/lineasMetro';
+import { LINE_OPENED } from '../../configuracion/lineasMetro';
 import { stationPath } from '../../configuracion/estacionesMetro';
 
 const catalog = loadMetroCatalog();
@@ -55,13 +55,14 @@ const transfers = stations.filter((s) => s.isTransfer).length;
 
   <section class="space-y-2">
     <h2 class={h2}>Las 12 líneas</h2>
+    <p class="text-xs text-stone-600">Toca una línea para ver su historia y sus estaciones.</p>
     <div class="overflow-x-auto">
-      <table class="w-full text-xs border-collapse">
+      <table class="w-full text-[11px] min-[360px]:text-xs border-collapse">
         <thead>
-          <tr class="text-left text-stone-500 border-b border-stone-200">
-            <th class="py-1.5 pr-2">Línea</th>
+          <tr class="text-left text-[10px] min-[360px]:text-xs text-stone-500 border-b border-stone-200">
+            <th class="py-1.5 pr-1">Línea</th>
             <th class="py-1.5 pr-2 text-right">Estaciones</th>
-            <th class="py-1.5 pr-2 text-right">Transbordos</th>
+            <th class="max-[383px]:hidden py-1.5 pr-2 text-right">Transbordos</th>
             <th class="py-1.5 text-right">Apertura</th>
           </tr>
         </thead>
@@ -70,18 +71,17 @@ const transfers = stations.filter((s) => s.isTransfer).length;
             lines.map(({ meta, count, opened, transfers: t }) => (
               <tr class="border-b border-stone-100">
                 <td class="py-1.5 pr-2">
-                  <span
-                    class="inline-block w-[4.75rem] rounded px-2 py-0.5 text-center font-bold"
+                  <a
+                    href={`/metro/linea-${meta.id.toLowerCase()}`}
+                    class="inline-flex w-[4.5rem] min-[360px]:w-[5.5rem] items-center justify-between rounded-md px-1.5 min-[360px]:px-2.5 py-1.5 font-bold hover:underline"
                     style={`background-color:${meta.color};color:${meta.textColor}`}
                   >
                     {meta.name}
-                  </span>
-                  {LINE_EDITORIAL[meta.id] && (
-                    <a href={`/metro/linea-${meta.id.toLowerCase()}`} class="ml-2 underline font-bold">Ver línea</a>
-                  )}
+                    <span aria-hidden="true">›</span>
+                  </a>
                 </td>
                 <td class="py-1.5 pr-2 text-right font-mono">{count}</td>
-                <td class="py-1.5 pr-2 text-right font-mono">{t}</td>
+                <td class="max-[383px]:hidden py-1.5 pr-2 text-right font-mono">{t}</td>
                 <td class="py-1.5 text-right font-mono">{opened}</td>
               </tr>
             ))

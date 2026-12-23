@@ -162,7 +162,7 @@ export const StationSearchInput: React.FC<StationSearchInputProps> = ({
                     idx === activeIdx ? 'bg-orange-50' : 'hover:bg-stone-50'
                   }`}
                 >
-                  <span className="text-sm font-bold text-stone-800 truncate">{st.name}</span>
+                  <span className="text-sm font-bold text-stone-800 leading-snug">{st.name}</span>
                   <span className="flex items-center gap-1 shrink-0">
                     {st.lines.map((l) => (
                       <LinePill key={l} lineId={l} meta={catalog.lineMeta[l]} />

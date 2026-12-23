@@ -287,7 +287,7 @@ export const StationGuide: React.FC<{ catalog: MetroCatalog; /** Enlace de texto
               <section key={group.id}>
                 <h3 className="sticky -top-4 z-10 flex items-center gap-2 bg-stone-100 px-2 py-1.5 text-xs font-bold text-stone-600">
                   <LinePill lineId={group.id} meta={catalog.lineMeta[group.id]} />
-                  <span className="truncate">
+                  <span className="min-w-0">
                     {LINE_ROUTES[group.id].split(',')[0]} → {LINE_ROUTES[group.id].split(',').pop()}
                   </span>
                 </h3>
@@ -305,7 +305,7 @@ export const StationGuide: React.FC<{ catalog: MetroCatalog; /** Enlace de texto
                           aria-expanded={openKey === key}
                           className="w-full flex items-center justify-between gap-2 py-2.5 px-2 text-left cursor-pointer hover:bg-stone-50"
                         >
-                          <span className="text-[13px] font-bold text-stone-800 truncate">{s.name}</span>
+                          <span className="text-[13px] font-bold text-stone-800 leading-snug">{s.name}</span>
                           <span className="flex gap-1 shrink-0">
                             {s.lines.map((l) => (
                               <LinePill key={l} lineId={l} meta={catalog.lineMeta[l]} />
