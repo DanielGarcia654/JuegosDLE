@@ -107,9 +107,9 @@ Tienen página las 12 líneas (texto en `LINE_EDITORIAL`, Motor/configuracion/li
 - Falta antes de solicitar: 15–20 fichas de estación con texto propio, tres guías (estrategia, símbolos, juegos del Metro) y confirmar Telcel.
 
 ## Fichas de estación (/metro/estacion/X)
-- Texto y viñetas en `Motor/configuracion/estacionesMetro.ts`; solo las estaciones con texto tienen página. Primera: Pantitlán. Siguientes: Chapultepec, Pino Suárez (falta su dibujo), Balderas y Tacubaya.
+- Texto y viñetas en `Motor/configuracion/estacionesMetro.ts`; solo las estaciones con texto tienen página. Publicada: Pantitlán. Listas en la rama `fichas-estaciones`: Chapultepec, Pino Suárez, Balderas y Tacubaya (nombre de persona: `person: true` → «¿Quién fue…?»).
 - Formato: poco texto visible, negritas (`**así**`), cuatro viñetas pixeladas y la historia larga plegada. Nombre, símbolo y fechas se verifican con el STC.
-- Los símbolos salen de `stationIcons.js`, compartidos con Difuso. Un dibujo nuevo necesita fecha futura en `ICONS_FROM` para no cambiar el reto del día: revisarla antes de publicar (Pantitlán: 2027-01-04).
+- Los símbolos salen de `stationIcons.js`, compartidos con Difuso. Un dibujo nuevo necesita fecha futura en `ICONS_FROM` para no cambiar el reto del día: revisarla antes de publicar (Pantitlán: 2027-01-04; Pino Suárez: 2027-01-11).
 - Animación por cuadros: `PixelArt.astro` + `pixelPlayer.ts` (al entrar en pantalla, mouse o toque; nada si se pide reducir movimiento).
 - Al publicar: actualizar `sitio.ts` y `sitemap.xml`.
 
