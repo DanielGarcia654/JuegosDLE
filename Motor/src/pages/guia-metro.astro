@@ -1,5 +1,6 @@
 ---
 import PlayMetro from '../components/PlayMetro.astro';
+import { TipLink } from '../engines/shared/TipLink';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PixelArt from '../components/PixelArt.astro';
 import { SITIO_INFO } from '../../configuracion/sitio';
@@ -189,6 +190,7 @@ const h2 = 'font-display text-3xl sm:text-4xl font-bold uppercase leading-tight 
           }
         </ul>
         <p class="mt-6 text-center"><PlayMetro /></p>
+        <p class="mt-2 text-center"><TipLink /></p>
       </section>
 
       <details class="rounded-xl border border-stone-200 bg-white px-4 py-3 text-sm text-stone-600">

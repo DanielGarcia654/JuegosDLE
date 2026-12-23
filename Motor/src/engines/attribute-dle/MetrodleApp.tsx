@@ -29,6 +29,7 @@ import { HeatMap } from './HeatMap';
 import { LinePill, MetroLogo } from './MetroLogo';
 import { StationFacts, StationGuide } from './StationGuide';
 import { StationSearchInput } from './StationSearchInput';
+import { TipLink } from '../shared/TipLink';
 import { NextGameCard } from '../shared/NextGameCard';
 import { NextGameModal, shouldSuggestNextGame } from '../shared/NextGameModal';
 import { freshSeed, loadRecent, pushRecent } from '../shared/randomSeed';
@@ -689,6 +690,7 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog, stati
                   <span>🎲</span>
                   <span>Probar otra estación al azar</span>
                 </button>
+                <TipLink className="w-full" />
               </div>
             </div>
           </div>

@@ -5,8 +5,9 @@ export const SITIO_INFO = {
   authorName: 'Daniel García',
   contactEmail: 'juegosdle.app@gmail.com',
   country: 'México',
-  lastUpdated: '22 de diciembre de 2026',
-  lastUpdatedIso: '2026-12-22',
+  propinaUrl: 'https://link.mercadopago.com.mx/juegosdle',
+  lastUpdated: '23 de diciembre de 2026',
+  lastUpdatedIso: '2026-12-23',
 
   // Simidle sigue publicado en /simidle, pero sin enlaces desde el resto del sitio mientras use fotos
   // de Farmacias Similares. Volver a true cuando tenga imágenes propias o con permiso.
