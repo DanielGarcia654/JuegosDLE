@@ -1,6 +1,6 @@
 # CONTEXT — JuegosDLE
 
-Estado y arquitectura del proyecto, para retomarlo sin releer todo. Última actualización: 2026-12-22.
+Estado y arquitectura del proyecto, para retomarlo sin releer todo. Última actualización: 2026-12-28.
 
 ## Qué es
 Suite de juegos de adivinanza estilo Wordle ("-dle"), en español, hechos en México. Sitio estático en **juegosdle.app**, gratis, sin cuentas; el progreso vive en `localStorage`. Se monetiza con **Google AdSense** (cuenta `ca-pub-3926981460438591`, **rechazada una vez por poco contenido de valor**; se volverá a solicitar a mediados de enero de 2027, ver «Estado actual»).
@@ -19,7 +19,7 @@ Motor/                  App Astro 5 + React 19 + Tailwind 4 (se despliega desde 
                         types.ts, loadCatalog.ts (carga catálogos JSON)
   src/layouts/          BaseLayout (head, footer, bloque "Más juegos"), InfoPage (páginas de texto)
   src/pages/            index (portal), simidle, metrodle, acerca, contacto, guia-metro,
-                        guia-precios, privacidad, aviso-legal, 404
+                        guia-metrodle (estrategia), metro/[linea], metro/estacion/[estacion], guia-precios, privacidad, aviso-legal, 404
   src/components/       AdSlot, MoreGames, SeoSection de cada juego (texto + FAQ + JSON-LD)
   src/engines/
     price-dle/          Simidle: PriceDleApp, ClassicMode, CheckoutMode, gameLogic.ts
@@ -63,8 +63,8 @@ Modos y intentos: Clásico 6, Radar 6, Papa caliente 10, Difuso 5 (constantes `M
 Familiar: sin contenido adulto, violencia ni odio; el catálogo de Simidle ya excluye salud sexual y no tiene productos con receta. Datos de Metro: Wikipedia es (CC BY-SA 4.0). Sin afiliación con Farmacias Similares ni el STC (Aviso legal). Dibujos del Difuso son propios.
 
 ## Pendiente / ideas
-- Esperar resultado de AdSense; si piden más contenido, sumar artículos (ahora solo 2 guías).
-- Añadir `og:image`; medir PageSpeed con el sitio publicado.
+- AdSense: ver «Preparación para AdSense».
+- Medir PageSpeed con el sitio publicado.
 - Mantener `sitemap.xml` y `lastUpdated` / `lastUpdatedIso` en `sitio.ts` al publicar cambios.
 - Confirmar con el autor el plazo de respuesta mostrado en `/contacto` (3 a 5 días hábiles).
 - Medicdle y 3Bdle: solo placeholders.
@@ -84,42 +84,43 @@ Tienen página las 12 líneas (texto en `LINE_EDITORIAL`, Motor/configuracion/li
 - Isotipo `Motor/src/components/BrandMark.astro` (cuatro casillas, una rosa inclinada). Favicon de portal e info: `public/favicon.svg|ico`. Cada juego conserva su favicon propio (M naranja / cruz azul, en data-URI).
 - Imágenes para compartir: portal `public/og/juegosdle-hub-v5.jpg`, juegos `public/og/<juego>-share.jpg`. Avatares sociales en `marca/` (sin commit a propósito).
 - Tarjetas del portal usan el logo interno de cada juego (`MetroLogo`, `DoctorMascot`).
-- Menú «Guías» en `BaseLayout`: guía del Metro, fila de chips de las 12 líneas (texto blanco u oscuro según el contraste más alto, ≥4.5:1), guía de precios. Se cierra con clic fuera y con Escape (el foco vuelve al botón). A <360 px se oculta el símbolo de la marca para no desbordar.
+- Menú «Guías» en `BaseLayout`: guía del Metro, «Cómo ganar en Metrodle», fila de chips de las 12 líneas (texto blanco u oscuro según el contraste más alto, ≥4.5:1) y guía de precios (solo si `simidleEnlazado`). Se cierra con clic fuera y con Escape (el foco vuelve al botón). A <360 px se oculta el símbolo de la marca para no desbordar.
 - Fichas: «Alcaldía», «Municipio» o «Alcaldía o municipio» según la línea (L2, A y B cruzan municipios del Edomex).
 - Contraste mínimo 4.5:1 en texto. Pendiente fuera de alcance: modo oscuro (después de AdSense).
 
-## Estado actual (2026-12-21)
-- Producción: todo está subido; `main` = `origin/main` (incluye `b670101` y `281d7de`). No hay commits locales pendientes. Preguntar al usuario antes de hacer push; suele confirmar con «sube».
+## Estado actual (2026-12-28)
+- Producción: todo publicado el 28-dic (seis fichas de estación, `/guia-metrodle`, enlaces y sitemap). Preguntar al usuario antes de hacer push; suele confirmar con «sube».
 - Despliegue: Cloudflare Worker desde `main` al hacer push (no se puede observar desde aquí).
-- Search Console: el usuario ya solicitó indexación de las 12 fichas (al 18-dic, 9 URL indexadas y 10 fichas esperando; no repetir solicitudes). Revisar 21-dic (descubrimiento/errores), 25-dic (qué fichas siguen sin rastreo) y 1-ene (exclusiones persistentes) en Indexación → Páginas. Sitemap con 19 URLs (Simidle y /guia-precios quedan fuera por `noindex`).
+- Search Console: el usuario reporta unas 20 páginas indexadas (28-dic) de las 31 publicadas. El sitemap tiene 38 URLs desde el 28-dic (Simidle y /guia-precios quedan fuera por `noindex`). Revisar hacia el 10-ene en Indexación → Páginas; no repetir solicitudes.
 - Mini QA con amigos: ya hecho (≈20 personas, ≈50 partidas el 17–18 dic, casi todo Metrodle). Borrar pruebas con `DELETE FROM partidas;` en la consola D1 antes de medir de verdad.
-- AdSense: esperar 2–3 semanas a que se indexen las fichas, pasar la regresión y resolver el problema de Telcel; volver a solicitar a mediados de enero de 2027. Más contenido original (guías de estrategia de Metrodle y Simidle) ayudaría.
-- Abierto: iPhone con datos de Telcel muestra «el servidor dejó de responder» en juegosdle.app (desde la PC todo responde 200). Pendiente que el usuario pruebe discord.com/cloudflare.com con datos, relé privado apagado y otro navegador; si persiste, probar en Cloudflare (Speed → Protocol Optimization) desactivar HTTP/3 y luego IPv6 Compatibility.
 - Otros pendientes: M03 (estaciones cercanas en Papa caliente, falta probar en celular), M06 (nombre accesible y foco), M07, SEO-07 (menciones externas), tarjeta única «Guías de línea» en el portal en vez de solo L1 y L12, borrar `public/og/juegosdle.png|metrodle.png|simidle.png` si no se usan, emojis restantes en MoreGames y NextGame (intencional).
-- AdSense hoy: **no reenviar aún** (plan: mediados de enero de 2027). Antes: cerrar BUG-002/007/008, confirmar indexación de las fichas, resolver Telcel y sumar guías de estrategia.
-- Excluidos de commits a propósito: `Ben10dle/README.md` (borrado del usuario), `Promo/metrodle-historia-179.jpg`, `Promo/metrodle-publicacion-179.jpg`, `marca/`.
+- Excluidos de commits a propósito: `Ben10dle/README.md` (borrado del usuario), `Promo/metrodle-*-179.jpg`, `marca/`.
 
 ## Preparación para AdSense (2026-12-22)
 - Interruptores en `configuracion/sitio.ts`: `simidleEnlazado` (false: Simidle y la guía de precios siguen publicados, pero sin enlaces; reactivar cuando tenga imágenes propias o con permiso) y `anunciosActivos` (false: sin recuadro «Publicidad»; pasar a true tras la aprobación).
 - Los enlaces entre juegos salen de `JUEGOS_ENLAZADOS` (`juegos.ts`). Se quitaron los avisos de «Próximamente».
 - El Worker quita la barra final con 301. «Página con redirección» en Search Console para `/acerca/` es normal.
 - Competencia: DailyMetro (dailymetro.live/mexico) y Metrodle de Londres (metrodle.com). Buscar posicionar «juego diario del Metro CDMX» y «metrodle cdmx».
-- Falta antes de solicitar: 15–20 fichas de estación con texto propio, tres guías (estrategia, símbolos, juegos del Metro) y confirmar Telcel.
+- **Plan: solicitar a mediados de enero de 2027.** Contenido listo: 18 fichas de estación, 12 de línea, guía del Metro y guía de estrategia. Se descartaron las guías de símbolos (repetía las fichas) y de otros juegos del Metro (aportaba poco).
+- Falta: revisar la indexación hacia el 10-ene y solicitar en AdSense → Sitios. Son metas propias, no requisitos de Google.
+- Tras la aprobación: `anunciosActivos: true`, crear el bloque lateral (`metrodleSide`, hoy vacío), activar el mensaje de consentimiento de Google para Europa y completar pagos e identidad en AdSense.
 
 ## Fichas de estación (/metro/estacion/X)
-- Texto y viñetas en `Motor/configuracion/estacionesMetro.ts`; solo las estaciones con texto tienen página. Publicada: Pantitlán. Publicadas también: Chapultepec, Pino Suárez, Balderas y Tacubaya. También: Cuatro Caminos, Constitución de 1917, Indios Verdes, Tasqueña, Tláhuac, Universidad y Buenavista. La guía exige ficha para las 10 más concurridas y usa su viñeta `cover`. `why: true` → «¿Por qué…?» (nombre de persona: `person: true` → «¿Quién fue…?»).
+- Texto y viñetas en `Motor/configuracion/estacionesMetro.ts`; solo las estaciones con texto tienen página. Publicada: Pantitlán. Publicadas también: Chapultepec, Pino Suárez, Balderas y Tacubaya. También: Cuatro Caminos, Constitución de 1917, Indios Verdes, Tasqueña, Tláhuac, Universidad y Buenavista. Desde el 28-dic: Hidalgo, Bellas Artes, Zócalo-Tenochtitlan, Insurgentes, Coyoacán y La Raza (18 en total). La guía exige ficha para las 10 más concurridas y usa su viñeta `cover`. `why: true` → «¿Por qué…?» (nombre de persona: `person: true` → «¿Quién fue…?»).
 - Formato: poco texto visible, negritas (`**así**`), cuatro viñetas pixeladas y la historia larga plegada. Nombre, símbolo y fechas se verifican con el STC.
-- Los símbolos salen de `stationIcons.js`, compartidos con Difuso. Un dibujo nuevo necesita fecha futura en `ICONS_FROM` para no cambiar el reto del día: revisarla antes de publicar (Pantitlán: 2027-01-04; Pino Suárez: 2027-01-11).
+- Los símbolos salen de `stationIcons.js`, compartidos con Difuso. Un dibujo nuevo necesita fecha futura en `ICONS_FROM` para no cambiar el reto del día: revisarla antes de publicar (ocho entraron el 2026-12-28; Hidalgo, Zócalo-Tenochtitlan, Coyoacán y La Raza están en `9999-12-31` hasta que el usuario los apruebe para Difuso).
 - Animación por cuadros: `PixelArt.astro` + `pixelPlayer.ts` (al entrar en pantalla, mouse o toque; nada si se pide reducir movimiento).
 - Al publicar: actualizar `sitio.ts` y `sitemap.xml`.
+
+## Guía de estrategia (/guia-metrodle)
+- `Motor/src/pages/guia-metrodle.astro`. Los promedios se calculan al compilar con `evaluateMetroGuess`: si cambian el catálogo o las reglas, los números se actualizan solos. La distancia cuenta por los rangos de `HEAT_LEVELS`.
+- A mano: los textos del ejemplo (Pantitlán → Coyoacán), los consejos por modo y «Nombres que engañan». Revisarlos si cambian esas estaciones.
 
 ## Colaboración con Codex
 - **Codex** hace QA y análisis SEO/Search Console. Escribe en la raíz del repo (excluidos de git): `QA_REPORT.md` (incidencias BUG-/UX-), `QA_TESTS.md` (casos) y `QA_MEJORAS.md` (propuestas SEO-/M-). Hace regresión después de cada ronda de correcciones. A veces prueba una copia local anterior, así que algunas incidencias ya pueden estar resueltas: verificar antes de reabrir.
 - **Claude** desarrolla UI y lógica, evalúa implicaciones técnicas antes de implementar y registra su evaluación en `QA_MEJORAS.md`. Verifica con `pnpm build`, `pnpm preview --port 4399`, Chrome headless por CDP (390 px y 320 px) y `tsc`.
 - Flujo con el usuario: Claude hace commit local y pregunta antes de subir; el usuario confirma con «sube»/«sí». Una incidencia no se da por cerrada hasta que Codex la verifique en producción.
-- Última ronda: **QA #04 (21-dic, producción)**. Cerrados y verificados por Codex: BUG-001, BUG-004, BUG-005, BUG-006, UX-007; UX-005/M02 pasa para el reto diario de Clásico (falta probar compartir otros modos y práctica); M01 y M05 verificados. **Abiertos:**
-  - BUG-002 (alta, teclado): en ambos juegos, con la ayuda inicial, Mayús+Tab lleva al body y luego a «Aviso legal» detrás del diálogo; Escape deja el foco en body. Mantener el ciclo de foco en ambos sentidos y devolverlo al disparador o al primer control del juego (ligado a M06, T41).
-  - BUG-007 (media): `/simidle` entrega en el HTML estático otro producto (Ibuprofeno) que el que React pinta tras hidratar (Caja Misteriosa Simipop) → error React #418. Calcular la fecha igual en SSR y primer render, y validar al día siguiente del build sin recompilar.
-  - BUG-008 (media): una ruta inexistente devuelve 404 con cero bytes (Chrome muestra error de navegación). Servir la página de error diseñada con HTTP 404 (revisar Assets / `not_found_handling` en `wrangler.jsonc` y el Worker).
+- Última ronda: **QA #04 (21-dic, producción)**. Cerrados y verificados por Codex: BUG-001, BUG-004, BUG-005, BUG-006, UX-007; UX-005/M02 pasa para el reto diario de Clásico (falta probar compartir otros modos y práctica); M01 y M05 verificados.
+  - BUG-002, BUG-007 y BUG-008: corregidos el 21-dic y comprobados por Claude en producción el 28-dic (ciclo de foco en ambos sentidos y Escape en los dos juegos; sin error #418 en Simidle; 404 con página diseñada). Falta que Codex los cierre en `QA_REPORT.md`.
   - M03 sigue pendiente de prueba táctil real.
 - Restricciones que Codex y Claude respetan: conservar la identidad V5, orientación a Latinoamérica, Simidle sin anuncios ni indexación, no afirmar datos históricos sin fuente oficial.

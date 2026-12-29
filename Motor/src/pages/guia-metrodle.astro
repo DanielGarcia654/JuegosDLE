@@ -1,0 +1,257 @@
+---
+import PlayMetro from '../components/PlayMetro.astro';
+import { TipLink } from '../engines/shared/TipLink';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITIO_INFO } from '../../configuracion/sitio';
+import { loadMetroCatalog } from '../../configuracion/loadCatalog';
+import { stationPath } from '../../configuracion/estacionesMetro';
+import { evaluateMetroGuess, heatLevel, HEAT_LEVELS, type MetroGuessEval } from '../engines/attribute-dle/metroLogic';
+import type { MetroStation } from '../../configuracion/types';
+
+// Todos los números se calculan al compilar con las mismas reglas del juego (evaluateMetroGuess).
+const catalog = loadMetroCatalog();
+const stations = catalog.stations;
+const total = stations.length;
+const find = (name: string): MetroStation => {
+  const s = stations.find((x) => x.name === name);
+  if (!s) throw new Error(`Guía de Metrodle: no existe la estación «${name}»`);
+  return s;
+};
+
+type Key = (e: MetroGuessEval) => string;
+const clues: { name: string; key: Key; text: string }[] = [
+  // La distancia cuenta por rangos (los de Papa caliente): nadie ubica una estación por décimas de kilómetro
+  { name: 'Rumbo y distancia', key: (e) => `${e.compassLabel} ${heatLevel(e.distanceKm).id}`, text: 'La flecha apunta **hacia la secreta** y los kilómetros dicen qué tan lejos está.' },
+  { name: 'Afluencia', key: (e) => e.popularity.status + e.popularity.hint, text: 'Dice si la secreta tiene **más o menos pasajeros** que la tuya.' },
+  { name: 'Profundidad', key: (e) => e.level.status + e.level.hint, text: 'Dice si está **más arriba o más abajo**.' },
+  { name: 'Año', key: (e) => e.year.status + e.year.hint, text: 'En amarillo, abrió **a 5 años o menos** de la tuya.' },
+  { name: 'Alcaldía', key: (e) => e.boroughs, text: 'En amarillo, comparten **una de sus alcaldías**.' },
+  { name: 'Línea', key: (e) => e.lines, text: 'En rojo descarta poco. En **verde o amarillo** ayuda mucho.' },
+];
+const allClues: Key = (e) => (e.isWin ? 'win' : clues.map((c) => c.key(e)).join('|'));
+
+/** Cuántas estaciones quedan en promedio después de probar `guess`, si la secreta puede ser cualquiera. */
+const averageLeft = (guess: MetroStation, key: Key) => {
+  const groups = new Map<string, number>();
+  for (const s of stations) {
+    const k = key(evaluateMetroGuess(guess, s));
+    groups.set(k, (groups.get(k) ?? 0) + 1);
+  }
+  return [...groups.values()].reduce((sum, n) => sum + n * n, 0) / total;
+};
+const mean = (values: number[]) => values.reduce((a, b) => a + b, 0) / values.length;
+const one = (n: number) => n.toLocaleString('es-MX', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
+const openers = stations.map((s) => ({ s, left: averageLeft(s, allClues) })).sort((a, b) => a.left - b.left);
+const best = openers.slice(0, 5);
+const worst = openers[openers.length - 1];
+const known = ['Pantitlán', 'Hidalgo', 'Tacubaya'].map((name) => openers.find((o) => o.s.id === find(name).id)!);
+const compare = [...best, ...known, worst].filter((o, i, a) => a.indexOf(o) === i).sort((a, b) => a.left - b.left);
+const transferLeft = mean(openers.filter((o) => o.s.isTransfer).map((o) => o.left));
+const singleLeft = mean(openers.filter((o) => !o.s.isTransfer).map((o) => o.left));
+
+const clueRank = clues.map((c) => ({ ...c, left: mean(stations.map((s) => averageLeft(s, c.key))) })).sort((a, b) => a.left - b.left);
+
+// Ejemplo: un solo intento, leyendo sus pistas una por una
+const secret = find('Coyoacán');
+const guess = find('Pantitlán');
+const e = evaluateMetroGuess(guess, secret);
+const arrow = (hint: string) => (hint === 'higher' ? ' ⬆️' : hint === 'lower' ? ' ⬇️' : '');
+const cells = [
+  { label: 'Línea', status: e.lines, value: guess.lines.join(', ') },
+  // En profundidad, la flecha hacia abajo es «más profunda», como en el juego
+  { label: 'Profundidad', status: e.level.status, value: guess.primaryLevel + (e.level.hint === 'higher' ? ' ⬇️' : e.level.hint === 'lower' ? ' ⬆️' : '') },
+  { label: 'Alcaldía', status: e.boroughs, value: guess.boroughs.join(', ') },
+  { label: 'Año', status: e.year.status, value: guess.year + arrow(e.year.hint) },
+  { label: 'Afluencia', status: e.popularity.status, value: guess.popularityTier + arrow(e.popularity.hint) },
+  { label: 'Rumbo', status: e.distanceStatus, value: `${e.compassArrow} ${e.distanceKm} km ${e.compassLabel}` },
+];
+let candidates = stations;
+const funnel = [
+  { clue: 'Rumbo y distancia', text: 'Está **lejos y hacia el suroeste**.' },
+  { clue: 'Año', text: 'Abrió después de 1981, pero **a más tardar en 1986**.' },
+  { clue: 'Afluencia', text: 'Tiene **bastantes menos pasajeros** que Pantitlán.' },
+  { clue: 'Profundidad', text: 'Es **subterránea**, igual que una parte de Pantitlán.' },
+].map((step) => {
+  const { key } = clues.find((c) => c.name === step.clue)!;
+  candidates = candidates.filter((s) => key(evaluateMetroGuess(guess, s)) === key(e));
+  return { ...step, count: candidates.length, names: candidates.length > 8 ? '' : candidates.map((s) => s.name).join(', ') };
+});
+if (!candidates.includes(secret)) throw new Error('Guía de Metrodle: el ejemplo descarta la estación secreta');
+
+const statusStyle = { exact: 'background-color:#00BC7D', partial: 'background-color:#FFB900', miss: 'background-color:#FF2056' };
+const statusName = { exact: 'verde', partial: 'amarillo', miss: 'rojo' };
+const rich = (t: string) => t.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+const h2 = 'font-display text-2xl sm:text-3xl font-bold uppercase leading-tight text-stone-900';
+
+const modes = [
+  { title: 'Radar', text: 'Tienes distancia y rumbo. Empieza **en el centro**: desde ahí ninguna estación queda muy lejos. Después busca una estación a esa distancia y en esa dirección.' },
+  { title: 'Papa caliente', text: 'Solo ves un color. Empieza **en el centro** y luego prueba en lados opuestos. Donde se cruzan las dos zonas está la secreta.' },
+  { title: 'Difuso', text: 'Mira primero **la silueta**, no los detalles. En el cuarto intento sale el color de la línea: si no la reconoces, úsalo para descartar.' },
+];
+const traps = [
+  { name: 'Coyoacán', text: 'Está en la alcaldía **Benito Juárez**.' },
+  { name: 'Hidalgo', text: 'Está en **Cuauhtémoc**, no en la alcaldía Miguel Hidalgo.' },
+  { name: 'Insurgentes', text: 'Es de la Línea 1. **Insurgentes Sur** es otra, de la 12.' },
+  { name: 'Bellas Artes', text: 'Su año es **1970**. Cuenta la primera línea que llegó, no la última.' },
+  { name: 'La Raza', text: 'Tiene **dos niveles**, uno por línea.' },
+];
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [['Inicio', '/'], ['Metrodle', '/metrodle'], ['Cómo ganar en Metrodle', '/guia-metrodle']].map(([name, p], i) => ({
+    '@type': 'ListItem', position: i + 1, name, item: new URL(p, SITIO_INFO.siteUrl).toString(),
+  })),
+};
+---
+
+<BaseLayout
+  title={`Cómo ganar en Metrodle: mejores estaciones para empezar | ${SITIO_INFO.suiteName}`}
+  description={`Con qué estación empezar en Metrodle, qué pista descarta más y una partida explicada paso a paso. Calculado con las ${total} estaciones del juego.`}
+  canonicalPath="/guia-metrodle"
+>
+  <main class="w-full pb-12">
+    <header class="bg-[#C2410C] text-white">
+      <div class="max-w-4xl mx-auto px-4 pt-4 pb-7 sm:pb-9">
+        <a data-back href="/metrodle" class="inline-block py-1 text-sm font-bold text-white hover:underline">← Metrodle</a>
+        <h1 class="mt-3 font-display text-4xl sm:text-6xl font-bold uppercase leading-[1.05]">Cómo ganar en Metrodle</h1>
+        <p class="mt-3 max-w-2xl text-lg sm:text-xl leading-snug">
+          Probamos cada una de las {total} estaciones como primer intento, contra todas las respuestas posibles. Esto salió.
+        </p>
+      </div>
+    </header>
+
+    <div class="max-w-4xl mx-auto px-4 mt-9 space-y-12">
+      <section aria-labelledby="empezar">
+        <h2 id="empezar" class={h2}>Con cuál empezar</h2>
+        <p class="mt-2 max-w-2xl text-base text-stone-700">
+          Una buena primera estación deja pocas opciones vivas. Con <strong>{best[0].s.name}</strong> quedan, en promedio, <strong>{one(best[0].left)} de {total}</strong>.
+          Con <strong>{worst.s.name}</strong> quedan {one(worst.left)}.
+        </p>
+        <ol class="mt-4 space-y-2.5">
+          {
+            compare.map((o) => {
+              const href = stationPath(o.s.id);
+              return (
+                <li>
+                  <div class="flex justify-between gap-3 text-sm sm:text-base text-stone-900">
+                    <span class="font-bold">{href ? <a href={href} class="underline">{o.s.name}</a> : o.s.name}</span>
+                    <span class="shrink-0">quedan {one(o.left)}</span>
+                  </div>
+                  <div class="mt-1 h-4 rounded-sm" style={`width:${Math.max(2, (o.left / worst.left) * 100).toFixed(1)}%;background-color:${best.includes(o) ? '#00BC7D' : o === worst ? '#FF2056' : '#A8A29E'}`} aria-hidden="true" />
+                </li>
+              );
+            })
+          }
+        </ol>
+        <p class="mt-3 text-sm text-stone-600">En verde, las cinco mejores. En gris, tres conocidas para comparar.</p>
+        <p class="mt-4 max-w-2xl text-base text-stone-700">
+          Las mejores están <strong>cerca del centro</strong>, porque ahí la flecha de rumbo reparte mejor el mapa. Las de las orillas gastan esa pista: casi todo les queda del mismo lado.
+          Los transbordos también ayudan: dejan {one(transferLeft)} opciones en promedio, contra {one(singleLeft)} de las estaciones con una sola línea.
+        </p>
+      </section>
+
+      <section aria-labelledby="pistas">
+        <h2 id="pistas" class={h2}>Qué pista descarta más</h2>
+        <p class="mt-2 max-w-2xl text-base text-stone-700">Cuántas estaciones quedan, en promedio, si solo miras una pista. <strong>Menos es mejor.</strong></p>
+        <ol class="mt-4 grid gap-3 sm:grid-cols-2">
+          {
+            clueRank.map((c) => (
+              <li class="flex gap-4 rounded-xl border border-stone-200 bg-white p-4">
+                <span class="w-14 shrink-0 text-center font-display text-4xl font-bold leading-none text-[#C2410C]">{Math.round(c.left)}</span>
+                <div>
+                  <h3 class="font-bold text-stone-900">{c.name}</h3>
+                  <p class="mt-0.5 text-[15px] leading-snug text-stone-700" set:html={rich(c.text)} />
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+        <p class="mt-4 max-w-2xl text-base text-stone-700">
+          La línea casi siempre sale en rojo en el primer intento. <strong>Mira antes la flecha de rumbo.</strong>
+        </p>
+      </section>
+
+      <section aria-labelledby="ejemplo">
+        <h2 id="ejemplo" class={h2}>Cómo leer un intento</h2>
+        <p class="mt-2 text-base text-stone-700">La secreta es <strong>{secret.name}</strong> y pruebas con <strong>{guess.name}</strong>. Sale esto:</p>
+        <ul class="mt-4 grid grid-cols-2 sm:grid-cols-3 gap-2 text-stone-950">
+          {cells.map((c) => (
+            <li class="rounded-lg px-3 py-2" style={statusStyle[c.status]}>
+              <span class="block text-xs font-bold">{c.label}<span class="sr-only"> en {statusName[c.status]}</span></span>
+              <span class="block text-sm font-semibold leading-snug">{c.value}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="mt-4 text-base text-stone-700">Parece un mal intento, pero lee las pistas en este orden:</p>
+        <ol class="mt-3 divide-y divide-stone-200 rounded-xl border border-stone-200 bg-white px-4">
+          {funnel.map((s) => (
+            <li class="flex items-center gap-4 py-3">
+              <span class="w-14 shrink-0 text-center"><span class="block font-display text-4xl font-bold leading-none text-[#C2410C]">{s.count}</span><span class="text-xs font-bold text-stone-600">{s.count === 1 ? 'queda' : 'quedan'}</span></span>
+              <div>
+                <h3 class="font-bold text-stone-900">{s.clue}</h3>
+                <p class="text-[15px] leading-snug text-stone-700" set:html={rich(s.text)} />
+                {s.names && <p class="mt-1 text-sm text-stone-600">{s.names}.</p>}
+              </div>
+            </li>
+          ))}
+        </ol>
+        <p class="mt-4 max-w-2xl text-base text-stone-700">
+          No hace falta saberse la lista. Tu siguiente intento debe <strong>cumplir todas las pistas que ya tienes</strong>.
+        </p>
+      </section>
+
+      <section aria-labelledby="modos">
+        <h2 id="modos" class={h2}>En los otros modos</h2>
+        <ul class="mt-4 grid gap-3 sm:grid-cols-3">
+          {modes.map((m) => (
+            <li class="rounded-xl border border-stone-200 bg-white p-4">
+              <h3 class="font-bold text-stone-900">{m.title}</h3>
+              <p class="mt-1 text-[15px] leading-snug text-stone-700" set:html={rich(m.text)} />
+            </li>
+          ))}
+        </ul>
+        <h3 class="mt-6 font-bold text-stone-900">Los colores de Papa caliente</h3>
+        <ul class="mt-2 flex flex-wrap gap-2">
+          {HEAT_LEVELS.map((h, i) => (
+            <li class="rounded-lg border-2 bg-white px-3 py-2 text-sm font-bold text-stone-900" style={`border-color:${h.color}`}>
+              {h.label}: {h.maxKm === Infinity ? `más de ${HEAT_LEVELS[i - 1].maxKm} km` : `hasta ${h.maxKm} km`}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="trampas">
+        <h2 id="trampas" class={h2}>Nombres que engañan</h2>
+        <ul class="mt-4 divide-y divide-stone-200 rounded-xl border border-stone-200 bg-white px-4">
+          {traps.map((t) => (
+            <li class="py-3 text-base text-stone-700">
+              <a href={stationPath(find(t.name).id)!} class="font-bold text-stone-900 underline">{t.name}</a>. <span set:html={rich(t.text)} />
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <div class="text-center">
+        <p><PlayMetro /></p>
+        <p class="mt-3 text-base"><a href="/guia-metro" class="font-bold text-stone-900 underline">Conoce las líneas y estaciones en la Guía del Metro</a></p>
+        <p class="mt-2"><TipLink /></p>
+      </div>
+
+      <details class="rounded-xl border border-stone-200 bg-white px-4 py-3 text-sm text-stone-600">
+        <summary class="cursor-pointer font-bold text-stone-800">Cómo lo calculamos</summary>
+        <div class="mt-3 space-y-2">
+          <p>
+            Comparamos cada estación con las {total} respuestas posibles usando las reglas del modo Clásico y contamos cuántas estaciones darían las mismas pistas. La distancia la contamos por rangos, como en Papa caliente.
+            El promedio supone que aprovechas todas las pistas sin equivocarte; jugando de memoria quedan más opciones.
+          </p>
+          <p>
+            Los datos de las estaciones vienen de Wikipedia en español (CC BY-SA 4.0). Proyecto independiente, sin afiliación con el STC Metro CDMX.
+            Actualizado el {SITIO_INFO.lastUpdated}. <a href="/contacto" class="underline font-bold">¿Ves un error?</a>
+          </p>
+        </div>
+      </details>
+    </div>
+  </main>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+</BaseLayout>

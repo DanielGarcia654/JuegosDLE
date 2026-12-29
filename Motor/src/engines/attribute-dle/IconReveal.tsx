@@ -8,6 +8,8 @@ const FULL = 84;
 const STEPS = [10, 14, 19, 28, FULL];
 /** Dibujos de una o dos figuras (ej. una cruz) se reconocen aun muy pixelados: empiezan más difusos. */
 const SIMPLE_STEPS = [3, 5, 9, 16, FULL];
+/** Figuras sencillas aunque se dibujen con muchos trazos (la luna lleva un aro). */
+const SIMPLE_IDS = ['metro-tasquena'];
 /** Intento (empezando en 0) en el que aparece el color de la línea: el 4.º. */
 const COLOR_FROM_MISSES = 3;
 const LIGHT_LINES = ['#FFD100', '#6BBBAE', '#B1B3B3'];
@@ -25,7 +27,7 @@ export const IconReveal: React.FC<IconRevealProps> = ({ stationId, misses, revea
   const icon = ICONS[stationId];
   const grid = useMemo(() => rasterize(icon.ops), [icon]);
 
-  const resolution = revealed ? FULL : (icon.ops.length <= 2 ? SIMPLE_STEPS : STEPS)[Math.min(misses, STEPS.length - 1)];
+  const resolution = revealed ? FULL : (icon.ops.length <= 2 || SIMPLE_IDS.includes(stationId) ? SIMPLE_STEPS : STEPS)[Math.min(misses, STEPS.length - 1)];
   const colored = revealed || misses >= COLOR_FROM_MISSES;
   const background = colored ? icon.color : '#78716c';
   const foreground = colored && LIGHT_LINES.includes(icon.color) ? '#1c1917' : '#ffffff';

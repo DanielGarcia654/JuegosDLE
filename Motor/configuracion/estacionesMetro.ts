@@ -929,6 +929,404 @@ export const STATION_EDITORIAL: Record<string, StationEditorial> = {
       { label: 'Wikipedia, CC BY-SA 4.0 (estación de trenes)', href: 'https://es.wikipedia.org/wiki/Estaci%C3%B3n_Buenavista' },
     ],
   },
+  'metro-hidalgo': {
+    cover: 1,
+    description:
+      'Quién fue Hidalgo, qué representa su símbolo y cuándo llegaron las líneas 2 y 3 a esta estación del centro, junto a la Alameda. Metro CDMX.',
+    hook: 'El cura que **tocó las campanas** también tiene estación.',
+    meaning: 'Iniciador de la Independencia',
+    person: true,
+    symbolFrames: [1, 2, 1, 0].map((k) => shift(ICONS['metro-hidalgo'].ops, -k, 0)),
+    panels: [
+      {
+        background: C.sky,
+        caption: '**Miguel Hidalgo** fue sacerdote. Nació en 1753.',
+        layers: [
+          { color: C.night, ops: [['P', [[4, 32], [6, 25], [12, 22], [20, 22], [26, 25], [28, 32]], F]] },
+          { color: C.white, ops: [['E', 10.2, 13.5, 2.6, 5, F], ['E', 21.8, 13.5, 2.6, 5, F], ['P', [[13, 21.5], [19, 21.5], [18.4, 24.5], [13.6, 24.5]], F]] },
+          { color: C.skin, ops: [['E', 16, 12.5, 5.8, 8, F], ['P', [[13.5, 18], [18.5, 18], [18.5, 22], [13.5, 22]], F]] },
+          { color: C.white, ops: [['L', [12.6, 10.2], [14.4, 10], F, 0.9], ['L', [17.6, 10], [19.4, 10.2], F, 0.9]] },
+          { color: C.night, ops: [...eyes(1), ['L', [14.5, 17], [17.5, 17], F, 0.8]], frames: [1, 1, 0, 1, 1].map((k): IconOp[] => [...eyes(k), ['L', [14.5, 17], [17.5, 17], F, 0.8]]) },
+        ],
+      },
+      {
+        background: C.night,
+        caption: '**En 1810 sonaron las campanas** de Dolores.',
+        layers: [
+          { color: C.white, ops: stars(0), frames: [stars(1), stars(1), stars(0), stars(0)] },
+          { color: C.stone, ops: [['P', [[6, 32], [6, 10], [16, 3], [26, 10], [26, 32]], F]] },
+          { color: C.night, ops: [['E', 16, 15, 7, 7, F], ['P', [[9, 15], [23, 15], [23, 27], [9, 27]], F]] },
+          { color: C.sun, ops: shrink(ICONS['metro-insurgentes'].ops, 0.5, 16, 19), moves: [[0, 0], [2, 0], [3, -1], [2, 0], [0, 0], [-2, 0], [-3, -1], [-2, 0]] },
+        ],
+      },
+      {
+        background: C.sky,
+        caption: '**Sus restos están** en la Columna de la Independencia.',
+        layers: [
+          { color: C.forest, ops: [...tree(4.5, 29, 0.75), ...tree(27.5, 29, 0.75)] },
+          { color: C.stone, ops: [['P', [[14.4, 11], [17.6, 11], [18, 25], [14, 25]], F], ['P', [[13, 9.5], [19, 9.5], [19, 11.4], [13, 11.4]], F], ['P', [[11, 25], [21, 25], [21, 27.5], [11, 27.5]], F], ['P', [[8, 27.5], [24, 27.5], [24, 30], [8, 30]], F]] },
+          { color: C.leaf, ops: [['P', [[0, 29.5], [32, 29.5], [32, 32], [0, 32]], F]] },
+          { color: C.sun, ops: [['E', 16, 3.6, 1.1, 1.2, F], ['P', [[15, 4.8], [17, 4.8], [17.6, 9.5], [14.4, 9.5]], F], ['P', [[15.2, 5.4], [10.5, 2.5], [12.5, 7]], F], ['P', [[16.8, 5.4], [21.5, 2.5], [19.5, 7]], F]] },
+          { color: C.white, ops: [], frames: [burst(23.5, 4, 0.6), [], burst(8.5, 5, 0.6), []] },
+        ],
+      },
+      {
+        background: C.night,
+        caption: '**Aquí se cruzan** la Línea 2 y la Línea 3.',
+        layers: [
+          { color: C.grey, ops: [13, 26].map((y): IconOp => ['L', [0, y], [32, y], F, 1]) },
+          { color: C.water, moves: DRIFT, ops: car(3, 6) },
+          { color: C.leaf, moves: DRIFT.map(([x, y]): [number, number] => [-x, y]), ops: car(10, 19) },
+          { color: C.white, moves: DRIFT, ops: windows(3, 6) },
+          { color: C.white, moves: DRIFT.map(([x, y]): [number, number] => [-x, y]), ops: windows(10, 19) },
+        ],
+      },
+    ],
+    story: [
+      'La estación está en la avenida Hidalgo y lleva el nombre de **Miguel Hidalgo y Costilla**. Su símbolo es el **busto del cura**, visto de perfil.',
+      'Hidalgo estudió en el Colegio de San Nicolás y fue sacerdote. En septiembre de 1810 **echó a vuelo las campanas** de la iglesia de Dolores y empezó la lucha de Independencia. Murió fusilado el 30 de julio de 1811.',
+      'Afuera están la **Alameda Central**, la iglesia de San Hipólito y, muy cerca, el panteón de San Fernando.',
+    ],
+    arrivals: [
+      { line: '2', date: '14 de septiembre de 1970', text: '**La primera fue la azul,** con el tramo de Tacuba a Pino Suárez.' },
+      { line: '3', date: '20 de noviembre de 1970', text: 'La verde olivo llegó **dos meses después**.' },
+    ],
+    tips: [
+      'Sus dos líneas abrieron en **1970**: el año no te dice cuál es.',
+      'Está en **Cuauhtémoc**, no en la alcaldía Miguel Hidalgo.',
+      'Su afluencia es **«Muy alta»**: es la número 13.',
+    ],
+    sources: [
+      { label: 'STC Metro (símbolo e historia)', href: 'https://www.metro.cdmx.gob.mx/la-red/linea-2/hidalgo' },
+      { label: 'Cronología del STC (fechas)', href: 'https://www.metro.cdmx.gob.mx/cronologia-del-metro' },
+      { label: 'Wikipedia, CC BY-SA 4.0 (nombre, nivel y afluencia)', href: 'https://es.wikipedia.org/wiki/Hidalgo_(estaci%C3%B3n)' },
+    ],
+  },
+  'metro-bellas-artes': {
+    cover: 1,
+    description:
+      'Por qué se llama Bellas Artes, cuánto tardó en construirse el palacio de su símbolo y qué entrada llegó de París. Líneas 2 y 8 del Metro CDMX.',
+    hook: 'Una de sus entradas **viene del Metro de París**.',
+    meaning: 'Por el palacio de al lado',
+    why: true,
+    symbolFrames: [1, 2, 1, 0].map((k): IconOp[] => [...ICONS['metro-bellas-artes'].ops, ...(k ? [['L', [16 - k * 1.5, 3], [16 + k * 1.5, 3], F, 1] as IconOp] : [])]),
+    panels: [
+      {
+        background: C.sky,
+        caption: '**Empezó en 1904** como Teatro Nacional.',
+        layers: [
+          { color: C.stone, ops: shrink(ICONS['metro-bellas-artes'].ops, 0.95, 14, 29) },
+          { color: C.leaf, ops: [['P', [[0, 28], [32, 28], [32, 32], [0, 32]], F]] },
+          { color: C.wood, ops: [['L', [28, 3], [28, 28], F, 1.4], ['L', [15, 4], [31, 4], F, 1.4], ...[8, 13, 18, 23].map((y): IconOp => ['L', [26.5, y], [29.5, y + 2], F, 0.9])] },
+          { color: C.grey, ops: [['L', [18, 4], [18, 8], F, 0.7], ['P', [[16, 8], [20, 8], [20, 10.5], [16, 10.5]], F]], moves: [[0, 0], [0, 0], [1, 0], [2, 0], [3, 0], [3, 0], [2, 0], [1, 0]] },
+        ],
+      },
+      {
+        background: C.night,
+        caption: '**Se inauguró en 1934,** treinta años después.',
+        layers: [
+          { color: C.sun, ops: [['P', [[15, 32], [17, 32], [26, 0], [21, 0]], F], ['P', [[15, 32], [17, 32], [11, 0], [6, 0]], F]], frames: [[['P', [[15, 32], [17, 32], [21, 0], [16, 0]], F], ['P', [[15, 32], [17, 32], [16, 0], [11, 0]], F]]], seq: [0, 0, 1, 1, 0, 0, 1, 1, 0] },
+          { color: C.stone, ops: ICONS['metro-bellas-artes'].ops },
+          { color: C.orange, ops: [['E', 16, 13, 5.6, 5, F], ['P', [[10, 13.5], [22, 13.5], [22, 19], [10, 19]], null]] },
+          { color: C.grey, ops: [['P', [[0, 27], [32, 27], [32, 32], [0, 32]], F]] },
+        ],
+      },
+      {
+        background: C.sky,
+        caption: '**París regaló esta entrada** en 1998.',
+        layers: [
+          { color: C.forest, ops: [...[7, 25].flatMap((x): IconOp[] => [['L', [x, 28], [x, 10], F, 1.6], ['L', [x, 10], [x + (x < 16 ? 3 : -3), 6], F, 1.6]]), ['P', [[8, 9], [24, 9], [24, 14], [8, 14]], F], ...[9, 12, 15, 18, 21, 23].map((x): IconOp => ['L', [x, 21], [x, 28], F, 0.8]), ['L', [7, 21], [12, 21], F, 1], ['L', [20, 21], [25, 21], F, 1]] },
+          { color: C.sun, ops: [['P', [[9.5, 10.3], [22.5, 10.3], [22.5, 12.7], [9.5, 12.7]], F]] },
+          { color: C.orange, ops: [['E', 10.5, 5, 1.6, 2, F], ['E', 21.5, 5, 1.6, 2, F]], frames: [[['E', 10.5, 5, 2.4, 2.8, F], ['E', 21.5, 5, 2.4, 2.8, F]]], seq: [0, 1, 1, 0, 0, 1, 1, 0] },
+          { color: C.grey, ops: [['P', [[0, 28], [32, 28], [32, 32], [0, 32]], F], ['P', [[12, 22], [20, 22], [20, 28], [12, 28]], F]] },
+        ],
+      },
+      train('**En 1970 llegó el Metro,** con la Línea 2.'),
+    ],
+    story: [
+      'La estación está junto al **Palacio de Bellas Artes**, y su símbolo es la fachada principal del edificio.',
+      'Las obras empezaron en **1904**. Iba a ser el Teatro Nacional y debía estar listo para el Centenario de la Independencia, en 1910, pero **quedó inconcluso por años**. Federico Mariscal retomó la obra en 1932 y el palacio se inauguró el 29 de septiembre de 1934. Su telón es un mosaico de cristales hecho en Estados Unidos.',
+      'Según Wikipedia, la entrada estilo Guimard que está a un costado fue un **regalo del Metro de París** en 1998. A cambio, México envió un mural wixárika que está en la estación Palais Royal.',
+      'Dentro hay reproducciones de los **murales de Bonampak**, de Rina Lazo, y obras de Rodolfo Morales y Jean Paul Chambas.',
+    ],
+    arrivals: [
+      { line: '2', date: '14 de septiembre de 1970', text: '**La primera fue la azul,** con el tramo de Tacuba a Pino Suárez.' },
+      { line: '8', date: '20 de julio de 1994', text: 'La verde llegó **casi 24 años después**.' },
+    ],
+    tips: [
+      'Su año es **1970**, aunque la Línea 8 sea de 1994.',
+      'Es **subterránea** en sus dos líneas.',
+      'Está en **Cuauhtémoc**, como casi todo el centro.',
+    ],
+    sources: [
+      { label: 'STC Metro (símbolo, palacio y murales)', href: 'https://www.metro.cdmx.gob.mx/la-red/linea-2/bellas-artes' },
+      { label: 'Cronología del STC (fechas)', href: 'https://www.metro.cdmx.gob.mx/cronologia-del-metro' },
+      { label: 'Wikipedia, CC BY-SA 4.0 (entrada de París, nivel y afluencia)', href: 'https://es.wikipedia.org/wiki/Bellas_Artes_(estaci%C3%B3n_del_Metro_de_Ciudad_de_M%C3%A9xico)' },
+    ],
+  },
+  'metro-zocalo-tenochtitlan': {
+    cover: 2,
+    description:
+      'Por qué la plaza principal se llama Zócalo, qué monumento nunca se terminó y qué representa el símbolo de la estación. Línea 2 del Metro CDMX.',
+    hook: 'Se llama así por **un monumento que nunca se terminó**.',
+    meaning: 'Por la base de un monumento',
+    why: true,
+    symbolFrames: [1, 2, 1, 0].map((k): IconOp[] => ICONS['metro-zocalo-tenochtitlan'].ops.map((o, i) => (i < 4 ? shift([o], 0, -k * 0.7)[0] : o))),
+    panels: [
+      {
+        background: C.water,
+        caption: '**Aquí estaba Tenochtitlan,** la capital mexica.',
+        layers: [
+          { color: C.sun, ops: [['E', 26, 5.5, 3, 3, F]] },
+          { color: C.leaf, ops: [['E', 16, 28, 17, 6, F]] },
+          { color: C.stone, ops: [['P', [[4, 27], [28, 27], [26, 23], [6, 23]], F], ['P', [[7, 22.4], [25, 22.4], [23, 18], [9, 18]], F], ['P', [[10, 17.4], [22, 17.4], [21, 13], [11, 13]], F]] },
+          { color: C.clay, ops: [['P', [[11.5, 8], [15, 8], [15, 13], [11.5, 13]], F], ['P', [[14.2, 13], [17.8, 13], [19, 27], [13, 27]], F]] },
+          { color: C.deep, ops: [['P', [[17, 8], [20.5, 8], [20.5, 13], [17, 13]], F]] },
+          { color: C.foam, moves: DRIFT, ops: [...wave(1, 30, 3), ...wave(19, 30.5, 3)] },
+        ],
+      },
+      {
+        background: C.sky,
+        caption: '**Santa Anna quiso un monumento** a la Independencia.',
+        layers: [
+          { color: C.white, ops: [['P', [[5, 3], [27, 3], [27, 29], [5, 29]], F]] },
+          { color: C.water, ops: [['P', [[11, 24], [21, 24], [21, 26.5], [11, 26.5]], F], ['L', [14.5, 23], [14.5, 9], F, 0.8], ['L', [17.5, 23], [17.5, 9], F, 0.8], ['L', [13, 8.5], [19, 8.5], F, 0.9], ['E', 16, 6.3, 1.3, 1.5, F]], frames: [[['P', [[11, 24], [21, 24], [21, 26.5], [11, 26.5]], F]], [['P', [[11, 24], [21, 24], [21, 26.5], [11, 26.5]], F], ['L', [14.5, 23], [14.5, 16], F, 0.8], ['L', [17.5, 23], [17.5, 16], F, 0.8]], [['P', [[11, 24], [21, 24], [21, 26.5], [11, 26.5]], F], ['L', [14.5, 23], [14.5, 9], F, 0.8], ['L', [17.5, 23], [17.5, 9], F, 0.8]]], seq: [1, 1, 1, 2, 2, 2, 3, 3, 3, 0] },
+          { color: C.wood, ops: [['L', [24, 21], [30, 12], F, 1.6]], moves: [[0, 0], [-1, 1], [0, 2], [1, 1], [0, 0], [-1, -1], [0, 0], [1, 0]] },
+        ],
+      },
+      {
+        background: C.sky,
+        caption: '**Solo quedó la base:** el zócalo.',
+        layers: [
+          { color: C.stone, ops: [['P', [[2, 10], [8, 10], [8, 23], [2, 23]], F], ['P', [[24, 10], [30, 10], [30, 23], [24, 23]], F], ['E', 5, 10, 3, 3, F], ['E', 27, 10, 3, 3, F], ['P', [[8, 15], [24, 15], [24, 23], [8, 23]], F]] },
+          { color: C.grey, ops: [...[5, 27].map((x): IconOp => ['L', [x, 14], [x, 17], F, 1.8]), ['P', [[0, 23], [32, 23], [32, 32], [0, 32]], F]] },
+          { color: C.white, ops: [['P', [[8, 26.6], [24, 26.6], [24, 30], [8, 30]], F], ['P', [[10, 23.6], [22, 23.6], [22, 26.6], [10, 26.6]], F]] },
+          { color: C.night, ops: [], frames: [[['E', 16, 18.5, 1.4, 1.4, F], ['L', [14.6, 14.5], [16, 13], F, 1.2], ['L', [16, 13], [17.6, 14.5], F, 1.2], ['L', [17.6, 14.5], [16, 16.4], F, 1.2]], []], seq: [0, 1, 1, 1, 2, 1, 1, 1, 0] },
+        ],
+      },
+      {
+        background: C.sky,
+        caption: '**Hoy es la plaza principal,** con su bandera.',
+        layers: [
+          { color: C.stone, ops: [['P', [[1, 18], [31, 18], [31, 27], [1, 27]], F]] },
+          { color: C.clay, ops: [...[4, 9, 22, 27].map((x): IconOp => ['P', [[x, 20], [x + 1.8, 20], [x + 1.8, 23], [x, 23]], F]), ['P', [[1, 17], [31, 17], [31, 18.4], [1, 18.4]], F]] },
+          { color: C.grey, ops: [['P', [[0, 27], [32, 27], [32, 32], [0, 32]], F], ['L', [12, 2], [12, 30], F, 1]] },
+          { color: C.forest, ops: [flag(12.4, 1, 3, 4.5, 9, 0.6)], frames: [0, -0.6, 0].map((k) => [flag(12.4, 1, 3, 4.5, 9, k)]) },
+          { color: C.white, ops: [flag(16.9, 1, 3.9, 4.5, 9, -0.6)], frames: [0, 0.6, 0].map((k) => [flag(16.9, 1, 3.9, 4.5, 9, k)]) },
+          { color: C.clay, ops: [flag(21.4, 1, 3, 4.5, 9, 0.6)], frames: [0, -0.6, 0].map((k) => [flag(21.4, 1, 3, 4.5, 9, k)]) },
+        ],
+      },
+    ],
+    story: [
+      'En arquitectura, un **zócalo** es la parte de abajo de una construcción. En tiempos de Santa Anna se planeó aquí un **monumento a la Independencia**, pero solo se levantó la base. Después la quitaron porque estorbaba el paso, y la plaza se quedó con el nombre.',
+      'La plaza se llama oficialmente **Plaza de la Constitución**. La rodean Palacio Nacional, la Catedral Metropolitana y la sede del Gobierno de la Ciudad.',
+      'El símbolo de la estación es la silueta del **Escudo Nacional**. El dibujo de esta página es una versión propia y simplificada. La segunda parte del nombre recuerda a **Tenochtitlan**, la capital mexica que estuvo en este lugar.',
+      'Según Wikipedia, un **pasaje peatonal** une esta estación con Pino Suárez. Dentro hay maquetas del centro en tres épocas distintas.',
+    ],
+    arrivals: [{ line: '2', date: '14 de septiembre de 1970', text: 'Abrió con el **segundo tramo** de la Línea 2, de Tacuba a Pino Suárez.' }],
+    tips: [
+      'Es de **1970**, igual que Allende y Bellas Artes.',
+      'Tiene **una sola línea**: no es transbordo.',
+      'Su afluencia es **«Muy alta»**: es la número 18.',
+    ],
+    sources: [
+      { label: 'STC Metro (nombre y símbolo)', href: 'https://www.metro.cdmx.gob.mx/la-red/linea-2/zocalo' },
+      { label: 'Cronología del STC (fechas)', href: 'https://www.metro.cdmx.gob.mx/cronologia-del-metro' },
+      { label: 'Wikipedia, CC BY-SA 4.0 (maquetas, pasaje, nivel y afluencia)', href: 'https://es.wikipedia.org/wiki/Z%C3%B3calo/Tenochtitlan_(estaci%C3%B3n)' },
+    ],
+  },
+  'metro-insurgentes': {
+    cover: 0,
+    description:
+      'Por qué se llama Insurgentes, qué campana aparece en su símbolo y qué pasó aquí el día que se inauguró el Metro CDMX, el 4 de septiembre de 1969.',
+    hook: 'Aquí se hizo **la inauguración del Metro**.',
+    meaning: 'Por quienes se rebelaron',
+    why: true,
+    symbolFrames: [-1, -2, -1, 0, 1, 2, 1, 0].map((k) => shift(ICONS['metro-insurgentes'].ops, k, 0)),
+    panels: [
+      {
+        background: C.sky,
+        caption: '**Su símbolo es la campana** que llamó a la Independencia.',
+        layers: [
+          { color: C.wood, ops: [['P', [[3, 2], [29, 2], [29, 5], [3, 5]], F], ['P', [[4, 5], [7, 5], [7, 32], [4, 32]], F], ['P', [[25, 5], [28, 5], [28, 32], [25, 32]], F]] },
+          { color: C.sun, moves: [[0, 0], [2, 0], [4, -1], [2, 0], [0, 0], [-2, 0], [-4, -1], [-2, 0]], ops: shrink(ICONS['metro-insurgentes'].ops, 0.68, 16, 8) },
+        ],
+      },
+      {
+        background: C.night,
+        caption: '**Insurgente es quien se rebela** contra la autoridad.',
+        layers: [
+          { color: C.grey, ops: [['P', [[0, 28], [32, 28], [32, 32], [0, 32]], F]] },
+          { color: C.white, ops: [4.5, 11, 21, 27.5].flatMap((x) => walker(x, 28.5)) },
+          { color: C.stone, ops: walker(16, 27) },
+          { color: C.sun, ops: [2.5, 13, 23, 29.5].map((x): IconOp => ['E', x, 14.5, 1.4, 2, F]), frames: [[2.5, 13, 23, 29.5].map((x): IconOp => ['E', x, 14, 1.8, 2.8, F])] },
+          { color: C.wood, ops: [2.5, 13, 23, 29.5].map((x): IconOp => ['L', [x, 17], [x, 24], F, 1]) },
+        ],
+      },
+      {
+        background: C.leaf,
+        caption: '**La avenida cruza la ciudad** de norte a sur.',
+        layers: [
+          { color: C.stone, ops: [[2, 3], [2, 12], [2, 21], [24, 5], [24, 14], [24, 23]].map(([x, y]): IconOp => ['P', [[x, y], [x + 6, y], [x + 6, y + 6], [x, y + 6]], F]) },
+          { color: C.grey, ops: [['P', [[11, 0], [21, 0], [21, 32], [11, 32]], F]] },
+          { color: C.white, ops: [2, 9, 16, 23, 30].map((y): IconOp => ['L', [16, y], [16, y + 3], F, 0.8]) },
+          { color: C.pink, ops: [['P', [[12, 19], [15, 19], [15, 25], [12, 25]], F]], moves: [[0, 0], [0, -4], [0, -8], [0, -12], [0, -16], [0, -20], [0, -24], [0, -28]] },
+          { color: C.sun, ops: [['P', [[17, 6], [20, 6], [20, 12], [17, 12]], F]], moves: [[0, 0], [0, 4], [0, 8], [0, 12], [0, 16], [0, 20], [0, 24], [0, 28]] },
+        ],
+      },
+      train('**En 1969 aquí inauguraron** el Metro.'),
+    ],
+    story: [
+      'La estación está en la **Glorieta de los Insurgentes** y toma su nombre de la avenida. Insurgente quiere decir **sublevado contra la autoridad**: así se conoce a quienes pelearon por la Independencia.',
+      'El símbolo es la **campana** con la que Miguel Hidalgo llamó a levantarse en Dolores, el 16 de septiembre de 1810.',
+      'Según Wikipedia, aquí fue la **ceremonia de inauguración del Metro**, el 4 de septiembre de 1969. La estación cerró en noviembre de 2023 por la renovación de la Línea 1 y **reabrió en abril de 2025**.',
+      'El Metro dice que la avenida de los Insurgentes es la **única que atraviesa la ciudad de norte a sur**: por un lado sale hacia Hidalgo y por el otro hacia Morelos.',
+    ],
+    arrivals: [{ line: '1', date: '4 de septiembre de 1969', text: 'Abrió el **primer día del Metro**, con el tramo de Zaragoza a Chapultepec.' }],
+    tips: [
+      'No la confundas con **Insurgentes Sur**, que es de la Línea 12.',
+      'Es de **1969**: abrió el primer día del Metro.',
+      'Su afluencia es **«Alta»**, no «Muy alta».',
+    ],
+    sources: [
+      { label: 'STC Metro (nombre y símbolo)', href: 'https://www.metro.cdmx.gob.mx/la-red/linea-1/insurgentes' },
+      { label: 'Cronología del STC (fechas)', href: 'https://www.metro.cdmx.gob.mx/cronologia-del-metro' },
+      { label: 'Wikipedia, CC BY-SA 4.0 (inauguración, cierre, nivel y afluencia)', href: 'https://es.wikipedia.org/wiki/Insurgentes_(estaci%C3%B3n)' },
+    ],
+  },
+  'metro-coyoacan': {
+    cover: 0,
+    description:
+      'Qué significa Coyoacán, por qué el coyote de su símbolo tiene un círculo y en qué alcaldía está de verdad la estación. Línea 3 del Metro CDMX.',
+    hook: 'La estación Coyoacán **no está en la alcaldía Coyoacán**.',
+    meaning: 'Lugar de coyotes',
+    symbolFrames: [0, 1, 1, 0].map((k): IconOp[] => (k ? shift(ICONS['metro-coyoacan'].ops, 0, -1) : ICONS['metro-coyoacan'].ops)),
+    panels: [
+      {
+        background: C.night,
+        caption: '**Lugar de coyotes.** Eso dice su nombre en náhuatl.',
+        layers: [
+          { color: C.white, ops: stars(0), frames: [stars(1), stars(1), stars(0), stars(0)] },
+          { color: C.foam, ops: [['E', 8, 8, 4.6, 4.6, F]] },
+          { color: C.earth, ops: [['E', 18, 34, 20, 9, F]] },
+          { color: C.stone, moves: [[0, 0], [0, 0], [0, -1], [0, -2], [0, -2], [0, -1], [0, 0], [0, 0]], ops: shift(shrink(ICONS['metro-coyoacan'].ops, 0.75, 21, 28), 0, 0) },
+        ],
+      },
+      {
+        background: C.leaf,
+        caption: '**El círculo es agua:** aquí había manantiales.',
+        layers: [
+          { color: C.forest, ops: [...tree(5, 14, 0.8), ...tree(27, 14, 0.8), ...tree(16, 11, 0.6)] },
+          { color: C.water, ops: [['E', 16, 22, 12, 7, F]] },
+          { color: C.foam, ops: [['E', 16, 22, 3, 1.7, F], ['E', 16, 22, 2, 0.9, null]], frames: [2, 3].map((k): IconOp[] => [['E', 16, 22, 3 * k, 1.75 * k, F], ['E', 16, 22, 3 * k - 1, 1.75 * k - 0.8, null]]), seq: [0, 0, 1, 1, 2, 2, 0, 0, 1, 1, 2, 2, 0] },
+        ],
+      },
+      {
+        background: C.sky,
+        caption: '**Tuvo el primer Ayuntamiento** tras la Conquista.',
+        layers: [
+          { color: C.clay, ops: [['P', [[3, 12], [29, 12], [29, 27], [3, 27]], F]] },
+          { color: C.white, ops: [['P', [[2, 10.5], [30, 10.5], [30, 12.5], [2, 12.5]], F], ...[7, 13, 19, 25].flatMap((x): IconOp[] => [['E', x, 20, 2.4, 2.4, F], ['P', [[x - 2.4, 20], [x + 2.4, 20], [x + 2.4, 27], [x - 2.4, 27]], F]])] },
+          { color: C.wood, ops: [7, 13, 19, 25].flatMap((x): IconOp[] => [['E', x, 20.4, 1.6, 1.6, F], ['P', [[x - 1.6, 20.4], [x + 1.6, 20.4], [x + 1.6, 27], [x - 1.6, 27]], F]]) },
+          { color: C.grey, ops: [['P', [[0, 27], [32, 27], [32, 32], [0, 32]], F], ['L', [16, 2], [16, 10.5], F, 0.9]] },
+          { color: C.sun, ops: [flag(16.3, 1, 2, 7.5, 4, 0.6)], frames: [0, -0.6, 0].map((k) => [flag(16.3, 1, 2, 7.5, 4, k)]) },
+        ],
+      },
+      train('**En 1983 llegó el Metro,** a la Benito Juárez.'),
+    ],
+    story: [
+      'Coyoacán viene del náhuatl y significa **«lugar de coyotes»**. El símbolo es un coyote sentado, y el círculo que lleva en el cuerpo es un **ojo de agua**, por los manantiales que había en la zona.',
+      'Según el Metro, los toltecas fundaron Coyoacán entre los siglos X y XII. Hernán Cortés se instaló ahí después de la caída de Tenochtitlan, y ahí estuvo el **primer Ayuntamiento** mientras se reconstruía la capital.',
+      'La estación está en avenida Universidad, en la **alcaldía Benito Juárez**. El centro de Coyoacán queda más al sur.',
+      'Dentro hay relieves de acrílico y fibra de vidrio de la escultora **Martha Tanguma**.',
+    ],
+    arrivals: [{ line: '3', date: '30 de agosto de 1983', text: 'Abrió con el tramo de **Zapata a Universidad**, el último de la Línea 3.' }],
+    tips: [
+      'Su alcaldía es **Benito Juárez**: el nombre es una trampa.',
+      'Es de **1983**, como todas desde aquí hasta Universidad.',
+      'Es **subterránea** y tiene una sola línea.',
+    ],
+    sources: [
+      { label: 'STC Metro (nombre, símbolo y mural)', href: 'https://www.metro.cdmx.gob.mx/la-red/linea-3/coyoacan' },
+      { label: 'Cronología del STC (fechas)', href: 'https://www.metro.cdmx.gob.mx/cronologia-del-metro' },
+      { label: 'Wikipedia, CC BY-SA 4.0 (alcaldía, nivel y afluencia)', href: 'https://es.wikipedia.org/wiki/Coyoac%C3%A1n_(estaci%C3%B3n)' },
+    ],
+  },
+  'metro-la-raza': {
+    cover: 2,
+    description:
+      'Por qué se llama La Raza, qué pirámide aparece en su símbolo y cómo es el Túnel de la Ciencia que une las líneas 3 y 5 del Metro CDMX.',
+    hook: 'Su transbordo es tan largo que tiene **un museo adentro**.',
+    meaning: 'Por el Monumento a la Raza',
+    why: true,
+    symbolFrames: [1, 2, 1, 0].map((k): IconOp[] => ICONS['metro-la-raza'].ops.map((o, i) => (i < 3 ? shift([o], 0, -k * 0.5)[0] : o))),
+    panels: [
+      {
+        background: C.sky,
+        caption: '**El monumento es una pirámide** de 1940.',
+        layers: [
+          { color: C.sun, ops: [['E', 27, 6, 3, 3, F]] },
+          { color: C.leaf, ops: [['P', [[0, 27], [32, 27], [32, 32], [0, 32]], F]] },
+          { color: C.stone, ops: shrink(ICONS['metro-la-raza'].ops.slice(4), 0.9, 16, 30) },
+          { color: C.grey, moves: [[0, 0], [0, 0], [0, -1], [0, -1], [0, 0], [0, 0]], ops: shrink(ICONS['metro-la-raza'].ops.slice(0, 4), 0.9, 16, 30) },
+        ],
+      },
+      {
+        background: C.night,
+        caption: '**El águila iba a otro edificio:** el Palacio Legislativo.',
+        layers: [
+          { color: C.sun, ops: [['E', 16, 14, 11, 11, F]] },
+          { color: C.wood, ops: shift(shrink(ICONS['metro-la-raza'].ops.slice(0, 3), 1.15, 16, 5), 0, 7), moves: [[0, 0], [0, -1], [0, -2], [0, -3], [0, -3], [0, -2], [0, -1], [0, 0]] },
+          { color: C.stone, ops: [['P', [[12, 21], [20, 21], [21, 26], [11, 26]], F], ['P', [[8, 26], [24, 26], [26, 32], [6, 32]], F]] },
+        ],
+      },
+      {
+        background: C.night,
+        caption: '**Túnel de la Ciencia:** un cielo de estrellas bajo tierra.',
+        layers: [
+          { color: C.deep, ops: [['E', 16, 26, 15, 23, F], ['P', [[0, 27], [32, 27], [32, 32], [0, 32]], null]] },
+          { color: C.foam, ops: [['L', [8, 13], [13, 9], F, 0.6], ['L', [13, 9], [18, 12], F, 0.6], ['L', [18, 12], [24, 10], F, 0.6]] },
+          { color: C.white, ops: [[8, 13], [13, 9], [18, 12], [24, 10]].map(([x, y]): IconOp => ['E', x, y, 1.1, 1.1, F]), frames: [[[8, 13], [13, 9], [18, 12], [24, 10]].map(([x, y]): IconOp => ['E', x, y, 1.6, 1.6, F])], seq: [0, 0, 1, 1, 0, 0, 1, 1, 0] },
+          { color: C.grey, ops: [['P', [[0, 27], [32, 27], [32, 32], [0, 32]], F]] },
+          { color: C.pink, moves: DRIFT, ops: walker(10, 28.5) },
+          { color: C.sun, moves: DRIFT.map(([x, y]): [number, number] => [-x, y]), ops: walker(23, 28.5) },
+        ],
+      },
+      {
+        background: C.night,
+        caption: '**Une la Línea 3 y la Línea 5** con unos 600 metros.',
+        layers: [
+          { color: C.stone, ops: [['L', [6, 9], [26, 23], F, 3]] },
+          { color: C.grey, ops: [['L', [0, 11], [22, 11], F, 1], ['L', [10, 30], [32, 30], F, 1]] },
+          { color: C.leaf, moves: DRIFT, ops: car(1, 3.5) },
+          { color: C.sun, moves: DRIFT.map(([x, y]): [number, number] => [-x, y]), ops: car(12, 22.5) },
+          { color: C.white, moves: DRIFT, ops: windows(1, 3.5) },
+          { color: C.night, moves: DRIFT.map(([x, y]): [number, number] => [-x, y]), ops: windows(12, 22.5) },
+        ],
+      },
+    ],
+    story: [
+      'La estación se llama así por el **Monumento a la Raza**, una pirámide de estilo prehispánico en Insurgentes Norte. Es obra de Luis Lelo de Larrea, de **1940**, y es también su símbolo.',
+      'El monumento tiene relieves de Itzcóatl, Nezahualcóyotl, Totoquihuatzin y Cuauhtémoc. El **águila** de la punta se había hecho para el Palacio Legislativo.',
+      'El pasillo entre las dos líneas mide **casi 620 metros**, según Wikipedia. Fue el transbordo más largo de la red hasta 2012, cuando lo superó Atlalilco.',
+      'En ese pasillo está el **Túnel de la Ciencia**, abierto el 30 de noviembre de 1988, con exposiciones y una bóveda con constelaciones.',
+    ],
+    arrivals: [
+      { line: '3', date: '25 de agosto de 1978', text: '**La primera fue la verde olivo.** Venía de Tlatelolco.' },
+      { line: '5', date: '1 de julio de 1982', text: 'La amarilla llegó **desde Consulado**.' },
+    ],
+    levelByLine: { '3': 'Subterránea', '5': 'Superficial' },
+    tips: [
+      'Es la **única estación de 1978** en el juego.',
+      'Tiene **dos niveles**: subterránea en la 3 y superficial en la 5.',
+      'Está en **Gustavo A. Madero**, no en Cuauhtémoc.',
+    ],
+    sources: [
+      { label: 'STC Metro (símbolo y monumento)', href: 'https://www.metro.cdmx.gob.mx/la-red/linea-3/la-raza' },
+      { label: 'Cronología del STC (fechas)', href: 'https://www.metro.cdmx.gob.mx/cronologia-del-metro' },
+      { label: 'Wikipedia, CC BY-SA 4.0 (transbordo, Túnel de la Ciencia, niveles y afluencia)', href: 'https://es.wikipedia.org/wiki/La_Raza_(estaci%C3%B3n)' },
+    ],
+  },
 };
 
 export const stationSlug = (id: string) => id.replace(/^metro-/, '');

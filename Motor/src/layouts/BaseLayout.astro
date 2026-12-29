@@ -38,14 +38,15 @@ const canonicalUrl = new URL(rawPath.length > 1 ? rawPath.replace(/\/+$/, '') : 
 const adsenseClient = SITIO_INFO.adsenseClient;
 const isHub = currentPath === '/';
 const isMetroGuide = currentPath === '/guia-metro';
+const isMetrodleGuide = currentPath === '/guia-metrodle';
 const defaultImage = '/og/juegosdle-hub-v5.jpg';
 const ogImage = new URL(
-  activeGameId === 'metrodle' ? '/og/metrodle-logo.jpg' : activeGameId === 'simidle' ? '/og/simidle-share.jpg' : isMetroGuide ? '/og/guia-metro.jpg' : defaultImage,
+  activeGameId === 'metrodle' || isMetrodleGuide ? '/og/metrodle-logo.jpg' : activeGameId === 'simidle' ? '/og/simidle-share.jpg' : isMetroGuide ? '/og/guia-metro.jpg' : defaultImage,
   SITIO_INFO.siteUrl
 ).toString();
 const imageAlt = isHub
   ? 'JuegosDLE — Juegos de adivinanzas en español. ¿Qué tanto le atinas?'
-  : activeGameId === 'metrodle'
+  : activeGameId === 'metrodle' || isMetrodleGuide
     ? 'Logo de Metrodle: una M blanca sobre fondo naranja'
     : isMetroGuide && 'Tren naranja del Metro en pixel art, visto de frente';
 const hubSocialTitle = 'JuegosDLE — Juegos de adivinanzas en español';
@@ -178,7 +179,7 @@ const activeGame = LISTA_JUEGOS.find((g) => g.id === activeGameId);
               <summary
                 class:list={[
                   'flex cursor-pointer list-none items-center gap-1 rounded-lg px-1.5 min-[360px]:px-2 sm:px-2.5 py-1.5 transition-colors [&::-webkit-details-marker]:hidden',
-                  currentPath === '/guia-metro' || currentPath === '/guia-precios' || currentPath.startsWith('/metro/')
+                  isMetroGuide || isMetrodleGuide || currentPath === '/guia-precios' || currentPath.startsWith('/metro/')
                     ? 'text-[#C2185B]'
                     : 'text-stone-700 hover:bg-stone-100',
                 ]}
@@ -187,6 +188,7 @@ const activeGame = LISTA_JUEGOS.find((g) => g.id === activeGameId);
               </summary>
               <ul class="absolute right-0 top-full z-40 mt-1 w-56 rounded-xl border border-stone-200 bg-white p-1.5 shadow-lg text-[13px] font-semibold">
                 <li><a class="block rounded-lg px-3 py-2 text-stone-800 hover:bg-stone-100" href="/guia-metro">Guía del Metro CDMX</a></li>
+                <li><a class="block rounded-lg px-3 py-2 text-stone-800 hover:bg-stone-100" href="/guia-metrodle">Cómo ganar en Metrodle</a></li>
                 <li class="px-3 pt-1 pb-2">
                   <span class="block text-[10px] font-bold uppercase tracking-wider text-stone-500 mb-1.5">Líneas del Metro</span>
                   <span class="flex flex-wrap gap-1.5">
@@ -302,7 +304,7 @@ const activeGame = LISTA_JUEGOS.find((g) => g.id === activeGameId);
         const here = clean(location.pathname);
         const labels = {
           '/': 'Inicio', '/metrodle': 'Metrodle', '/simidle': 'Simidle',
-          '/guia-metro': 'la guía del Metro', '/guia-precios': 'la guía de precios',
+          '/guia-metro': 'la guía del Metro', '/guia-metrodle': 'cómo ganar en Metrodle', '/guia-precios': 'la guía de precios',
           '/contacto': 'Contacto', '/acerca': 'Acerca de', '/privacidad': 'Privacidad',
           '/aviso-legal': 'Aviso legal',
         };
