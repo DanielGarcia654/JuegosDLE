@@ -86,6 +86,8 @@ Tienen página las 12 líneas (texto en `LINE_EDITORIAL`, Motor/configuracion/li
 - Tarjetas del portal usan el logo interno de cada juego (`MetroLogo`, `DoctorMascot`).
 - Menú «Guías» en `BaseLayout`: guía del Metro, «Cómo ganar en Metrodle», fila de chips de las 12 líneas (texto blanco u oscuro según el contraste más alto, ≥4.5:1) y guía de precios (solo si `simidleEnlazado`). Se cierra con clic fuera y con Escape (el foco vuelve al botón). A <360 px se oculta el símbolo de la marca para no desbordar.
 - Fichas: «Alcaldía», «Municipio» o «Alcaldía o municipio» según la línea (L2, A y B cruzan municipios del Edomex).
+- Botón «Volver a…» (`data-back`, script en `BaseLayout`): regresa a la página donde se dio clic, con `history.back()`. El origen vive en `history.state.dle` de cada entrada, no en una lista de visitas. Sin origen, cada página muestra su enlace fijo («← Guía del Metro» en fichas, «← Inicio» en el resto). El estilo sale solo de `global.css`.
+- «Jugar a Metrodle» (`PlayMetro`): una vez por ficha, en el bloque negro de Metrodle; no va en el encabezado.
 - Contraste mínimo 4.5:1 en texto. Pendiente fuera de alcance: modo oscuro (después de AdSense).
 
 ## Estado actual (2026-12-28)

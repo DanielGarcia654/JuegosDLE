@@ -7,6 +7,7 @@ import SocialLinks from '../components/SocialLinks.astro';
 import BrandMark from '../components/BrandMark.astro';
 import { loadMetroCatalog } from '../../configuracion/loadCatalog';
 import { LINE_EDITORIAL } from '../../configuracion/lineasMetro';
+import { STATION_EDITORIAL, stationSlug } from '../../configuracion/estacionesMetro';
 import { LINE_IDS } from '../engines/attribute-dle/lineRoutes';
 
 interface Props {
@@ -59,7 +60,9 @@ const defaultFaviconSvg =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230095DA' stroke='%23173F7A' stroke-width='4'/%3E%3Cpath d='M26 16h12v10h10v12H38v10H26V38H16V26h10z' fill='%23FFFFFF'/%3E%3C/svg%3E";
 const isMetro = activeGameId === 'metrodle';
 // Fichas de línea disponibles en el menú Guías, en el orden de la red
-const lineMetas = loadMetroCatalog().lineMeta;
+const { lineMeta: lineMetas, stations } = loadMetroCatalog();
+// Nombres para el botón «Volver a…»
+const stationNames = Object.fromEntries(stations.filter((s) => STATION_EDITORIAL[s.id]).map((s) => [stationSlug(s.id), s.name]));
 const guideLines = LINE_IDS.filter((id) => LINE_EDITORIAL[id]);
 // Texto de cada chip de línea: blanco u oscuro, el que dé más contraste (≥ 4.5:1 en las 12)
 const lum = (hex: string) => {
@@ -295,11 +298,12 @@ const activeGame = LISTA_JUEGOS.find((g) => g.id === activeGameId);
         </nav>
       </div>
     </footer>
-    <script is:inline>
-      // «Volver» retrocede un paso. El recorrido de la pestaña se guarda aquí porque el historial no se puede leer
-      // en todos los navegadores. Volver a una página ya visitada recorta el recorrido: así nunca da vueltas.
+    <script is:inline define:vars={{ stationNames }}>
+      // «Volver» regresa a la página donde se dio clic para llegar aquí, igual que el botón del navegador.
+      // El origen se guarda en cada entrada del historial: al retroceder, cada página recuerda el suyo y nunca da vueltas.
       (() => {
-        const KEY = 'dle:trail';
+        const back = document.querySelector('[data-back]');
+        const SKIP = 'dle:back';
         const clean = (path) => path.replace(/\/$/, '') || '/';
         const here = clean(location.pathname);
         const labels = {
@@ -308,49 +312,46 @@ const activeGame = LISTA_JUEGOS.find((g) => g.id === activeGameId);
           '/contacto': 'Contacto', '/acerca': 'Acerca de', '/privacidad': 'Privacidad',
           '/aviso-legal': 'Aviso legal',
         };
-        let referrer = null;
+        let skip = null;
         try {
-          const url = new URL(document.referrer);
-          if (url.origin === location.origin && clean(url.pathname) !== here) referrer = clean(url.pathname);
+          skip = sessionStorage.getItem(SKIP);
+          sessionStorage.removeItem(SKIP);
         } catch {
-          // sin página de origen
+          // sin almacenamiento
         }
-        let previous = null;
-
-        const update = () => {
-          let trail = [];
+        let entry = history.state && history.state.dle;
+        if (!entry) {
+          let from = null;
           try {
-            const saved = JSON.parse(sessionStorage.getItem(KEY) || '[]');
-            if (Array.isArray(saved)) trail = saved.filter((p) => /^\/(?!\/)/.test(p));
+            const url = new URL(document.referrer);
+            if (url.origin === location.origin && clean(url.pathname) !== here && skip !== here) from = clean(url.pathname);
           } catch {
-            // sin almacenamiento: solo se usa la página de origen
+            // sin página de origen
           }
-          if (!trail.length && referrer) trail = [referrer];
-          const seen = trail.lastIndexOf(here);
-          trail = seen < 0 ? [...trail, here].slice(-30) : trail.slice(0, seen + 1);
+          // En una pestaña nueva hay origen, pero no hay a dónde retroceder en el historial
+          entry = { from, step: history.length > 1 };
+          history.replaceState({ ...history.state, dle: entry }, '');
+        }
+        const { from, step } = entry;
+        if (!back) return;
+        const station = from && stationNames[from.replace('/metro/estacion/', '')];
+        const label = from && (labels[from] || station || (from.startsWith('/metro/linea-') ? 'la línea ' + from.split('-').pop().toUpperCase() : null));
+        if (from) {
+          back.setAttribute('href', from);
+          back.textContent = label ? '← Volver a ' + label : '← Volver';
+        }
+        back.addEventListener('click', (e) => {
+          if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+          if (from && step) {
+            e.preventDefault();
+            history.back(); // conserva dónde se quedó el scroll
+            return;
+          }
+          // Se va por enlace: la página de llegada no debe ofrecer volver a esta
           try {
-            sessionStorage.setItem(KEY, JSON.stringify(trail));
+            sessionStorage.setItem(SKIP, clean(back.pathname));
           } catch {
             // ignore
-          }
-          previous = trail[trail.length - 2] || null;
-          const back = document.querySelector('[data-back]');
-          if (!back || !previous) return;
-          const label = labels[previous] || (previous.startsWith('/metro/estacion/') ? 'la estación'
-            : previous.startsWith('/metro/linea-') ? 'la línea ' + previous.split('-').pop().toUpperCase() : null);
-          back.setAttribute('href', previous);
-          back.textContent = label ? '← Volver a ' + label : '← Volver';
-          back.hidden = false;
-        };
-        update();
-        // Al regresar con el botón del navegador, la página puede venir de memoria sin volver a cargarse
-        window.addEventListener('pageshow', (e) => e.persisted && update());
-        document.querySelector('[data-back]')?.addEventListener('click', (e) => {
-          if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-          // Si se llegó directo desde esa página, el historial conserva dónde se quedó el scroll
-          if (previous && previous === referrer && history.length > 1) {
-            e.preventDefault();
-            history.back();
           }
         });
       })();

@@ -77,7 +77,7 @@ const tipEmojis = ['🚇', '⬇️', '📅', '🧭', '👥'];
     <!-- Encabezado: señalética de la línea -->
     <header style={`background-color:${meta.color};color:${headerFg}`}>
       <div class="max-w-5xl mx-auto px-4 pt-4 pb-6 sm:pb-8">
-        <a data-back hidden href="/" class="mb-2 inline-block py-1 text-sm font-bold hover:underline"></a>
+        <a data-back href="/guia-metro" class="mb-3">← Guía del Metro</a>
         <nav aria-label="Ruta de navegación" class="flex items-center gap-1 text-xs font-bold opacity-90">
           <a href="/" class="hover:underline">Inicio</a>
           <span aria-hidden="true">›</span>
@@ -107,7 +107,6 @@ const tipEmojis = ['🚇', '⬇️', '📅', '🧭', '👥'];
               <span>{fromName}</span><span>{toName}</span>
             </div>
           </div>
-          <PlayMetro class="sm:self-center" />
         </div>
       </div>
     </header>
