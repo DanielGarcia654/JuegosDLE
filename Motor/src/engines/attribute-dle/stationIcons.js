@@ -344,9 +344,8 @@ export const ICONS_FROM = {
   'metro-tasquena': '2026-12-28',
   'metro-tlahuac': '2026-12-28',
   'metro-universidad': '2026-12-28',
-  // Solo en su ficha: falta que el autor apruebe el dibujo para Difuso
-  'metro-hidalgo': '9999-12-31',
-  'metro-zocalo-tenochtitlan': '9999-12-31',
-  'metro-coyoacan': '9999-12-31',
-  'metro-la-raza': '9999-12-31',
+  'metro-hidalgo': '2026-12-28',
+  'metro-zocalo-tenochtitlan': '2026-12-28',
+  'metro-coyoacan': '2026-12-28',
+  'metro-la-raza': '2026-12-28',
 };

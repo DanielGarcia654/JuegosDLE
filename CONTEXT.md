@@ -108,7 +108,7 @@ Tienen página las 12 líneas (texto en `LINE_EDITORIAL`, Motor/configuracion/li
 ## Fichas de estación (/metro/estacion/X)
 - Texto y viñetas en `Motor/configuracion/estacionesMetro.ts`; solo las estaciones con texto tienen página. Publicada: Pantitlán. Publicadas también: Chapultepec, Pino Suárez, Balderas y Tacubaya. También: Cuatro Caminos, Constitución de 1917, Indios Verdes, Tasqueña, Tláhuac, Universidad y Buenavista. Desde el 28-dic: Hidalgo, Bellas Artes, Zócalo-Tenochtitlan, Insurgentes, Coyoacán y La Raza (18 en total). La guía exige ficha para las 10 más concurridas y usa su viñeta `cover`. `why: true` → «¿Por qué…?» (nombre de persona: `person: true` → «¿Quién fue…?»).
 - Formato: poco texto visible, negritas (`**así**`), cuatro viñetas pixeladas y la historia larga plegada. Nombre, símbolo y fechas se verifican con el STC.
-- Los símbolos salen de `stationIcons.js`, compartidos con Difuso. Un dibujo nuevo necesita fecha futura en `ICONS_FROM` para no cambiar el reto del día: revisarla antes de publicar (ocho entraron el 2026-12-28; Hidalgo, Zócalo-Tenochtitlan, Coyoacán y La Raza están en `9999-12-31` hasta que el usuario los apruebe para Difuso).
+- Los símbolos salen de `stationIcons.js`, compartidos con Difuso. Un dibujo nuevo necesita fecha futura en `ICONS_FROM` para no cambiar el reto del día: revisarla antes de publicar (los doce más recientes entraron el 2026-12-28, aprobados por el usuario).
 - Animación por cuadros: `PixelArt.astro` + `pixelPlayer.ts` (al entrar en pantalla, mouse o toque; nada si se pide reducir movimiento).
 - Al publicar: actualizar `sitio.ts` y `sitemap.xml`.
 
