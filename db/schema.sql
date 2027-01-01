@@ -12,3 +12,14 @@ CREATE TABLE IF NOT EXISTS partidas (
   puntos   INTEGER                      -- solo checkout
 );
 CREATE INDEX IF NOT EXISTS idx_partidas_dia ON partidas (dia, juego, modo);
+
+-- Partidas empezadas (primer intento). Solo Metrodle. Desde enero de 2027.
+CREATE TABLE IF NOT EXISTS inicios (
+  id       INTEGER PRIMARY KEY AUTOINCREMENT,
+  ts       INTEGER NOT NULL,
+  dia      TEXT    NOT NULL,
+  juego    TEXT    NOT NULL,
+  modo     TEXT    NOT NULL,
+  practica INTEGER NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS idx_inicios_dia ON inicios (dia, juego, modo);

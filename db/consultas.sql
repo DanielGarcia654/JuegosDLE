@@ -21,3 +21,10 @@ SELECT COUNT(*) AS partidas, ROUND(AVG(puntos), 1) AS puntos_promedio, MAX(punto
 
 -- 6) Total de filas (para vigilar el límite del plan gratuito)
 SELECT COUNT(*) AS total FROM partidas;
+
+-- 7) Metrodle, reto del día: empezadas, terminadas y ganadas por día y modo
+SELECT i.dia, i.modo, i.empezadas, COALESCE(p.terminadas, 0) AS terminadas, COALESCE(p.ganadas, 0) AS ganadas
+FROM (SELECT dia, modo, COUNT(*) AS empezadas FROM inicios WHERE juego = 'metrodle' AND practica = 0 GROUP BY dia, modo) i
+LEFT JOIN (SELECT dia, modo, COUNT(*) AS terminadas, SUM(gano) AS ganadas FROM partidas WHERE juego = 'metrodle' AND practica = 0 GROUP BY dia, modo) p
+  ON p.dia = i.dia AND p.modo = i.modo
+ORDER BY i.dia DESC, i.modo;

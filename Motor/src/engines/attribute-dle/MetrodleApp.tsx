@@ -1,4 +1,4 @@
-import { trackGameEnd } from '../shared/track';
+import { trackGameEnd, trackGameStart } from '../shared/track';
 import React, { useEffect, useMemo, useState } from 'react';
 import type { GameConfig, MetroCatalog, MetroStation } from '../../../configuracion/types';
 import { getDayNumber, getTodayDateStr } from '../price-dle/gameLogic';
@@ -34,6 +34,17 @@ import { NextGameCard } from '../shared/NextGameCard';
 import { NextGameModal, shouldSuggestNextGame } from '../shared/NextGameModal';
 import { freshSeed, loadRecent, pushRecent } from '../shared/randomSeed';
 import { useModalFocus } from '../shared/useModalFocus';
+
+const BEARING_NAMES: Record<string, string> = {
+  N: 'norte',
+  NE: 'noreste',
+  E: 'este',
+  SE: 'sureste',
+  S: 'sur',
+  SO: 'suroeste',
+  O: 'oeste',
+  NO: 'noroeste',
+};
 
 type HelpScope = 'both' | MetroGameMode;
 
@@ -320,6 +331,11 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog, stati
       (!isPractice && (dayState[mode]?.status ?? 'playing') !== 'playing'));
   const isFinished = won || lost;
 
+  // Quien aún no gana en Clásico ve explicada la pista de rumbo (la que más descarta) en sus dos primeros intentos.
+  const lastEval = evaluated[evaluated.length - 1];
+  const showBearingTip =
+    hydrated && mode === 'classic' && stats.classicWon === 0 && !isFinished && evaluated.length > 0 && evaluated.length <= 2;
+
   const startPractice = () => {
     playRegisterBeep(soundEnabled);
     touchHelpSession();
@@ -355,6 +371,7 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog, stati
       playMissBeep(soundEnabled);
     }
 
+    if (nextIds.length === 1) trackGameStart({ game: 'metrodle', mode, practice: isPractice });
     if (nextStatus !== 'playing') {
       trackGameEnd({
         game: 'metrodle',
@@ -807,6 +824,15 @@ export const MetrodleApp: React.FC<MetrodleAppProps> = ({ config, catalog, stati
               <span className="h-3 w-3 rounded-sm bg-rose-500" aria-hidden="true" /> Rojo: equivocado
             </li>
           </ul>
+        )}
+        {showBearingTip && lastEval && (
+          <p className="max-w-xl mx-auto mb-3 text-center text-balance text-[13px] leading-snug text-stone-700">
+            Sigue el rumbo: desde {lastEval.station.name}, la secreta está a{' '}
+            <strong className="text-stone-900">
+              {lastEval.distanceKm} km hacia el {BEARING_NAMES[lastEval.compassLabel] ?? lastEval.compassLabel}
+            </strong>{' '}
+            {lastEval.compassArrow}
+          </p>
         )}
         {mode === 'heat' || mode === 'blur' ? null : evaluated.length === 0 ? (
           <div className="max-w-md mx-auto text-center py-6 text-xs text-stone-400">

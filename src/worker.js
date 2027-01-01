@@ -1,6 +1,6 @@
 // Worker de JuegosDLE.
 // 1) Unifica la URL canónica (https://juegosdle.app/ruta): https, sin www y sin barra final, en un solo 301.
-// 2) POST /api/e: estadísticas anónimas de partidas en D1 (sin IP, sin cookies, sin identificadores).
+// 2) POST /api/e: estadísticas anónimas de partidas (empezadas y terminadas) en D1 (sin IP, sin cookies, sin identificadores).
 // 3) Todo lo demás pasa a los assets estáticos.
 const CANONICAL_HOST = 'juegosdle.app';
 
@@ -42,6 +42,14 @@ export function parseEvent(raw) {
   return { game, mode, practice, won, attempts, score };
 }
 
+/** Evento de partida empezada ({ event: 'start' }): solo juego, modo y si es práctica. */
+export function parseStart(raw) {
+  if (!raw || typeof raw !== 'object' || raw.event !== 'start') return null;
+  const { game, mode } = raw;
+  if (typeof game !== 'string' || !Object.hasOwn(GAMES, game) || !GAMES[game].includes(mode)) return null;
+  return { game, mode, practice: raw.practice === true ? 1 : 0 };
+}
+
 function mexicoDay(now = new Date()) {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Mexico_City' }).format(now);
 }
@@ -66,8 +74,18 @@ async function handleEvent(request, env) {
   try {
     const text = await request.text();
     if (text.length > MAX_BODY) return noContent;
-    const ev = parseEvent(JSON.parse(text));
-    if (!ev || !env.DB) return noContent;
+    const raw = JSON.parse(text);
+    if (!env.DB) return noContent;
+    if (raw?.event === 'start') {
+      const start = parseStart(raw);
+      if (!start) return noContent;
+      await env.DB.prepare('INSERT INTO inicios (ts, dia, juego, modo, practica) VALUES (?, ?, ?, ?, ?)')
+        .bind(Math.floor(Date.now() / 1000), mexicoDay(), start.game, start.mode, start.practice)
+        .run();
+      return noContent;
+    }
+    const ev = parseEvent(raw);
+    if (!ev) return noContent;
     await env.DB.prepare(
       'INSERT INTO partidas (ts, dia, juego, modo, practica, gano, intentos, puntos) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
     )
